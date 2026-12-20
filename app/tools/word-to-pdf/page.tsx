@@ -82,7 +82,7 @@ export default function WordToPdfPage() {
       ]}
       relatedTools={[
         { name: "PDF Merger",    slug: "pdf-merger",    desc: "Merge multiple PDFs into one file"         },
-        { name: "PDF Page Cutter",slug: "pdf-cutter",   desc: "Remove specific pages from a PDF visually" },
+        { name: "Page Trim",     slug: "page-trim",     desc: "Remove specific pages from a PDF visually" },
         { name: "Images to PDF", slug: "images-to-pdf", desc: "Convert multiple images into a single PDF" },
       ]}
     >

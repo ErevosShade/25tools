@@ -110,7 +110,10 @@ export default function ImagesToPdfPage() {
         // Maintain aspect ratio
         const img   = new window.Image();
         img.src     = imgData;
-        await new Promise((res) => { img.onload = res; });
+        await new Promise<void>((res, rej) => {
+          img.onload = () => res();
+          img.onerror = () => rej(new Error(`Failed to load image: ${images[i].file.name}`));
+        });
         const ratio = Math.min(iw / img.naturalWidth, ih / img.naturalHeight);
         const rw    = img.naturalWidth  * ratio;
         const rh    = img.naturalHeight * ratio;
@@ -142,7 +145,7 @@ export default function ImagesToPdfPage() {
       ]}
       relatedTools={[
         { name: "PDF Merger",      slug: "pdf-merger",      desc: "Merge multiple PDFs into one file"         },
-        { name: "PDF Page Cutter", slug: "pdf-cutter",      desc: "Remove specific pages from a PDF visually" },
+        { name: "Page Trim",       slug: "page-trim",       desc: "Remove specific pages from a PDF visually" },
         { name: "Image Compressor",slug: "image-compressor",desc: "Compress JPG, PNG and WebP files"          },
       ]}
     >

@@ -41,7 +41,11 @@ export default function TimestampConverterPage() {
   const [timeInput,  setTimeInput]  = useState("");
   const [unixResult, setUnixResult] = useState<{ date: Date } | null>(null);
   const [dateResult, setDateResult] = useState<{ sec: number; ms: number } | null>(null);
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const [tz,         setTz]         = useState("");
+
+  useEffect(() => {
+    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  }, []);
 
   const convertUnix = useCallback((val: string) => {
     const n = Number(val.trim());
@@ -64,7 +68,10 @@ export default function TimestampConverterPage() {
     const now  = Date.now();
     const date = new Date(now);
     setUnixInput(String(Math.floor(now / 1000)));
-    setDateInput(date.toISOString().split("T")[0]);
+    const yyyy = date.getFullYear();
+    const mm   = String(date.getMonth() + 1).padStart(2, "0");
+    const dd   = String(date.getDate()).padStart(2, "0");
+    setDateInput(`${yyyy}-${mm}-${dd}`);
     setTimeInput(date.toTimeString().slice(0, 5));
   };
 
