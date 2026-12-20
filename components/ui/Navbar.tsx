@@ -70,10 +70,6 @@ export function Navbar() {
           <div className="flex items-center gap-2.5 shrink-0">
             <CommandSearch />
             <ThemeToggle />
-            <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#6B6B6B] leading-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-              100% Client-Side
-            </span>
             {/* Hamburger (mobile) */}
             <button
               type="button"
