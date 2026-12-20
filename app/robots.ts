@@ -9,6 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         allow:     "/",
         disallow:  ["/api/"],
       },
+      {
+        userAgent: ["GPTBot", "ChatGPT-User", "Google-Extended", "PerplexityBot", "ClaudeBot", "anthropic-ai"],
+        allow:     "/",
+        disallow:  ["/api/"],
+      },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
     host:    BASE_URL,
