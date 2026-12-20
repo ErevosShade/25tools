@@ -9,18 +9,17 @@ const inter = Inter({
   subsets:  ["latin"],
   variable: "--font-inter",
   display:  "swap",
-  weight:   ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default:  "25tools — 20 Free Tools for Developers & Creators",
+    default:  "25tools — 100 Free Tools for Developers & Creators",
     template: "%s | 25tools",
   },
   description:
-    "20 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
   keywords: [
     "free developer tools", "online tools", "json formatter",
     "image compressor", "pdf merger", "regex tester",
