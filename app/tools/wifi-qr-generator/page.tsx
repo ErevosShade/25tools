@@ -1,0 +1,156 @@
+"use client";
+
+import { useState, useEffect, useMemo } from "react";
+import QRCode from "qrcode";
+import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { Download, Eye, EyeOff } from "lucide-react";
+
+type Encryption = "WPA" | "WEP" | "nopass";
+
+function escapeWifiField(val: string): string {
+  return val.replace(/([\\;,:"])/g, "\\$1");
+}
+
+export default function WifiQrGeneratorPage() {
+  const [ssid, setSsid] = useState("MyHomeWiFi");
+  const [password, setPassword] = useState("");
+  const [encryption, setEncryption] = useState<Encryption>("WPA");
+  const [hidden, setHidden] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState("");
+
+  const wifiPayload = useMemo(() => {
+    const t = encryption;
+    const s = escapeWifiField(ssid);
+    const p = encryption === "nopass" ? "" : escapeWifiField(password);
+    return `WIFI:T:${t};S:${s};P:${p};H:${hidden ? "true" : "false"};;`;
+  }, [ssid, password, encryption, hidden]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!ssid.trim()) {
+      setQrDataUrl("");
+      return;
+    }
+    QRCode.toDataURL(wifiPayload, { width: 320, margin: 2 })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl("");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [wifiPayload, ssid]);
+
+  return (
+    <ToolPageWrapper
+      toolName="Wi-Fi QR Generator"
+      description="Generate a scannable Wi-Fi QR code so guests can connect without typing your password."
+      category="Security"
+      isFree={true}
+      howItWorks={[
+        "Enter your Wi-Fi network name (SSID) and password.",
+        "Select the security type (WPA/WPA2, WEP, or No Password).",
+        "Download the QR code PNG — everything is generated locally in your browser.",
+      ]}
+      relatedTools={[
+        { name: "QR Code Generator", slug: "qr-code-generator", desc: "Generate QR codes for any URL or text" },
+        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
+        { name: "JWT Generator", slug: "jwt-generator", desc: "Create and sign HS256 JWTs" },
+      ]}
+    >
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+              Network Name (SSID) *
+            </label>
+            <input
+              type="text"
+              value={ssid}
+              onChange={(e) => setSsid(e.target.value)}
+              placeholder="Enter Wi-Fi name"
+              className="px-3 py-2 text-[13px] bg-white border border-[#E5E5E5] rounded-[8px] focus:outline-none focus:border-[#0A0A0A]"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+              Security Type
+            </label>
+            <select
+              value={encryption}
+              onChange={(e) => setEncryption(e.target.value as Encryption)}
+              className="px-3 py-2 text-[13px] bg-white border border-[#E5E5E5] rounded-[8px] focus:outline-none focus:border-[#0A0A0A]"
+            >
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">None (Open Network)</option>
+            </select>
+          </div>
+
+          {encryption !== "nopass" && (
+            <div className="flex flex-col gap-1.5">
+              <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter Wi-Fi password"
+                  className="w-full px-3 py-2 pr-10 text-[13px] bg-white border border-[#E5E5E5] rounded-[8px] focus:outline-none focus:border-[#0A0A0A]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737373] hover:text-[#0A0A0A]"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+          )}
+
+          <label className="flex items-center gap-2 text-[13px] text-[#0A0A0A] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={hidden}
+              onChange={(e) => setHidden(e.target.checked)}
+              className="rounded accent-[#0A0A0A]"
+            />
+            Hidden network
+          </label>
+        </div>
+
+        <div className="p-6 bg-[#FAFAFA] border border-[#E5E5E5] rounded-[8px] flex flex-col items-center gap-4">
+          {qrDataUrl ? (
+            <>
+              <img
+                src={qrDataUrl}
+                alt={`Wi-Fi QR code for ${ssid}`}
+                className="w-56 h-56 rounded-[6px] border border-[#E5E5E5] bg-white p-2"
+              />
+              <a
+                href={qrDataUrl}
+                download={`wifi-${ssid || "network"}.png`}
+                className="flex items-center gap-2 px-4 py-2 text-[13px] font-medium bg-[#0A0A0A] text-white rounded-[8px] hover:bg-[#262626]"
+              >
+                <Download className="w-4 h-4" />
+                Download QR PNG
+              </a>
+            </>
+          ) : (
+            <p className="text-[13px] text-[#737373] py-16">
+              Enter a network name (SSID) to generate your Wi-Fi QR code.
+            </p>
+          )}
+        </div>
+      </div>
+    </ToolPageWrapper>
+  );
+}
