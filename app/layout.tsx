@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     },
   },
 
-  icons:    { icon: "/icon.png?v=3", apple: "/icon.png?v=3" },
+  icons:    { icon: "/icon.png?v=4", apple: "/icon.png?v=4" },
   manifest: "/site.webmanifest",
 
   alternates: {
