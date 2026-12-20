@@ -172,7 +172,8 @@ export default function JwtReaderPage() {
         { name: "URL Encoder",    slug: "url-encoder",    desc: "Encode and decode URLs safely" },
       ]}
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
         {/* Input */}
         <div className="flex flex-col gap-2">
@@ -324,6 +325,7 @@ export default function JwtReaderPage() {
             </JwtCard>
           </div>
         )}
+        </div>
 
         {/* SEO & Educational Content */}
         <section className="mt-4 pt-6 border-t border-[#E5E5E5] flex flex-col gap-3 text-[13.5px] text-[#6B6B6B] leading-relaxed">
