@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { CommandSearch } from "@/components/ui/CommandSearch";
 
 const NAV_LINKS = [
   { label: "Tools", href: "/tools" },
@@ -61,6 +62,7 @@ export function Navbar() {
 
           {/* ── Right slot ── */}
           <div className="flex items-center gap-3 shrink-0">
+            <CommandSearch />
             <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#6B6B6B] leading-none">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               100% Client-Side
