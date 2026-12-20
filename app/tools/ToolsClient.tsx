@@ -48,8 +48,8 @@ export function ToolsClient() {
   );
 
   const headingLabel = activeCategory === "All"
-    ? "All Free Online Tools — DevKit25"
-    : `Free ${activeCategory} Tools Online — DevKit25`;
+    ? "All Free Online Tools"
+    : `Free ${activeCategory} Tools`;
 
   function handleCategoryClick(cat: SidebarCategory) {
     setActiveCategory(cat);
@@ -116,8 +116,8 @@ export function ToolsClient() {
         <div className="flex-1 min-w-0">
 
           {/* ── H1 with keyword ── */}
-          <div className="flex items-baseline gap-2.5 mb-4">
-            <h1 className="text-[28px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em] m-0">
+          <div className="flex flex-wrap items-baseline gap-2.5 mb-5">
+            <h1 className="text-[26px] sm:text-[28px] font-[500] text-[#0A0A0A] leading-tight tracking-[-0.02em] m-0">
               {headingLabel}
             </h1>
             <span className="text-[14px] font-[400] text-[#6B6B6B] leading-none">
@@ -137,11 +137,11 @@ export function ToolsClient() {
               placeholder={activeCategory === "All" ? "Search all tools..." : `Search ${activeCategory} tools...`}
               aria-label={`Search ${activeCategory === "All" ? "all" : activeCategory} tools`}
               className={cn(
-                "w-full h-9 pl-9 pr-4 rounded-[8px]",
-                "border border-[#E5E5E5] bg-white",
+                "w-full h-10 pl-9 pr-9 rounded-[8px]",
+                "border border-[#E5E5E5] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
                 "text-[14px] font-[400] text-[#0A0A0A]",
                 "placeholder:text-[#6B6B6B]",
-                "outline-none focus:border-[#0A0A0A] transition-colors duration-100"
+                "outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all duration-150"
               )}
             />
             {query && (
@@ -168,13 +168,13 @@ export function ToolsClient() {
                     className={cn(
                       "group flex flex-col gap-3",
                       "bg-white border border-[#E5E5E5] rounded-[12px] p-4",
-                      "transition-colors duration-100 hover:border-[#0A0A0A]",
+                      "transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:-translate-y-0.5",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]",
                       "focus-visible:ring-offset-2 focus-visible:rounded-[12px]"
                     )}
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-[6px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-[6px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0 transition-colors duration-150 group-hover:bg-[#EFEFEF] group-hover:border-[#D0D0D0]">
                         <ToolIcon category={tool.category} />
                       </div>
                       <span className="text-[14px] font-[500] text-[#0A0A0A] leading-snug tracking-[-0.01em] flex-1 min-w-0 truncate">
@@ -189,7 +189,7 @@ export function ToolsClient() {
                       <span className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.05em] leading-none">
                         {tool.category}
                       </span>
-                      <span className="text-[12px] text-[#6B6B6B] group-hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
+                      <span className="text-[12px] text-[#6B6B6B] group-hover:text-[#0A0A0A] group-hover:translate-x-0.5 transition-all duration-150 leading-none">
                         Open →
                       </span>
                     </div>

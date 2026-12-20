@@ -43,7 +43,7 @@ const linkClass = cn(
 
 export function Footer() {
   return (
-    <footer className="w-full bg-white border-t border-[#E5E5E5]">
+    <footer className="w-full bg-[#FAFAFA] border-t border-[#E5E5E5]">
 
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">

@@ -23,7 +23,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-white border-b border-[#E5E5E5]">
+      <header className="sticky top-0 z-50 w-full bg-white/85 backdrop-blur-md border-b border-[#E5E5E5]">
         <div className="mx-auto max-w-6xl px-5 h-14 flex items-center justify-between gap-6">
 
           {/* ── Logo ── */}
@@ -40,24 +40,31 @@ export function Navbar() {
 
           {/* ── Center nav (desktop) ── */}
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-            {NAV_LINKS.map(({ label, href }) => (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "px-3 py-1.5 rounded-md text-[14px] font-[400] leading-none transition-colors duration-100",
-                  pathname === href || pathname.startsWith(href + "/")
-                    ? "text-[#0A0A0A]"
-                    : "text-[#6B6B6B] hover:text-[#0A0A0A]"
-                )}
-              >
-                {label}
-              </Link>
-            ))}
+            {NAV_LINKS.map(({ label, href }) => {
+              const isActive = pathname === href || pathname.startsWith(href + "/");
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={cn(
+                    "px-3 py-1.5 rounded-md text-[14px] leading-none transition-colors duration-150",
+                    isActive
+                      ? "text-[#0A0A0A] font-[500] bg-[#F5F5F5]"
+                      : "text-[#6B6B6B] font-[400] hover:text-[#0A0A0A] hover:bg-[#F5F5F5]/70"
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* ── Right slot ── */}
           <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#6B6B6B] leading-none">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+              100% Client-Side
+            </span>
             {/* Hamburger (mobile) */}
             <button
               type="button"

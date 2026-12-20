@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
-import { TOOLS, TOOL_CATEGORIES, filterTools, type ToolCategory } from "@/lib/tools";
+import { TOOLS, TOOL_CATEGORIES, CATEGORY_COUNTS, filterTools, type ToolCategory } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 type Category = ToolCategory | "All";
@@ -40,13 +40,13 @@ function ToolCard({ tool, large = false }: { tool: typeof TOOLS[0]; large?: bool
       className={cn(
         "group flex flex-col gap-3 bg-white border border-[#E5E5E5] rounded-[12px]",
         large ? "p-5" : "p-4",
-        "transition-colors duration-100 hover:border-[#0A0A0A]",
+        "transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_4px_12px_rgba(0,0,0,0.05)] hover:-translate-y-0.5",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 focus-visible:rounded-[12px]"
       )}
     >
       <div className="flex items-center gap-2.5">
         <div className={cn(
-          "rounded-[8px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0",
+          "rounded-[8px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0 transition-colors duration-150 group-hover:bg-[#EFEFEF] group-hover:border-[#D0D0D0]",
           large ? "w-9 h-9" : "w-8 h-8"
         )}>
           <ToolIcon category={tool.category} />
@@ -66,7 +66,7 @@ function ToolCard({ tool, large = false }: { tool: typeof TOOLS[0]; large?: bool
         <span className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.05em] leading-none">
           {tool.category}
         </span>
-        <span className="text-[12px] text-[#6B6B6B] group-hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
+        <span className="text-[12px] text-[#6B6B6B] group-hover:text-[#0A0A0A] group-hover:translate-x-0.5 transition-all duration-150 leading-none">
           Open →
         </span>
       </div>
@@ -93,8 +93,8 @@ export default function HomePage() {
     <div className="w-full">
 
       {/* ══ Hero ══════════════════════════════════════════════ */}
-      <section className="w-full border-b border-[#E5E5E5]" aria-labelledby="hero-heading">
-        <div className="mx-auto max-w-3xl px-5 pt-20 pb-16 flex flex-col items-center text-center gap-5">
+      <section className="w-full border-b border-[#E5E5E5] bg-gradient-to-b from-[#FAFAFA] to-white" aria-labelledby="hero-heading">
+        <div className="mx-auto max-w-3xl px-5 pt-16 sm:pt-20 pb-14 sm:pb-16 flex flex-col items-center text-center gap-5">
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E5E5E5] bg-[#F5F5F5]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A]" />
@@ -126,12 +126,24 @@ export default function HomePage() {
               placeholder="Search tools — try 'JWT', 'PDF', 'compress'..."
               aria-label="Search all tools"
               className={cn(
-                "w-full h-11 pl-10 pr-4 rounded-[10px]",
-                "border border-[#E5E5E5] bg-white",
+                "w-full h-11 pl-10 pr-9 rounded-[10px]",
+                "border border-[#E5E5E5] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
                 "text-[14px] font-[400] text-[#0A0A0A] placeholder:text-[#6B6B6B]",
-                "outline-none focus:border-[#0A0A0A] transition-colors duration-100"
+                "outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all duration-150"
               )}
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute inset-y-0 right-3 flex items-center text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 focus-visible:outline-none"
+              >
+                <svg className="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <line x1="2" y1="2" x2="12" y2="12" /><line x1="12" y1="2" x2="2" y2="12" />
+                </svg>
+              </button>
+            )}
           </div>
         </div>
       </section>
@@ -142,9 +154,17 @@ export default function HomePage() {
         {/* ── Popular tools (hidden when filtering) ── */}
         {!isFiltering && (
           <div className="mb-10">
-            <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none mb-4 m-0">
-              Popular
-            </p>
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none m-0">
+                Popular
+              </p>
+              <Link
+                href="/tools"
+                className="text-[12px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-150 leading-none"
+              >
+                View all →
+              </Link>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {popularTools.map((tool) => (
                 <ToolCard key={tool.slug} tool={tool} large />
@@ -161,6 +181,7 @@ export default function HomePage() {
         >
           {CATEGORIES.map((cat) => {
             const active = activeTab === cat;
+            const count = cat === "All" ? TOOLS.length : (CATEGORY_COUNTS[cat] ?? 0);
             return (
               <button
                 key={cat}
@@ -168,14 +189,17 @@ export default function HomePage() {
                 aria-selected={active}
                 onClick={() => { setActiveTab(cat); setQuery(""); }}
                 className={cn(
-                  "shrink-0 h-8 px-3.5 rounded-full border text-[13px] font-[500] leading-none transition-colors duration-100",
+                  "shrink-0 h-8 px-3.5 rounded-full border text-[13px] font-[500] leading-none transition-all duration-150 inline-flex items-center gap-1.5",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-1",
                   active
                     ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
                     : "bg-[#F5F5F5] text-[#6B6B6B] border-[#E5E5E5] hover:text-[#0A0A0A] hover:border-[#D0D0D0]"
                 )}
               >
-                {cat}
+                <span>{cat}</span>
+                <span className={cn("text-[11px] tabular-nums", active ? "text-white/70" : "text-[#9B9B9B]")}>
+                  {count}
+                </span>
               </button>
             );
           })}
@@ -228,7 +252,7 @@ export default function HomePage() {
       </section>
 
       {/* ══ CTA ═══════════════════════════════════════════════ */}
-      <section className="border-t border-[#E5E5E5]" aria-label="Call to action">
+      <section className="border-t border-[#E5E5E5] bg-[#FAFAFA]" aria-label="Call to action">
         <div className="mx-auto max-w-6xl px-5 py-14 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex flex-col gap-1 text-center sm:text-left">
             <p className="text-[15px] font-[500] text-[#0A0A0A] m-0 tracking-[-0.01em]">Have a tool suggestion?</p>
