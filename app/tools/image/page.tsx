@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 // Image tools + QR generator (Converter category but image-adjacent)
 const imageTools = TOOLS.filter(
-  (t) => t.category === "Image" || t.slug === "qr-generator"
+  (t) => t.category === "Image & Design" || t.slug === "qr-generator"
 );
 
 export default function ImageToolsPage() {

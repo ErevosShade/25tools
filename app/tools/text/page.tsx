@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const textTools = TOOLS.filter(
-  (t) => t.category === "Text" || t.slug === "password-generator" || t.slug === "markdown-to-html"
+  (t) => t.category === "Text & Writing" || t.slug === "password-generator" || t.slug === "markdown-to-html"
 );
 
 export default function TextToolsPage() {
