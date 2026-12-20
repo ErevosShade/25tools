@@ -17,23 +17,6 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
   },
 
-  async redirects() {
-    return [
-      {
-        source:      "/",
-        has:         [{ type: "host", value: "25tools.vercel.app" }],
-        destination: "https://griffinkit.tech/",
-        permanent:   true,
-      },
-      {
-        source:      "/:path*",
-        has:         [{ type: "host", value: "25tools.vercel.app" }],
-        destination: "https://griffinkit.tech/:path*",
-        permanent:   true,
-      },
-    ];
-  },
-
   async headers() {
     return [
       {
@@ -59,6 +42,19 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // Domain migration redirects (25tools.vercel.app -> griffinkit.tech)
+      {
+        source:      "/",
+        has:         [{ type: "host", value: "25tools.vercel.app" }],
+        destination: "https://griffinkit.tech/",
+        permanent:   true,
+      },
+      {
+        source:      "/:path*",
+        has:         [{ type: "host", value: "25tools.vercel.app" }],
+        destination: "https://griffinkit.tech/:path*",
+        permanent:   true,
+      },
       // Slug rename redirect
       {
         source:      "/tools/pdf-cutter",
