@@ -66,9 +66,9 @@ export const TOOLS: Tool[] = [
   {
     name: "URL Encoder", slug: "url-encoder", category: "Developer",
     desc: "Encode and decode URLs safely", free: true,
-    metaTitle: "URL Encoder Online Free — Encode & Decode URLs | 25tools",
-    metaDescription: "Encode and decode URLs instantly in your browser. Free online URL encoder and decoder — no sign-up, instant results. — 25tools",
-    keywords: ["25tools url encoder","url encoder online free","url encode decode online"],
+    metaTitle: "URL Encoder & Decoder Online — Free, Instant, No Signup | 25tools",
+    metaDescription: "Encode and decode URLs online in 1 second. Free URL encoder/decoder — 100% client-side in your browser, zero uploads. — 25tools",
+    keywords: ["25tools url encoder","url encoder online free","url encode online","url encode decode online"],
     faqs: [
       { question: "What is URL encoding used for?",                    answer: "URL encoding converts special characters so they can be safely used in URLs." },
       { question: "What is the difference between encode and decode?", answer: "Encoding converts text to URL-safe format; decoding reverses it." },
@@ -186,11 +186,14 @@ export const TOOLS: Tool[] = [
   {
     name: "JWT Reader", slug: "jwt-reader", category: "Security & Crypto",
     desc: "Decode and inspect JWT tokens instantly", free: true,
-    metaTitle: "JWT Decoder Online Free — Read & Inspect JWT Tokens | 25tools",
-    metaDescription: "Decode and inspect JWT tokens instantly. View header, payload and expiry free — no sign-up, your token never leaves your browser. — 25tools",
-    keywords: ["25tools jwt decoder","jwt decoder online free","decode jwt online"],
+    metaTitle: "JWT Decoder & Reader Online — Free, No Signup, 100% Private | 25tools",
+    metaDescription: "Decode and read JWT tokens online instantly. Free JWT decoder & token reader — runs 100% in your browser, your tokens are never uploaded. — 25tools",
+    keywords: ["25tools jwt decoder","jwt reader","token reader","jwt token reader","jwt decode online","jwt decoder online free"],
     faqs: [
-      { question: "Is it safe to paste my JWT here?",  answer: "Yes. The token is decoded entirely in your browser." },
+      { question: "Is it safe to paste my JWT here?", answer: "Yes. This JWT decoder & reader runs 100% in your browser using JavaScript. Your token is never uploaded or logged anywhere." },
+      { question: "What are the three parts of a JWT (Header, Payload, Signature)?", answer: "A JSON Web Token consists of a Header (algorithm & token type), Payload (claims/user data), and Signature (used by the server to verify authenticity), separated by dots." },
+      { question: "Can this JWT reader verify the signature?", answer: "No. Signature verification requires your private secret key, which you should never paste into any website. This tool safely decodes the header, payload, and expiry." },
+      { question: "How do I check if a JWT token is expired?", answer: "Paste your token above — the reader automatically parses the 'exp' (expiration) claim and shows whether the token is valid or expired." },
     ],
   },
   {
