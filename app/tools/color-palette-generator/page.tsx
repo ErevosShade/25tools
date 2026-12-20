@@ -159,10 +159,10 @@ export default function ColorPaletteGeneratorPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="Color Palette & Harmony Generator"
       description="Generate harmonious 5-color palettes using color theory rules and export CSS variables."
       category="Image"
-      slug="color-palette-generator"
     >
       <div className="space-y-6">
         {/* Controls */}

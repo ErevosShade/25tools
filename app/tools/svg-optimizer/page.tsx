@@ -60,10 +60,10 @@ export default function SvgOptimizerPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="SVG Cleaner & Minifier"
       description="Clean, minify, and optimize SVG markup in your browser by stripping metadata, comments, and redundant whitespace."
       category="Image"
-      slug="svg-optimizer"
     >
       <div className="space-y-6">
         {/* Options & Stats */}

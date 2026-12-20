@@ -102,10 +102,10 @@ export default function PdfTextExtractorPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="PDF Text Extractor"
       description="Extract all readable text from any PDF document directly in your browser. Zero server uploads."
       category="PDF"
-      slug="pdf-text-extractor"
     >
       <div className="space-y-6">
         {/* Dropzone */}

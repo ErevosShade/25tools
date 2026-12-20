@@ -49,10 +49,10 @@ export default function PxToRemConverterPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="CSS PX ↔ REM / EM Converter"
       description="Convert pixels (px) to rem/em and back with a customizable root font size and quick reference table."
       category="Image"
-      slug="px-to-rem-converter"
     >
       <div className="space-y-6">
         {/* Base font size */}

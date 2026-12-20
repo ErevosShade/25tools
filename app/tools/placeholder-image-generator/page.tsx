@@ -48,10 +48,10 @@ export default function PlaceholderImageGeneratorPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="Custom Placeholder Image Generator"
       description="Generate custom-sized placeholder PNG images with custom colors and text using HTML5 Canvas."
       category="Image"
-      slug="placeholder-image-generator"
     >
       <div className="space-y-6">
         {/* Controls */}

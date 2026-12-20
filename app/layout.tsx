@@ -32,10 +32,6 @@ export const metadata: Metadata = {
   },
   publisher: "25tools",
 
-  verification: {
-    google: "PASTE_YOUR_CODE_HERE",
-  },
-
   openGraph: {
     type:        "website",
     locale:      "en_US",

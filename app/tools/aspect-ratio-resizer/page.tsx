@@ -66,10 +66,10 @@ export default function AspectRatioResizerPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="Social Media Image Size & Ratio Guide"
       description="Browse up-to-date social media image dimensions and aspect ratios, and scale any preset cleanly."
       category="Image"
-      slug="aspect-ratio-resizer"
     >
       <div className="space-y-6">
         {/* Interactive Scaler */}

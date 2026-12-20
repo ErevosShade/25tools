@@ -121,10 +121,10 @@ export default function MarkdownToPdfPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="Markdown to PDF"
       description="Write or paste Markdown, preview it live, and export a clean PDF document in your browser."
       category="PDF"
-      slug="markdown-to-pdf"
     >
       <div className="space-y-4">
         {/* Toolbar */}

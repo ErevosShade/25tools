@@ -135,10 +135,10 @@ export default function PdfPageCounterPage() {
 
   return (
     <ToolPageWrapper
+      isFree
       toolName="PDF Page & Info Inspector"
       description="Count PDF pages, inspect page dimensions, and view document metadata instantly in your browser."
       category="PDF"
-      slug="pdf-page-counter"
     >
       <div className="space-y-6">
         <div
