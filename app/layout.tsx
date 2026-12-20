@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   ],
   authors:   [{ name: "25tools", url: BASE_URL }],
   creator:   "25tools",
+  verification: {
+    google: "0zjvvGzTzRVTnW3i_Dg6SF5RTx1iNn4IdgKF9T3uwjI",
+  },
   publisher: "25tools",
 
   verification: {
