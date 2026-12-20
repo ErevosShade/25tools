@@ -260,6 +260,27 @@ export default function JwtReaderPage() {
             </JwtCard>
           </div>
         )}
+
+        {/* SEO & Educational Content */}
+        <section className="mt-4 pt-6 border-t border-[#E5E5E5] flex flex-col gap-3 text-[13.5px] text-[#6B6B6B] leading-relaxed">
+          <h2 className="text-[15px] font-[500] text-[#0A0A0A] m-0">
+            What is a JWT Decoder &amp; Reader?
+          </h2>
+          <p className="m-0">
+            A <strong className="font-[500] text-[#0A0A0A]">JWT decoder</strong> (or{" "}
+            <strong className="font-[500] text-[#0A0A0A]">JWT reader</strong>) lets you decode
+            JSON Web Tokens online directly in your browser. Every token has three dot-separated
+            Base64URL parts:
+          </p>
+          <ul className="list-disc pl-5 m-0 flex flex-col gap-1">
+            <li><strong className="font-[500] text-[#0A0A0A]">Header:</strong> Specifies the signing algorithm (e.g. HS256, RS256) and token type.</li>
+            <li><strong className="font-[500] text-[#0A0A0A]">Payload:</strong> Contains claims such as user ID (<code className="font-mono text-[12px]">sub</code>), issuer (<code className="font-mono text-[12px]">iss</code>), and expiration (<code className="font-mono text-[12px]">exp</code>).</li>
+            <li><strong className="font-[500] text-[#0A0A0A]">Signature:</strong> Cryptographic proof verified by your backend server using your secret or public key.</li>
+          </ul>
+          <p className="m-0">
+            Everything runs 100% client-side in your browser — your tokens are never uploaded or logged.
+          </p>
+        </section>
       </div>
     </ToolPageWrapper>
   );

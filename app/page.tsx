@@ -10,7 +10,7 @@ type Category = ToolCategory | "All";
 const CATEGORIES: Category[] = ["All", ...TOOL_CATEGORIES];
 
 // Pinned popular tools (highest search volume)
-const POPULAR_SLUGS = ["image-compressor", "pdf-merger", "json-formatter", "page-trim"];
+const POPULAR_SLUGS = ["jwt-reader", "image-compressor", "pdf-merger", "json-formatter"];
 
 function SearchIcon() {
   return (
