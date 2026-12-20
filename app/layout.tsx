@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     google: "0zjvvGzTzRVTnW3i_Dg6SF5RTx1iNn4IdgKF9T3uwjI",
   },
   publisher: "GriffinKit",
+  icons: {
+    icon:  "/icon.png?v=3",
+    apple: "/icon.png?v=3",
+  },
 
   openGraph: {
     type:        "website",
