@@ -80,8 +80,10 @@ function JwtCard({
   );
 }
 
+const SAMPLE_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+
 export default function JwtReaderPage() {
-  const [input,   setInput]   = useState("");
+  const [input,   setInput]   = useState(SAMPLE_JWT);
   const [decoded, setDecoded] = useState<JwtParts | null>(null);
   const [error,   setError]   = useState("");
 
