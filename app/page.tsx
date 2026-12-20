@@ -98,13 +98,6 @@ export default function HomePage() {
       <section className="w-full border-b border-[#E5E5E5] bg-gradient-to-b from-[#FAFAFA] to-white" aria-labelledby="hero-heading">
         <div className="mx-auto max-w-3xl px-5 pt-16 sm:pt-20 pb-14 sm:pb-16 flex flex-col items-center text-center gap-5">
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#E5E5E5] bg-[#F5F5F5]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A]" />
-            <span className="text-[12px] font-[500] text-[#0A0A0A] leading-none">
-              {TOOLS.length} free tools, no sign-up
-            </span>
-          </div>
-
           <h1
             id="hero-heading"
             className="text-[clamp(2rem,5vw,3.25rem)] font-[500] text-[#0A0A0A] leading-[1.1] tracking-[-0.03em] text-balance m-0"
@@ -113,8 +106,7 @@ export default function HomePage() {
           </h1>
 
           <p className="text-[16px] font-[400] text-[#6B6B6B] leading-relaxed max-w-lg m-0">
-            JSON formatters, PDF tools, image compressors and more — all free, all instant,
-            all in your browser. No sign-up ever.
+            Fast, private, zero-upload tools that run 100% in your browser. No sign-up, no tracking.
           </p>
 
           <div className="relative w-full max-w-xl mt-2">
