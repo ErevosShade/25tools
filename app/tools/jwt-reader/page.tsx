@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import Link from "next/link";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -281,6 +282,12 @@ export default function JwtReaderPage() {
           </ul>
           <p className="m-0">
             Everything runs 100% client-side in your browser — your tokens are never uploaded or logged.
+          </p>
+          <p className="m-0">
+            Need to create or sign a new token?{" "}
+            <Link href="/tools/jwt-generator" className="text-[#0A0A0A] font-[500] underline underline-offset-2 hover:no-underline">
+              Open JWT Encoder →
+            </Link>
           </p>
         </section>
       </div>
