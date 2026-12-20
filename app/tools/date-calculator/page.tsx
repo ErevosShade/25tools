@@ -1,0 +1,230 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { cn } from "@/lib/utils";
+
+function calculateDateDiff(startStr: string, endStr: string) {
+  if (!startStr || !endStr) return null;
+  const start = new Date(startStr + "T00:00:00");
+  const end = new Date(endStr + "T00:00:00");
+  if (isNaN(start.getTime()) || isNaN(end.getTime())) return null;
+
+  const isNegative = end < start;
+  const d1 = isNegative ? end : start;
+  const d2 = isNegative ? start : end;
+
+  let years = d2.getFullYear() - d1.getFullYear();
+  let months = d2.getMonth() - d1.getMonth();
+  let days = d2.getDate() - d1.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    const prevMonth = new Date(d2.getFullYear(), d2.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const totalMs = d2.getTime() - d1.getTime();
+  const totalDays = Math.round(totalMs / 86400000);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const remainingDays = totalDays % 7;
+  const totalHours = totalDays * 24;
+  const totalMinutes = totalHours * 60;
+
+  return {
+    isNegative,
+    years,
+    months,
+    days,
+    totalDays,
+    totalWeeks,
+    remainingDays,
+    totalHours,
+    totalMinutes,
+  };
+}
+
+export default function DateCalculatorPage() {
+  const today = new Date().toISOString().slice(0, 10);
+  const [mode, setMode] = useState<"diff" | "age">("diff");
+  const [startDate, setStartDate] = useState("2025-01-01");
+  const [endDate, setEndDate] = useState(today);
+  const [birthDate, setBirthDate] = useState("1998-06-15");
+
+  const diffResult = useMemo(
+    () => calculateDateDiff(startDate, endDate),
+    [startDate, endDate]
+  );
+
+  const ageResult = useMemo(() => {
+    const res = calculateDateDiff(birthDate, today);
+    if (!res) return null;
+    const b = new Date(birthDate + "T00:00:00");
+    const t = new Date(today + "T00:00:00");
+    const nextBday = new Date(t.getFullYear(), b.getMonth(), b.getDate());
+    if (nextBday < t) nextBday.setFullYear(t.getFullYear() + 1);
+    const daysToNext = Math.round((nextBday.getTime() - t.getTime()) / 86400000);
+    return { ...res, daysToNext };
+  }, [birthDate, today]);
+
+  return (
+    <ToolPageWrapper
+      toolName="Date Difference & Age Calculator"
+      description="Calculate the exact duration between two dates in years, months, weeks, and days, or find your exact age and next birthday countdown."
+      category="Date & Time"
+      isFree={true}
+      howItWorks={[
+        "Switch between 'Date Difference' and 'Age Calculator' modes.",
+        "Pick your start and end dates (or your date of birth).",
+        "View the exact breakdown in years, months, days, total weeks, and total hours.",
+      ]}
+      relatedTools={[
+        { name: "Timezone Converter", slug: "timezone-converter", desc: "Compare times across global timezones" },
+        { name: "Timestamp Converter", slug: "timestamp-converter", desc: "Convert Unix timestamps to dates and back" },
+        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
+      ]}
+    >
+      <div className="flex flex-col gap-5">
+        {/* Mode Tabs */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setMode("diff")}
+            className={cn(
+              "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
+              mode === "diff"
+                ? "bg-[#0A0A0A] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
+            )}
+          >
+            Date Difference
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("age")}
+            className={cn(
+              "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
+              mode === "age"
+                ? "bg-[#0A0A0A] text-white"
+                : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
+            )}
+          >
+            Age Calculator
+          </button>
+        </div>
+
+        {mode === "diff" ? (
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[12px] border border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
+                  Start Date
+                </label>
+                <input
+                  type="date"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  className="h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
+                />
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <label className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
+                  End Date
+                </label>
+                <input
+                  type="date"
+                  value={endDate}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  className="h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
+                />
+              </div>
+            </div>
+
+            {diffResult && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-3 p-5 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em] mb-1">
+                    Exact Duration {diffResult.isNegative ? "(End is before Start)" : ""}
+                  </div>
+                  <div className="text-[24px] font-[600] text-[#0A0A0A]">
+                    {diffResult.years} {diffResult.years === 1 ? "year" : "years"},{" "}
+                    {diffResult.months} {diffResult.months === 1 ? "month" : "months"},{" "}
+                    {diffResult.days} {diffResult.days === 1 ? "day" : "days"}
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Total Days</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {diffResult.totalDays.toLocaleString()}
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Total Weeks</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {diffResult.totalWeeks.toLocaleString()}w {diffResult.remainingDays}d
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Total Hours</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {diffResult.totalHours.toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-[#FAFAFA]">
+              <label className="block text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em] mb-1.5">
+                Date of Birth
+              </label>
+              <input
+                type="date"
+                value={birthDate}
+                max={today}
+                onChange={(e) => setBirthDate(e.target.value)}
+                className="h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A] w-full sm:w-64"
+              />
+            </div>
+
+            {ageResult && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-3 p-5 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em] mb-1">
+                    Your Exact Age
+                  </div>
+                  <div className="text-[24px] font-[600] text-[#0A0A0A]">
+                    {ageResult.years} years, {ageResult.months} months, {ageResult.days} days
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Next Birthday</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {ageResult.daysToNext === 0 ? "Today! 🎉" : `In ${ageResult.daysToNext} days`}
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Days Lived</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {ageResult.totalDays.toLocaleString()}
+                  </div>
+                </div>
+                <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-white">
+                  <div className="text-[11px] text-[#6B6B6B] uppercase tracking-[0.04em]">Hours Lived</div>
+                  <div className="text-[20px] font-[600] font-mono text-[#0A0A0A] mt-1">
+                    {ageResult.totalHours.toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </ToolPageWrapper>
+  );
+}

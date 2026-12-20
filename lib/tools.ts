@@ -1,9 +1,11 @@
 export type ToolCategory =
   | "Developer"
+  | "Security & Crypto"
   | "PDF"
-  | "Image"
-  | "Text"
-  | "Converter";
+  | "Image & Design"
+  | "Text & Writing"
+  | "Converter & Data"
+  | "Date, Time & Math";
 
 export interface ToolFaq {
   question: string;
@@ -24,16 +26,16 @@ export interface Tool {
 
 export const TOOLS: Tool[] = [
 
-  // ── Developer (10) ───────────────────────────────────────
+  // ── Developer (15) ────────────────────────────────────────
   {
     name: "JSON Formatter", slug: "json-formatter", category: "Developer",
     desc: "Format and validate JSON instantly", free: true,
     metaTitle: "JSON Formatter Online Free — Validate & Beautify JSON | 25tools",
     metaDescription: "Format, validate and beautify JSON instantly in your browser. Free JSON formatter and validator — no sign-up, no limits. — 25tools",
-    keywords: ["25tools json formatter","json formatter online free","json formatter online","format json online","json validator online","json beautifier free","json pretty print online","json minifier online"],
+    keywords: ["25tools json formatter","json formatter online free","format json online","json validator online"],
     faqs: [
-      { question: "Is the JSON formatter free to use?",         answer: "Yes, completely free with no sign-up or account required. It will always be free." },
-      { question: "Does my JSON data get sent to a server?",    answer: "No. Everything runs entirely in your browser using JavaScript. Your data never leaves your device." },
+      { question: "Is the JSON formatter free to use?",         answer: "Yes, completely free with no sign-up or account required." },
+      { question: "Does my JSON data get sent to a server?",    answer: "No. Everything runs entirely in your browser using JavaScript." },
       { question: "Is there a file size limit for JSON input?", answer: "There is no enforced file size limit. The tool runs locally in your browser." },
     ],
   },
@@ -42,11 +44,11 @@ export const TOOLS: Tool[] = [
     desc: "Test regex patterns with live highlighting", free: true,
     metaTitle: "Regex Tester Online Free — Test Regular Expressions | 25tools",
     metaDescription: "Test regex patterns with live match highlighting. Free online regex tester — no sign-up, works instantly in your browser. — 25tools",
-    keywords: ["25tools regex tester","regex tester online free","regex tester online","test regex online","regex pattern tester","regular expression tester","regex checker online","regex validator free"],
+    keywords: ["25tools regex tester","regex tester online free","test regex online","regular expression tester"],
     faqs: [
       { question: "Which regex flags are supported?",          answer: "The tester supports g (global), i (case-insensitive), and m (multiline) flags." },
-      { question: "Does the regex tester support lookaheads?", answer: "Yes. It uses the native JavaScript RegExp engine which supports all modern regex features." },
-      { question: "Is my test data private?",                  answer: "Completely. The regex tester runs entirely in your browser. Nothing is sent to any server." },
+      { question: "Does the regex tester support lookaheads?", answer: "Yes. It uses the native JavaScript RegExp engine." },
+      { question: "Is my test data private?",                  answer: "Completely. Nothing is sent to any server." },
     ],
   },
   {
@@ -54,11 +56,11 @@ export const TOOLS: Tool[] = [
     desc: "Encode and decode Base64 strings", free: true,
     metaTitle: "Base64 Encoder Online Free — Encode & Decode Base64 | 25tools",
     metaDescription: "Encode and decode Base64 strings instantly. Free online Base64 encoder and decoder — no sign-up, runs in your browser. — 25tools",
-    keywords: ["25tools base64 encoder","base64 encoder online free","base64 encode decode online","base64 encoder decoder","encode base64 online","decode base64 online","base64 converter free","base64 string encoder"],
+    keywords: ["25tools base64 encoder","base64 encoder online free","base64 encode decode online"],
     faqs: [
-      { question: "What is Base64 encoding used for?",   answer: "Base64 is used to encode binary data for text-based protocols, embed images in CSS/HTML, and encode JWTs." },
-      { question: "Can I decode any Base64 string?",     answer: "Yes, as long as the string is valid Base64. Invalid input shows an error message." },
-      { question: "Does this handle Unicode characters?",answer: "Yes. The encoder uses encodeURIComponent before btoa to handle Unicode correctly." },
+      { question: "What is Base64 encoding used for?",   answer: "Base64 is used to encode binary data for text-based protocols and data URIs." },
+      { question: "Can I decode any Base64 string?",     answer: "Yes, as long as the string is valid Base64." },
+      { question: "Does this handle Unicode characters?",answer: "Yes. Unicode characters are handled properly." },
     ],
   },
   {
@@ -66,35 +68,11 @@ export const TOOLS: Tool[] = [
     desc: "Encode and decode URLs safely", free: true,
     metaTitle: "URL Encoder Online Free — Encode & Decode URLs | 25tools",
     metaDescription: "Encode and decode URLs instantly in your browser. Free online URL encoder and decoder — no sign-up, instant results. — 25tools",
-    keywords: ["25tools url encoder","url encoder online free","url encode decode online","url encoder decoder","encode url online free","url encoding tool","percent encode url","url decoder online"],
+    keywords: ["25tools url encoder","url encoder online free","url encode decode online"],
     faqs: [
-      { question: "What is URL encoding used for?",                    answer: "URL encoding converts special characters so they can be safely used in URLs and query strings." },
-      { question: "What is the difference between encode and decode?", answer: "Encoding converts text to URL-safe format; decoding reverses it using decodeURIComponent." },
-      { question: "Is my data sent to a server?",                     answer: "No. URL encoding happens entirely in your browser using built-in JavaScript functions." },
-    ],
-  },
-  {
-    name: "JWT Reader", slug: "jwt-reader", category: "Developer",
-    desc: "Decode and inspect JWT tokens instantly", free: true,
-    metaTitle: "JWT Decoder Online Free — Read & Inspect JWT Tokens | 25tools",
-    metaDescription: "Decode and inspect JWT tokens instantly. View header, payload and expiry free — no sign-up, your token never leaves your browser. — 25tools",
-    keywords: ["25tools jwt decoder","jwt decoder online free","jwt token decoder","decode jwt online","jwt inspector online","json web token decoder","jwt payload viewer","jwt token reader free"],
-    faqs: [
-      { question: "Is it safe to paste my JWT here?",  answer: "Yes. The token is decoded entirely in your browser using JavaScript. Nothing is sent to any server." },
-      { question: "Can you verify the JWT signature?", answer: "No. Signature verification requires the secret key which you should never share. This tool only decodes the payload." },
-      { question: "What is a JWT token?",              answer: "A JSON Web Token is a compact, URL-safe way to represent claims between two parties, commonly used for authentication." },
-    ],
-  },
-  {
-    name: "Color Picker", slug: "color-picker", category: "Developer",
-    desc: "Pick colors and convert between formats", free: true,
-    metaTitle: "Color Picker Online Free — HEX RGB HSL Converter | 25tools",
-    metaDescription: "Pick colors and convert between HEX, RGB and HSL instantly. Free online color picker — no sign-up, runs in your browser. — 25tools",
-    keywords: ["25tools color picker","color picker online free","hex color picker online","rgb to hex converter","hex to rgb converter","color code picker online","hsl color converter","css color picker tool"],
-    faqs: [
-      { question: "Can I enter a HEX code directly?",    answer: "Yes. Click the color swatch to open the browser color picker and input a HEX code directly." },
-      { question: "How are tints and shades generated?", answer: "Tints mix the color with white; shades mix with black at varying proportions." },
-      { question: "Can I copy the color values?",        answer: "Yes. Each format has its own Copy button that copies the value to your clipboard instantly." },
+      { question: "What is URL encoding used for?",                    answer: "URL encoding converts special characters so they can be safely used in URLs." },
+      { question: "What is the difference between encode and decode?", answer: "Encoding converts text to URL-safe format; decoding reverses it." },
+      { question: "Is my data sent to a server?",                     answer: "No. Everything runs locally in your browser." },
     ],
   },
   {
@@ -102,23 +80,11 @@ export const TOOLS: Tool[] = [
     desc: "Generate random UUID v4 strings in bulk", free: true,
     metaTitle: "UUID Generator Online Free — Random UUID v4 Creator | 25tools",
     metaDescription: "Generate random UUID v4 strings instantly. Bulk generate up to 100 UUIDs free — no sign-up, runs in your browser. — 25tools",
-    keywords: ["25tools uuid generator","uuid generator online free","random uuid generator","uuid v4 generator online","generate uuid online","guid generator free","unique id generator online","uuid creator free"],
+    keywords: ["25tools uuid generator","uuid generator online free","random uuid generator","uuid v4 generator"],
     faqs: [
-      { question: "What is a UUID?",                               answer: "A UUID (Universally Unique Identifier) is a 128-bit label used to uniquely identify information in computer systems." },
+      { question: "What is a UUID?",                               answer: "A UUID (Universally Unique Identifier) is a 128-bit label used to uniquely identify information." },
       { question: "Are the generated UUIDs truly unique?",         answer: "UUID v4 uses cryptographically random values making collisions virtually impossible." },
       { question: "What is the difference between UUID and GUID?", answer: "They are the same thing. GUID is Microsoft's term for UUID." },
-    ],
-  },
-  {
-    name: "Timestamp Converter", slug: "timestamp-converter", category: "Developer",
-    desc: "Convert Unix timestamps to human readable dates", free: true,
-    metaTitle: "Timestamp Converter Online Free — Unix to Date | 25tools",
-    metaDescription: "Convert Unix timestamps to dates and back instantly. Free epoch time converter — no sign-up, runs in your browser. — 25tools",
-    keywords: ["25tools timestamp converter","unix timestamp converter","epoch time converter online","timestamp to date online","unix time to date free","epoch converter online","convert unix timestamp free","timestamp decoder online"],
-    faqs: [
-      { question: "What is a Unix timestamp?",       answer: "A Unix timestamp is the number of seconds elapsed since January 1, 1970 (UTC), used widely in programming and databases." },
-      { question: "Does this support milliseconds?", answer: "Yes, the tool automatically detects whether your input is in seconds or milliseconds." },
-      { question: "What timezone does it use?",      answer: "Results are shown in both your local timezone and UTC." },
     ],
   },
   {
@@ -126,10 +92,10 @@ export const TOOLS: Tool[] = [
     desc: "Minify and beautify CSS instantly", free: true,
     metaTitle: "CSS Minifier Online Free — Compress & Beautify CSS | 25tools",
     metaDescription: "Minify and compress CSS instantly in your browser. Free CSS minifier and beautifier — no sign-up, no limits. — 25tools",
-    keywords: ["25tools css minifier","css minifier online free","minify css online","css compressor online","compress css online free","css optimizer online","css beautifier online","css formatter free"],
+    keywords: ["25tools css minifier","css minifier online free","minify css online","css beautifier online"],
     faqs: [
-      { question: "How much can CSS be reduced by minifying?",  answer: "Typically 20–40% depending on how much whitespace and comments your CSS has." },
-      { question: "Does minification affect how my CSS works?", answer: "No. Minification only removes unnecessary characters — the CSS behaves identically." },
+      { question: "How much can CSS be reduced by minifying?",  answer: "Typically 20–40% depending on whitespace and comments." },
+      { question: "Does minification affect how my CSS works?", answer: "No. Minification only removes unnecessary characters." },
       { question: "Can I also beautify minified CSS?",          answer: "Yes, use the Beautify button to format minified CSS back into readable code." },
     ],
   },
@@ -138,25 +104,165 @@ export const TOOLS: Tool[] = [
     desc: "Convert Markdown to HTML with live preview", free: true,
     metaTitle: "Markdown to HTML Online Free — Live Preview | 25tools",
     metaDescription: "Convert Markdown to HTML with live preview. Free online Markdown converter — no sign-up, instant results in browser. — 25tools",
-    keywords: ["25tools markdown to html","markdown to html converter","markdown converter online free","md to html online","markdown preview online","markdown editor free","convert markdown online","markdown html generator"],
+    keywords: ["25tools markdown to html","markdown to html converter","md to html online"],
     faqs: [
-      { question: "Which Markdown flavour is supported?",answer: "The tool uses the marked library which supports CommonMark and GitHub Flavored Markdown (GFM)." },
+      { question: "Which Markdown flavour is supported?",answer: "Supports CommonMark and GitHub Flavored Markdown (GFM)." },
       { question: "Can I preview the rendered output?",  answer: "Yes, switch between rendered preview and raw HTML source with one click." },
-      { question: "Is my Markdown saved?",               answer: "No, content is not saved anywhere. Copy or download your HTML before leaving the page." },
+      { question: "Is my Markdown saved?",               answer: "No, content is not saved anywhere." },
+    ],
+  },
+  {
+    name: "HTML Formatter & Minifier", slug: "html-formatter", category: "Developer",
+    desc: "Format, indent, or minify HTML markup", free: true,
+    metaTitle: "HTML Formatter & Minifier Online Free | 25tools",
+    metaDescription: "Format, beautify, or minify HTML markup instantly in your browser. Free online HTML formatter — no sign-up. — 25tools",
+    keywords: ["html formatter","html minifier","beautify html online","format html"],
+    faqs: [
+      { question: "Does this run in my browser?", answer: "Yes, 100% client-side with no server uploads." },
+    ],
+  },
+  {
+    name: "SQL Formatter", slug: "sql-formatter", category: "Developer",
+    desc: "Beautify and indent SQL queries cleanly", free: true,
+    metaTitle: "SQL Formatter Online Free — Beautify SQL Queries | 25tools",
+    metaDescription: "Format and beautify SQL queries with proper indentation and keyword casing. 100% free and client-side. — 25tools",
+    keywords: ["sql formatter","beautify sql","format sql online","sql pretty print"],
+    faqs: [
+      { question: "Are my SQL queries sent to a server?", answer: "No, formatting happens locally in your browser." },
+    ],
+  },
+  {
+    name: "Text & JSON Diff", slug: "text-diff", category: "Developer",
+    desc: "Compare two texts or JSON blocks line by line", free: true,
+    metaTitle: "Text & JSON Diff Checker Online Free | 25tools",
+    metaDescription: "Compare two blocks of text or JSON side by side and highlight differences instantly. Free and 100% client-side. — 25tools",
+    keywords: ["text diff","json diff","diff checker online","compare text online"],
+    faqs: [
+      { question: "Can I compare JSON files?", answer: "Yes, you can format both inputs as JSON before diffing." },
+    ],
+  },
+  {
+    name: "URL Parser & Query Builder", slug: "url-parser", category: "Developer",
+    desc: "Inspect URL parts and edit query parameters", free: true,
+    metaTitle: "URL Parser & Query String Builder Online Free | 25tools",
+    metaDescription: "Parse URLs into protocol, host, path, and editable query parameters in real time. Free and client-side. — 25tools",
+    keywords: ["url parser","query string builder","parse url online","url parameters editor"],
+    faqs: [
+      { question: "Can I add or remove query parameters?", answer: "Yes, edit any parameter and copy the updated URL." },
+    ],
+  },
+  {
+    name: "Cron Expression Parser", slug: "cron-parser", category: "Developer",
+    desc: "Explain cron schedules and preview next runs", free: true,
+    metaTitle: "Cron Expression Parser & Schedule Previewer | 25tools",
+    metaDescription: "Translate 5-field cron expressions into plain English and preview the next scheduled run times locally. — 25tools",
+    keywords: ["cron parser","cron expression","crontab generator","cron schedule"],
+    faqs: [
+      { question: "Which cron format is supported?", answer: "Standard 5-field cron expressions (minute, hour, day, month, weekday)." },
+    ],
+  },
+  {
+    name: "HTML Entity Encoder", slug: "html-entity-encoder", category: "Developer",
+    desc: "Encode and decode HTML entities safely", free: true,
+    metaTitle: "HTML Entity Encoder & Decoder Online Free | 25tools",
+    metaDescription: "Convert special characters to HTML entities and decode HTML entities back to plain text in your browser. — 25tools",
+    keywords: ["html entity encoder","html entities decoder","escape html online"],
+    faqs: [
+      { question: "Does it support named and numeric entities?", answer: "Yes, both named and numeric/hex entities are supported." },
     ],
   },
 
-  // ── PDF (4) ───────────────────────────────────────────────
+  // ── Security & Crypto (8) ─────────────────────────────────
+  {
+    name: "Password Generator", slug: "password-generator", category: "Security & Crypto",
+    desc: "Generate strong random passwords instantly", free: true,
+    metaTitle: "Password Generator Online Free — Strong Passwords | 25tools",
+    metaDescription: "Generate strong random passwords instantly. Free password generator — customize length and characters, no sign-up. — 25tools",
+    keywords: ["25tools password generator","strong password generator","random password generator"],
+    faqs: [
+      { question: "Are generated passwords stored anywhere?",answer: "No. Passwords are generated locally in your browser." },
+    ],
+  },
+  {
+    name: "JWT Reader", slug: "jwt-reader", category: "Security & Crypto",
+    desc: "Decode and inspect JWT tokens instantly", free: true,
+    metaTitle: "JWT Decoder Online Free — Read & Inspect JWT Tokens | 25tools",
+    metaDescription: "Decode and inspect JWT tokens instantly. View header, payload and expiry free — no sign-up, your token never leaves your browser. — 25tools",
+    keywords: ["25tools jwt decoder","jwt decoder online free","decode jwt online"],
+    faqs: [
+      { question: "Is it safe to paste my JWT here?",  answer: "Yes. The token is decoded entirely in your browser." },
+    ],
+  },
+  {
+    name: "Hash Generator", slug: "hash-generator", category: "Security & Crypto",
+    desc: "Generate SHA-1, SHA-256, SHA-384 & SHA-512 hashes", free: true,
+    metaTitle: "Hash Generator Online Free — SHA-256 & SHA-512 | 25tools",
+    metaDescription: "Compute SHA-1, SHA-256, SHA-384, and SHA-512 cryptographic hashes locally using Web Crypto. — 25tools",
+    keywords: ["hash generator","sha256 generator","sha512 hash online"],
+    faqs: [
+      { question: "Are hashes computed locally?", answer: "Yes, using the browser's native Web Crypto API." },
+    ],
+  },
+  {
+    name: "HMAC Generator", slug: "hmac-generator", category: "Security & Crypto",
+    desc: "Generate keyed HMAC signatures for APIs", free: true,
+    metaTitle: "HMAC Generator Online Free — SHA-256 & SHA-512 | 25tools",
+    metaDescription: "Generate HMAC signatures with a secret key in Hex or Base64 using Web Crypto. 100% client-side. — 25tools",
+    keywords: ["hmac generator","hmac sha256","api signature generator"],
+    faqs: [
+      { question: "Is my secret key safe?", answer: "Yes, your key never leaves your browser." },
+    ],
+  },
+  {
+    name: "Password Strength Checker", slug: "password-strength", category: "Security & Crypto",
+    desc: "Analyze password entropy and crack time", free: true,
+    metaTitle: "Password Strength Checker Online Free | 25tools",
+    metaDescription: "Check password entropy, character pool size, and estimated crack time locally in your browser. — 25tools",
+    keywords: ["password strength checker","password entropy","test password strength"],
+    faqs: [
+      { question: "Is my password sent anywhere?", answer: "No. All analysis runs offline in your browser." },
+    ],
+  },
+  {
+    name: "AES Text Encryptor", slug: "aes-encryptor", category: "Security & Crypto",
+    desc: "Encrypt and decrypt text with AES-256-GCM", free: true,
+    metaTitle: "AES-256-GCM Text Encryptor & Decryptor Online | 25tools",
+    metaDescription: "Encrypt and decrypt sensitive text with a passphrase using AES-256-GCM and PBKDF2 in your browser. — 25tools",
+    keywords: ["aes encryptor","aes-gcm online","encrypt text online"],
+    faqs: [
+      { question: "What encryption standard is used?", answer: "AES-256-GCM with PBKDF2 key derivation via Web Crypto." },
+    ],
+  },
+  {
+    name: "Token & API Key Generator", slug: "token-generator", category: "Security & Crypto",
+    desc: "Generate secure hex, base64url & API tokens", free: true,
+    metaTitle: "Random Token & API Key Generator Online Free | 25tools",
+    metaDescription: "Generate cryptographically secure random tokens and API keys in Hex, Base64URL, or Alphanumeric formats. — 25tools",
+    keywords: ["token generator","api key generator","random hex token"],
+    faqs: [
+      { question: "How are tokens generated?", answer: "Using crypto.getRandomValues() for cryptographic randomness." },
+    ],
+  },
+  {
+    name: "Passphrase Generator", slug: "passphrase-generator", category: "Security & Crypto",
+    desc: "Generate memorable Diceware passphrases", free: true,
+    metaTitle: "Diceware Passphrase Generator Online Free | 25tools",
+    metaDescription: "Create strong, memorable multi-word passphrases locally using cryptographic randomness. — 25tools",
+    keywords: ["passphrase generator","diceware generator","memorable password"],
+    faqs: [
+      { question: "Why use a passphrase?", answer: "Multi-word passphrases are both easier to remember and resistant to brute-force attacks." },
+    ],
+  },
+
+  // ── PDF (10) ──────────────────────────────────────────────
   {
     name: "PDF Merger", slug: "pdf-merger", category: "PDF",
     desc: "Merge multiple PDFs into one file", free: true,
     metaTitle: "PDF Merger Online Free — Combine PDF Files | 25tools",
     metaDescription: "Merge multiple PDFs into one instantly. Free online PDF merger — no sign-up, no file size limit, runs in browser. — 25tools",
-    keywords: ["25tools pdf merger","pdf merger online free","merge pdf online free","combine pdf files online","pdf combiner online","join pdf files free","merge pdf files free","online pdf merger tool"],
+    keywords: ["25tools pdf merger","pdf merger online free","combine pdf files online"],
     faqs: [
-      { question: "Are my PDF files uploaded to a server?",answer: "No. The PDF merger uses pdf-lib running entirely in your browser. Your files never leave your device." },
-      { question: "How many PDFs can I merge at once?",    answer: "As many as you like — there is no enforced limit since all processing happens locally." },
-      { question: "Will password-protected PDFs work?",    answer: "The tool attempts to load encrypted PDFs but heavily protected files may not merge correctly." },
+      { question: "Are my PDF files uploaded to a server?",answer: "No. Everything runs locally in your browser." },
     ],
   },
   {
@@ -164,11 +270,9 @@ export const TOOLS: Tool[] = [
     desc: "Remove specific pages from a PDF visually", free: true,
     metaTitle: "PageTrim Online Free — Remove PDF Pages Instantly | 25tools",
     metaDescription: "Upload a PDF, preview all pages and remove what you don't need. Free PDF page remover — no sign-up, no limits. — 25tools",
-    keywords: ["25tools pagetrim","25tools pdf page remover","pagetrim pdf tool","remove pages from pdf online free","delete pdf pages online","pdf page remover free","pdf page cutter online","trim pdf pages online"],
+    keywords: ["25tools pagetrim","remove pages from pdf online free","delete pdf pages online"],
     faqs: [
-      { question: "Does my PDF get uploaded to a server?",answer: "No. Everything runs in your browser using pdf-lib. Your PDF never leaves your device." },
-      { question: "Is there a page limit?",              answer: "No page limit. Large PDFs may take a moment to preview but will process fully." },
-      { question: "Can I reorder pages?",                answer: "Not yet — page reordering is coming soon. Currently you can only remove pages." },
+      { question: "Does my PDF get uploaded to a server?",answer: "No. Everything runs in your browser." },
     ],
   },
   {
@@ -176,11 +280,9 @@ export const TOOLS: Tool[] = [
     desc: "Convert multiple images into a single PDF", free: true,
     metaTitle: "Images to PDF Online Free — JPG PNG to PDF | 25tools",
     metaDescription: "Convert multiple images to a PDF instantly. Free JPG and PNG to PDF converter — no sign-up, no limits, in browser. — 25tools",
-    keywords: ["25tools images to pdf","images to pdf online free","jpg to pdf online free","png to pdf converter online","convert images to pdf free","photos to pdf online","multiple images to pdf","image to pdf creator free"],
+    keywords: ["25tools images to pdf","images to pdf online free","jpg to pdf online free"],
     faqs: [
-      { question: "What image formats are supported?",            answer: "JPG, PNG and WebP are all supported." },
-      { question: "Is there a limit on how many images I can add?",answer: "No limit. Add as many images as you need." },
-      { question: "Does image quality get reduced?",              answer: "No. Images are embedded at full quality in the PDF." },
+      { question: "What image formats are supported?", answer: "JPG, PNG and WebP are all supported." },
     ],
   },
   {
@@ -188,95 +290,479 @@ export const TOOLS: Tool[] = [
     desc: "Convert DOCX Word documents to PDF in browser", free: true,
     metaTitle: "Word to PDF Online Free — DOCX to PDF Converter | 25tools",
     metaDescription: "Convert Word documents to PDF instantly. Free DOCX to PDF converter — no sign-up, no file size limit, in browser. — 25tools",
-    keywords: ["25tools word to pdf","word to pdf online free","docx to pdf converter online","convert word to pdf free","word document to pdf online","doc to pdf free","docx to pdf online","microsoft word to pdf free"],
+    keywords: ["25tools word to pdf","word to pdf online free","docx to pdf converter"],
     faqs: [
-      { question: "Is there a file size limit?",      answer: "No, conversion runs entirely in your browser with no size restrictions." },
-      { question: "Will my formatting be preserved?", answer: "Basic formatting like headings, bold and paragraphs are preserved. Complex layouts may vary." },
-      { question: "Is my document sent to a server?", answer: "No. Everything runs locally in your browser. Your document never leaves your device." },
+      { question: "Is my document sent to a server?", answer: "No. Everything runs locally in your browser." },
+    ],
+  },
+  {
+    name: "PDF Splitter", slug: "pdf-splitter", category: "PDF",
+    desc: "Split a PDF by page ranges or individual pages", free: true,
+    metaTitle: "PDF Splitter Online Free — Extract PDF Pages | 25tools",
+    metaDescription: "Split PDF files into individual pages or extract custom page ranges locally in your browser. — 25tools",
+    keywords: ["pdf splitter","split pdf online","extract pdf pages"],
+    faqs: [
+      { question: "Are my PDFs uploaded?", answer: "No, splitting happens 100% in your browser." },
+    ],
+  },
+  {
+    name: "PDF Page Rotator", slug: "pdf-rotator", category: "PDF",
+    desc: "Rotate PDF pages 90°, 180°, or 270°", free: true,
+    metaTitle: "PDF Page Rotator Online Free — Rotate PDFs | 25tools",
+    metaDescription: "Rotate all or specific pages in a PDF document by 90, 180, or 270 degrees locally. — 25tools",
+    keywords: ["pdf rotator","rotate pdf online","rotate pdf pages"],
+    faqs: [
+      { question: "Can I rotate specific pages only?", answer: "Yes, specify page ranges or rotate all pages at once." },
+    ],
+  },
+  {
+    name: "PDF to Images", slug: "pdf-to-images", category: "PDF",
+    desc: "Render PDF pages as PNG or JPG images", free: true,
+    metaTitle: "PDF to Images Online Free — PDF to PNG & JPG | 25tools",
+    metaDescription: "Convert PDF pages into high-resolution PNG or JPG images directly in your browser. — 25tools",
+    keywords: ["pdf to images","pdf to png","pdf to jpg online"],
+    faqs: [
+      { question: "What resolution can I export?", answer: "Choose 1x, 1.5x, or 2x scale for crisp images." },
+    ],
+  },
+  {
+    name: "PDF Metadata Editor", slug: "pdf-metadata-editor", category: "PDF",
+    desc: "View and edit PDF title, author & keywords", free: true,
+    metaTitle: "PDF Metadata Editor Online Free | 25tools",
+    metaDescription: "Inspect and update PDF metadata fields including Title, Author, Subject, and Keywords locally. — 25tools",
+    keywords: ["pdf metadata editor","edit pdf properties","pdf author editor"],
+    faqs: [
+      { question: "Does it modify my PDF content?", answer: "No, only the document metadata fields are updated." },
+    ],
+  },
+  {
+    name: "PDF Watermark", slug: "pdf-watermark", category: "PDF",
+    desc: "Add custom text watermarks to PDF pages", free: true,
+    metaTitle: "PDF Watermark Online Free — Stamp Text on PDF | 25tools",
+    metaDescription: "Add customizable text watermarks with custom opacity, angle, and color to any PDF locally. — 25tools",
+    keywords: ["pdf watermark","add watermark to pdf","stamp pdf online"],
+    faqs: [
+      { question: "Can I customize the watermark?", answer: "Yes, adjust text, size, opacity, rotation angle, and color." },
+    ],
+  },
+  {
+    name: "PDF Page Numberer", slug: "pdf-page-numbers", category: "PDF",
+    desc: "Add page numbers to any PDF document", free: true,
+    metaTitle: "PDF Page Numberer Online Free — Number PDF Pages | 25tools",
+    metaDescription: "Add customizable page numbers to PDFs with position and format options, 100% client-side. — 25tools",
+    keywords: ["pdf page numbers","add page numbers to pdf","number pdf pages"],
+    faqs: [
+      { question: "Can I choose where numbers appear?", answer: "Yes, choose from 6 header/footer positions." },
     ],
   },
 
-  // ── Image (2) + Converter (1) ─────────────────────────────
+  // ── Image & Design (12) ───────────────────────────────────
   {
-    name: "Image Compressor", slug: "image-compressor", category: "Image",
+    name: "Image Compressor", slug: "image-compressor", category: "Image & Design",
     desc: "Compress JPG, PNG and WebP files", free: true,
     metaTitle: "Image Compressor Online Free — Reduce Image Size | 25tools",
     metaDescription: "Compress images instantly in your browser. Free image compressor for JPG, PNG and WebP — no sign-up, no file size limit. — 25tools",
-    keywords: ["25tools image compressor","image compressor online free","compress image online free","reduce image size online","jpg compressor online free","png compressor online","image size reducer free","compress photo online free"],
+    keywords: ["25tools image compressor","image compressor online free","compress image online"],
     faqs: [
-      { question: "Does image compression happen on a server?",answer: "No. All compression runs in your browser using browser-image-compression. Your images are never uploaded." },
-      { question: "What image formats are supported?",         answer: "JPG, PNG, and WebP are supported." },
-      { question: "Is there a file size limit?",               answer: "No. Compression happens locally so there is no server-side restriction." },
+      { question: "Does image compression happen on a server?",answer: "No. All compression runs in your browser." },
     ],
   },
   {
-    name: "Image to Base64", slug: "image-to-base64", category: "Image",
+    name: "Image to Base64", slug: "image-to-base64", category: "Image & Design",
     desc: "Convert images to Base64 strings and data URIs", free: true,
     metaTitle: "Image to Base64 Online Free — Encode Images | 25tools",
     metaDescription: "Convert images to Base64 strings instantly. Get raw Base64, data URI or HTML format free — no sign-up, in browser. — 25tools",
-    keywords: ["25tools image to base64","image to base64 online free","convert image to base64","base64 image encoder online","jpg to base64 online","png to base64 converter","image base64 converter free","encode image base64 online"],
+    keywords: ["25tools image to base64","image to base64 online free","convert image to base64"],
     faqs: [
-      { question: "What is Base64 image encoding used for?",answer: "Base64 encoded images can be embedded directly in HTML, CSS or JSON without needing a separate image file." },
-      { question: "Does the image get uploaded anywhere?",   answer: "No. Conversion uses the browser's FileReader API entirely locally." },
-      { question: "Will Base64 increase my image file size?",answer: "Yes, Base64 encoding increases size by approximately 33% compared to the original binary file." },
+      { question: "Does the image get uploaded anywhere?", answer: "No. Conversion uses the browser's FileReader API locally." },
     ],
   },
   {
-    name: "QR Generator", slug: "qr-generator", category: "Converter",
-    desc: "Generate QR codes for any URL or text", free: true,
-    metaTitle: "QR Code Generator Online Free — Create QR Codes | 25tools",
-    metaDescription: "Generate QR codes for any URL or text instantly. Free online QR code generator — no sign-up, download as PNG. — 25tools",
-    keywords: ["25tools qr generator","qr code generator online free","generate qr code online","free qr code maker online","qr code creator free","qr code generator free","make qr code online free","qr code generator tool"],
+    name: "Color Picker", slug: "color-picker", category: "Image & Design",
+    desc: "Pick colors and convert between formats", free: true,
+    metaTitle: "Color Picker Online Free — HEX RGB HSL Converter | 25tools",
+    metaDescription: "Pick colors and convert between HEX, RGB and HSL instantly. Free online color picker — no sign-up, runs in your browser. — 25tools",
+    keywords: ["25tools color picker","color picker online free","hex color picker online"],
     faqs: [
-      { question: "What can I encode in a QR code?",       answer: "Any plain text or URL including website links, contact details, and Wi-Fi credentials." },
-      { question: "What size should I choose?",            answer: "128px for digital, 256px for standard print, 512px for large-format printing." },
-      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser." },
+      { question: "Can I copy the color values?", answer: "Yes, each format has its own Copy button." },
+    ],
+  },
+  {
+    name: "Image Resizer", slug: "image-resizer", category: "Image & Design",
+    desc: "Resize images by pixels or percentage", free: true,
+    metaTitle: "Image Resizer Online Free — Resize Photos | 25tools",
+    metaDescription: "Resize JPG, PNG, and WebP images by exact dimensions or percentage with aspect ratio lock. — 25tools",
+    keywords: ["image resizer","resize image online","photo resizer"],
+    faqs: [
+      { question: "Is aspect ratio preserved?", answer: "Yes, toggle the aspect ratio lock anytime." },
+    ],
+  },
+  {
+    name: "Image Cropper", slug: "image-cropper", category: "Image & Design",
+    desc: "Crop images with preset aspect ratios", free: true,
+    metaTitle: "Image Cropper Online Free — Crop Photos | 25tools",
+    metaDescription: "Crop images interactively with 1:1, 16:9, 4:3, or free aspect ratios locally in your browser. — 25tools",
+    keywords: ["image cropper","crop image online","photo cropper"],
+    faqs: [
+      { question: "Are my photos uploaded?", answer: "No, cropping runs locally using HTML5 Canvas." },
+    ],
+  },
+  {
+    name: "Image Format Converter", slug: "image-converter", category: "Image & Design",
+    desc: "Convert between PNG, JPG, and WebP", free: true,
+    metaTitle: "Image Format Converter Online Free — PNG JPG WebP | 25tools",
+    metaDescription: "Convert images between PNG, JPG, and WebP formats instantly in your browser. — 25tools",
+    keywords: ["image converter","png to jpg","webp to png","jpg to webp"],
+    faqs: [
+      { question: "Which formats are supported?", answer: "PNG, JPG, and WebP." },
+    ],
+  },
+  {
+    name: "Image Filters", slug: "image-filters", category: "Image & Design",
+    desc: "Apply grayscale, sepia, blur & brightness", free: true,
+    metaTitle: "Image Filters & Adjustments Online Free | 25tools",
+    metaDescription: "Adjust brightness, contrast, saturation, blur, grayscale, and sepia on images locally. — 25tools",
+    keywords: ["image filters","photo editor online","grayscale image"],
+    faqs: [
+      { question: "Can I download the filtered image?", answer: "Yes, download as PNG with one click." },
+    ],
+  },
+  {
+    name: "SVG to PNG Converter", slug: "svg-to-png", category: "Image & Design",
+    desc: "Render SVG code or files to PNG", free: true,
+    metaTitle: "SVG to PNG Converter Online Free | 25tools",
+    metaDescription: "Convert SVG files or raw SVG markup into high-resolution PNG images at custom scales. — 25tools",
+    keywords: ["svg to png","convert svg to png","svg renderer"],
+    faqs: [
+      { question: "Can I paste raw SVG code?", answer: "Yes, upload an SVG file or paste SVG markup directly." },
+    ],
+  },
+  {
+    name: "Favicon Generator", slug: "favicon-generator", category: "Image & Design",
+    desc: "Generate 16x16 to 512x512 app icons", free: true,
+    metaTitle: "Favicon Generator Online Free — Multi-Size Icons | 25tools",
+    metaDescription: "Generate 16x16, 32x32, 180x180, and 512x512 PNG favicons from any image locally. — 25tools",
+    keywords: ["favicon generator","app icon generator","png favicon"],
+    faqs: [
+      { question: "Which sizes are generated?", answer: "16x16, 32x32, 180x180, and 512x512 PNG icons." },
+    ],
+  },
+  {
+    name: "CSS Gradient Generator", slug: "gradient-generator", category: "Image & Design",
+    desc: "Build linear, radial, and conic CSS gradients", free: true,
+    metaTitle: "CSS Gradient Generator Online Free | 25tools",
+    metaDescription: "Visually design linear, radial, and conic CSS gradients with live preview and copyable CSS. — 25tools",
+    keywords: ["css gradient generator","linear gradient","gradient maker"],
+    faqs: [
+      { question: "Can I copy the CSS code?", answer: "Yes, copy the generated background CSS with one click." },
+    ],
+  },
+  {
+    name: "CSS Box Shadow Generator", slug: "box-shadow-generator", category: "Image & Design",
+    desc: "Design CSS box shadows with live preview", free: true,
+    metaTitle: "CSS Box Shadow Generator Online Free | 25tools",
+    metaDescription: "Customize horizontal, vertical, blur, spread, color, and inset CSS box-shadow properties visually. — 25tools",
+    keywords: ["css box shadow","box shadow generator","shadow maker"],
+    faqs: [
+      { question: "Does it support inset shadows?", answer: "Yes, toggle inset shadows and adjust opacity." },
+    ],
+  },
+  {
+    name: "Color Contrast Checker", slug: "contrast-checker", category: "Image & Design",
+    desc: "Check WCAG AA & AAA color contrast ratios", free: true,
+    metaTitle: "WCAG Color Contrast Checker Online Free | 25tools",
+    metaDescription: "Test foreground and background color combinations against WCAG 2.1 AA and AAA accessibility standards. — 25tools",
+    keywords: ["contrast checker","wcag contrast","accessibility color checker"],
+    faqs: [
+      { question: "What ratio is required for WCAG AA?", answer: "4.5:1 for normal text and 3:1 for large text." },
     ],
   },
 
-  // ── Text (2) ──────────────────────────────────────────────
+  // ── Text & Writing (10) ───────────────────────────────────
   {
-    name: "Word Counter", slug: "word-counter", category: "Text",
+    name: "Word Counter", slug: "word-counter", category: "Text & Writing",
     desc: "Count words, characters and reading time", free: true,
     metaTitle: "Word Counter Online Free — Character & Word Count | 25tools",
     metaDescription: "Count words, characters, sentences and reading time instantly. Free online word counter — no sign-up, in browser. — 25tools",
-    keywords: ["25tools word counter","word counter online free","character counter online","word count tool online","online word counter free","text word counter","count words online free","word character counter"],
+    keywords: ["25tools word counter","word counter online free","character counter online"],
     faqs: [
-      { question: "How is reading time calculated?",        answer: "Reading time is estimated at 200 words per minute, rounded up to the nearest minute." },
-      { question: "Does the word counter work in real time?",answer: "Yes. All statistics update live as you type or paste text." },
-      { question: "Is there a character or word limit?",    answer: "No. The tool runs entirely in your browser so there is no limit." },
+      { question: "How is reading time calculated?", answer: "Estimated at 200 words per minute." },
     ],
   },
   {
-    name: "Case Converter", slug: "case-converter", category: "Text",
+    name: "Case Converter", slug: "case-converter", category: "Text & Writing",
     desc: "Convert text between cases instantly", free: true,
     metaTitle: "Case Converter Online Free — Text Case Changer | 25tools",
     metaDescription: "Convert text between uppercase, lowercase, title case and more. Free case converter — no sign-up, instant results. — 25tools",
-    keywords: ["25tools case converter","case converter online free","text case converter online","uppercase lowercase converter","convert text case online","title case converter free","camelcase converter online","snake case converter free"],
+    keywords: ["25tools case converter","case converter online free","text case converter"],
     faqs: [
-      { question: "Which case formats are supported?",           answer: "UPPERCASE, lowercase, Title Case, Sentence case, camelCase, and snake_case." },
-      { question: "Does case conversion work with special characters?",answer: "Yes for standard conversions. camelCase and snake_case strip special characters." },
-      { question: "Can I convert large amounts of text?",        answer: "Yes. The tool runs in your browser with no size restrictions." },
+      { question: "Which case formats are supported?", answer: "UPPERCASE, lowercase, Title Case, Sentence case, camelCase, and snake_case." },
+    ],
+  },
+  {
+    name: "Lorem Ipsum Generator", slug: "lorem-ipsum", category: "Text & Writing",
+    desc: "Generate placeholder paragraphs, sentences & words", free: true,
+    metaTitle: "Lorem Ipsum Generator Online Free | 25tools",
+    metaDescription: "Generate customizable Lorem Ipsum placeholder text by paragraphs, sentences, or words instantly. — 25tools",
+    keywords: ["lorem ipsum generator","placeholder text","dummy text generator"],
+    faqs: [
+      { question: "Can I choose paragraphs or words?", answer: "Yes, switch between paragraphs, sentences, and words." },
+    ],
+  },
+  {
+    name: "Slug Generator", slug: "slug-generator", category: "Text & Writing",
+    desc: "Convert titles into clean URL-friendly slugs", free: true,
+    metaTitle: "URL Slug Generator Online Free | 25tools",
+    metaDescription: "Convert any title or phrase into a clean, SEO-friendly URL slug with custom separators. — 25tools",
+    keywords: ["slug generator","url slug","seo slug maker"],
+    faqs: [
+      { question: "Does it handle accents and special characters?", answer: "Yes, accents are normalized and special characters stripped." },
+    ],
+  },
+  {
+    name: "Duplicate Line Remover", slug: "remove-duplicate-lines", category: "Text & Writing",
+    desc: "Remove duplicate and empty lines from text", free: true,
+    metaTitle: "Remove Duplicate Lines Online Free | 25tools",
+    metaDescription: "Clean up lists by removing duplicate lines, trimming whitespace, and stripping empty lines locally. — 25tools",
+    keywords: ["remove duplicate lines","deduplicate text","unique lines"],
+    faqs: [
+      { question: "Is case sensitivity configurable?", answer: "Yes, toggle case-sensitive matching." },
+    ],
+  },
+  {
+    name: "Line Sorter", slug: "sort-lines", category: "Text & Writing",
+    desc: "Sort lines alphabetically, numerically, or randomly", free: true,
+    metaTitle: "Sort Lines Online Free — Alphabetical & Numeric | 25tools",
+    metaDescription: "Sort text lines A-Z, Z-A, numerically, by length, or shuffle randomly in your browser. — 25tools",
+    keywords: ["sort lines","alphabetize text","line sorter online"],
+    faqs: [
+      { question: "Can it sort numbers properly?", answer: "Yes, choose Numeric sort for natural number ordering." },
+    ],
+  },
+  {
+    name: "Find & Replace", slug: "find-and-replace", category: "Text & Writing",
+    desc: "Bulk find and replace with regex support", free: true,
+    metaTitle: "Find and Replace Text Online Free | 25tools",
+    metaDescription: "Search and replace text in bulk with plain text or regular expressions and case-sensitivity options. — 25tools",
+    keywords: ["find and replace","regex replace","bulk text replace"],
+    faqs: [
+      { question: "Does it support regular expressions?", answer: "Yes, toggle Regex mode anytime." },
+    ],
+  },
+  {
+    name: "Text Reverser", slug: "text-reverser", category: "Text & Writing",
+    desc: "Reverse characters, words, or lines", free: true,
+    metaTitle: "Text Reverser Online Free | 25tools",
+    metaDescription: "Reverse text by characters, words, or lines instantly in your browser. — 25tools",
+    keywords: ["text reverser","reverse string","backwards text"],
+    faqs: [
+      { question: "Does it handle emojis properly?", answer: "Yes, it reverses grapheme-safely." },
+    ],
+  },
+  {
+    name: "Markdown Table Generator", slug: "markdown-table-generator", category: "Text & Writing",
+    desc: "Visual editor for clean Markdown tables", free: true,
+    metaTitle: "Markdown Table Generator Online Free | 25tools",
+    metaDescription: "Build Markdown tables visually with dynamic rows, columns, and column alignment options. — 25tools",
+    keywords: ["markdown table generator","md table maker","markdown table editor"],
+    faqs: [
+      { question: "Can I align columns?", answer: "Yes, set left, center, or right alignment per column." },
+    ],
+  },
+  {
+    name: "Text-to-Speech Reader", slug: "text-to-speech", category: "Text & Writing",
+    desc: "Listen to pasted text using browser voices", free: true,
+    metaTitle: "Text to Speech Reader Online Free | 25tools",
+    metaDescription: "Read text aloud using your browser's built-in SpeechSynthesis voices with speed and pitch controls. — 25tools",
+    keywords: ["text to speech","tts online","read text aloud"],
+    faqs: [
+      { question: "Is any audio sent to a server?", answer: "No, it uses your device's built-in speech synthesis." },
     ],
   },
 
-  // ── Developer/Utility ─────────────────────────────────────
+  // ── Converter & Data (9) ──────────────────────────────────
   {
-    name: "Password Generator", slug: "password-generator", category: "Developer",
-    desc: "Generate strong random passwords instantly", free: true,
-    metaTitle: "Password Generator Online Free — Strong Passwords | 25tools",
-    metaDescription: "Generate strong random passwords instantly. Free password generator — customize length and characters, no sign-up. — 25tools",
-    keywords: ["25tools password generator","password generator online free","strong password generator","random password generator","secure password generator online","free password maker","password creator online free","generate strong password"],
+    name: "QR Generator", slug: "qr-generator", category: "Converter & Data",
+    desc: "Generate QR codes for any URL or text", free: true,
+    metaTitle: "QR Code Generator Online Free — Create QR Codes | 25tools",
+    metaDescription: "Generate QR codes for any URL or text instantly. Free online QR code generator — no sign-up, download as PNG. — 25tools",
+    keywords: ["25tools qr generator","qr code generator online free"],
     faqs: [
-      { question: "Are generated passwords stored anywhere?",answer: "No. Passwords are generated locally in your browser and never sent to any server." },
-      { question: "How strong are the generated passwords?", answer: "Using all character types with 16+ characters creates extremely strong passwords that would take centuries to brute-force." },
-      { question: "Can I use symbols in passwords?",         answer: "Yes, you can toggle symbols on or off depending on what the site you are registering for allows." },
+      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser." },
+    ],
+  },
+  {
+    name: "JSON to CSV Converter", slug: "json-to-csv", category: "Converter & Data",
+    desc: "Convert JSON arrays into downloadable CSVs", free: true,
+    metaTitle: "JSON to CSV Converter Online Free | 25tools",
+    metaDescription: "Convert JSON arrays to CSV spreadsheets with nested object flattening and instant download. — 25tools",
+    keywords: ["json to csv","convert json to csv","json csv converter"],
+    faqs: [
+      { question: "Does it flatten nested objects?", answer: "Yes, nested keys are flattened with dot notation." },
+    ],
+  },
+  {
+    name: "CSV to JSON Converter", slug: "csv-to-json", category: "Converter & Data",
+    desc: "Parse CSV data into formatted JSON", free: true,
+    metaTitle: "CSV to JSON Converter Online Free | 25tools",
+    metaDescription: "Convert CSV files or text into clean JSON arrays with header and type inference options. — 25tools",
+    keywords: ["csv to json","convert csv to json","csv parser online"],
+    faqs: [
+      { question: "Does it handle quoted commas?", answer: "Yes, it follows RFC-4180 CSV quoting rules." },
+    ],
+  },
+  {
+    name: "JSON ↔ YAML Converter", slug: "json-yaml-converter", category: "Converter & Data",
+    desc: "Convert between JSON and YAML formats", free: true,
+    metaTitle: "JSON to YAML & YAML to JSON Converter | 25tools",
+    metaDescription: "Convert configuration files between JSON and YAML bidirectionally in your browser. — 25tools",
+    keywords: ["json to yaml","yaml to json","yaml converter"],
+    faqs: [
+      { question: "Is it bidirectional?", answer: "Yes, convert JSON to YAML or YAML to JSON." },
+    ],
+  },
+  {
+    name: "XML Formatter & JSON Converter", slug: "xml-formatter", category: "Converter & Data",
+    desc: "Format, minify, or convert XML to JSON", free: true,
+    metaTitle: "XML Formatter & XML to JSON Converter | 25tools",
+    metaDescription: "Beautify, minify, validate, or convert XML documents to JSON locally in your browser. — 25tools",
+    keywords: ["xml formatter","xml to json","beautify xml"],
+    faqs: [
+      { question: "Can it convert XML to JSON?", answer: "Yes, with one click." },
+    ],
+  },
+  {
+    name: "Number Base Converter", slug: "number-base-converter", category: "Converter & Data",
+    desc: "Convert Binary, Octal, Decimal & Hex", free: true,
+    metaTitle: "Number Base Converter — Binary Octal Decimal Hex | 25tools",
+    metaDescription: "Convert numbers between Binary, Octal, Decimal, and Hexadecimal in real time. — 25tools",
+    keywords: ["number base converter","binary to hex","decimal to binary"],
+    faqs: [
+      { question: "Which bases are supported?", answer: "Binary (2), Octal (8), Decimal (10), and Hexadecimal (16)." },
+    ],
+  },
+  {
+    name: "Unit Converter", slug: "unit-converter", category: "Converter & Data",
+    desc: "Convert length, weight, temperature & data", free: true,
+    metaTitle: "Unit Converter Online Free — Metric & Imperial | 25tools",
+    metaDescription: "Convert length, weight, temperature, area, volume, and data storage units instantly. — 25tools",
+    keywords: ["unit converter","metric converter","temperature converter"],
+    faqs: [
+      { question: "Which unit categories are included?", answer: "Length, Weight, Temperature, Area, Volume, and Data Storage." },
+    ],
+  },
+  {
+    name: "Morse Code Translator", slug: "morse-code-translator", category: "Converter & Data",
+    desc: "Translate text to Morse code with audio", free: true,
+    metaTitle: "Morse Code Translator Online Free with Audio | 25tools",
+    metaDescription: "Translate text to Morse code and back, with built-in Web Audio beep playback. — 25tools",
+    keywords: ["morse code translator","text to morse","morse audio"],
+    faqs: [
+      { question: "Can I listen to the Morse code?", answer: "Yes, click Play Audio to hear it via Web Audio." },
+    ],
+  },
+  {
+    name: "Roman Numeral Converter", slug: "roman-numeral-converter", category: "Converter & Data",
+    desc: "Convert between numbers and Roman numerals", free: true,
+    metaTitle: "Roman Numeral Converter Online Free | 25tools",
+    metaDescription: "Convert integers (1–3999) to Roman numerals and Roman numerals back to numbers. — 25tools",
+    keywords: ["roman numeral converter","number to roman","roman to number"],
+    faqs: [
+      { question: "What range is supported?", answer: "Standard Roman numerals from 1 to 3999." },
+    ],
+  },
+
+  // ── Date, Time & Math (8) ─────────────────────────────────
+  {
+    name: "Timestamp Converter", slug: "timestamp-converter", category: "Date, Time & Math",
+    desc: "Convert Unix timestamps to human readable dates", free: true,
+    metaTitle: "Timestamp Converter Online Free — Unix to Date | 25tools",
+    metaDescription: "Convert Unix timestamps to dates and back instantly. Free epoch time converter — no sign-up, runs in your browser. — 25tools",
+    keywords: ["25tools timestamp converter","unix timestamp converter","epoch time converter"],
+    faqs: [
+      { question: "Does this support milliseconds?", answer: "Yes, seconds and milliseconds are both supported." },
+    ],
+  },
+  {
+    name: "Timezone Converter", slug: "timezone-converter", category: "Date, Time & Math",
+    desc: "Compare times across world timezones", free: true,
+    metaTitle: "World Timezone Converter Online Free | 25tools",
+    metaDescription: "Compare current or custom times across major world timezones simultaneously. — 25tools",
+    keywords: ["timezone converter","world clock","time difference"],
+    faqs: [
+      { question: "Does it account for Daylight Saving Time?", answer: "Yes, using the browser's Intl.DateTimeFormat API." },
+    ],
+  },
+  {
+    name: "Date & Age Calculator", slug: "date-calculator", category: "Date, Time & Math",
+    desc: "Calculate exact age and days between dates", free: true,
+    metaTitle: "Date Difference & Age Calculator Online Free | 25tools",
+    metaDescription: "Calculate exact years, months, days, and weeks between any two dates or from a birth date. — 25tools",
+    keywords: ["date calculator","age calculator","days between dates"],
+    faqs: [
+      { question: "Does it show next birthday countdown?", answer: "Yes, in Age mode." },
+    ],
+  },
+  {
+    name: "Percentage Calculator", slug: "percentage-calculator", category: "Date, Time & Math",
+    desc: "Solve percentage, ratio & change problems", free: true,
+    metaTitle: "Percentage Calculator Online Free | 25tools",
+    metaDescription: "Calculate X% of Y, percentage change, and percentage increase or decrease instantly. — 25tools",
+    keywords: ["percentage calculator","percent change","calculate percentage"],
+    faqs: [
+      { question: "What calculations are included?", answer: "X% of Y, X is what % of Y, % change, and increase/decrease by %." },
+    ],
+  },
+  {
+    name: "Aspect Ratio Calculator", slug: "aspect-ratio-calculator", category: "Date, Time & Math",
+    desc: "Calculate and scale 16:9, 4:3 & custom ratios", free: true,
+    metaTitle: "Aspect Ratio Calculator Online Free | 25tools",
+    metaDescription: "Simplify aspect ratios and calculate proportional width or height for images and video. — 25tools",
+    keywords: ["aspect ratio calculator","16:9 calculator","image ratio"],
+    faqs: [
+      { question: "Are common presets included?", answer: "Yes: 16:9, 4:3, 1:1, 9:16, 21:9, and 3:2." },
+    ],
+  },
+  {
+    name: "Pomodoro Timer", slug: "pomodoro-timer", category: "Date, Time & Math",
+    desc: "Focus timer with work/break intervals & chime", free: true,
+    metaTitle: "Pomodoro & Focus Timer Online Free | 25tools",
+    metaDescription: "Stay productive with a 25/5/15 Pomodoro timer, session counter, and audio chime. — 25tools",
+    keywords: ["pomodoro timer","focus timer","study timer"],
+    faqs: [
+      { question: "Does it play a sound when done?", answer: "Yes, a gentle Web Audio chime plays when a session finishes." },
+    ],
+  },
+  {
+    name: "Stopwatch & Lap Timer", slug: "stopwatch", category: "Date, Time & Math",
+    desc: "High-precision stopwatch with lap splits", free: true,
+    metaTitle: "Online Stopwatch & Lap Timer Free | 25tools",
+    metaDescription: "Millisecond-accurate stopwatch with lap recording and split times in your browser. — 25tools",
+    keywords: ["online stopwatch","lap timer","millisecond stopwatch"],
+    faqs: [
+      { question: "How accurate is the stopwatch?", answer: "It uses performance.now() for high-precision timing." },
+    ],
+  },
+  {
+    name: "Random Picker & Dice", slug: "random-picker", category: "Date, Time & Math",
+    desc: "Random numbers, coin flip, dice & list picker", free: true,
+    metaTitle: "Random Number, Coin, Dice & List Picker | 25tools",
+    metaDescription: "Generate random numbers, flip a coin, roll polyhedral dice, or pick a random item from a list. — 25tools",
+    keywords: ["random picker","dice roller","coin flip","random number generator"],
+    faqs: [
+      { question: "Is it truly random?", answer: "Yes, powered by crypto.getRandomValues()." },
     ],
   },
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
-  "Developer", "PDF", "Image", "Text", "Converter",
+  "Developer",
+  "Security & Crypto",
+  "PDF",
+  "Image & Design",
+  "Text & Writing",
+  "Converter & Data",
+  "Date, Time & Math",
 ];
 
 export const CATEGORY_COUNTS: Record<ToolCategory, number> = TOOLS.reduce(

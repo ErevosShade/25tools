@@ -1,0 +1,180 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { cn } from "@/lib/utils";
+
+export default function FindAndReplacePage() {
+  const [input, setInput] = useState("");
+  const [findText, setFindText] = useState("");
+  const [replaceText, setReplaceText] = useState("");
+  const [useRegex, setUseRegex] = useState(false);
+  const [caseSensitive, setCaseSensitive] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const { output, matchCount, error } = useMemo(() => {
+    if (!input || !findText) {
+      return { output: input, matchCount: 0, error: null as string | null };
+    }
+    try {
+      const flags = caseSensitive ? "g" : "gi";
+      const pattern = useRegex
+        ? new RegExp(findText, flags)
+        : new RegExp(findText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), flags);
+
+      const matches = input.match(pattern);
+      const count = matches ? matches.length : 0;
+      const result = input.replace(pattern, replaceText);
+      return { output: result, matchCount: count, error: null };
+    } catch (e) {
+      return {
+        output: input,
+        matchCount: 0,
+        error: e instanceof Error ? e.message : "Invalid regular expression",
+      };
+    }
+  }, [input, findText, replaceText, useRegex, caseSensitive]);
+
+  const handleCopy = async () => {
+    if (!output) return;
+    await navigator.clipboard.writeText(output);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <ToolPageWrapper
+      toolName="Find & Replace"
+      description="Find and replace text in bulk with optional regular expressions and case sensitivity."
+      category="Text"
+      isFree={true}
+      howItWorks={[
+        "Paste your text into the input area.",
+        "Enter the search query and replacement text.",
+        "Toggle Regex or Case Sensitive as needed, then copy the result.",
+      ]}
+      relatedTools={[
+        { name: "Remove Duplicate Lines", slug: "remove-duplicate-lines", desc: "Remove duplicate lines from text" },
+        { name: "Sort Lines", slug: "sort-lines", desc: "Sort lines alphabetically or numerically" },
+        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
+      ]}
+    >
+      <div className="flex flex-col gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[13px] font-[500] text-[#0A0A0A]">Find</label>
+            <input
+              type="text"
+              value={findText}
+              onChange={(e) => setFindText(e.target.value)}
+              placeholder={useRegex ? "e.g. \\d+" : "Text to find..."}
+              className={cn(
+                "w-full px-3.5 py-2 rounded-[8px] border border-[#E5E5E5]",
+                "bg-[#F5F5F5] text-[14px] text-[#0A0A0A] placeholder:text-[#9B9B9B] outline-none",
+                "focus:bg-white focus:border-[#0A0A0A]"
+              )}
+            />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[13px] font-[500] text-[#0A0A0A]">Replace with</label>
+            <input
+              type="text"
+              value={replaceText}
+              onChange={(e) => setReplaceText(e.target.value)}
+              placeholder="Replacement text..."
+              className={cn(
+                "w-full px-3.5 py-2 rounded-[8px] border border-[#E5E5E5]",
+                "bg-[#F5F5F5] text-[14px] text-[#0A0A0A] placeholder:text-[#9B9B9B] outline-none",
+                "focus:bg-white focus:border-[#0A0A0A]"
+              )}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
+            <label className="flex items-center gap-2 text-[13px] text-[#0A0A0A] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={useRegex}
+                onChange={(e) => setUseRegex(e.target.checked)}
+                className="rounded border-[#E5E5E5] accent-[#0A0A0A]"
+              />
+              Use Regex
+            </label>
+            <label className="flex items-center gap-2 text-[13px] text-[#0A0A0A] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={caseSensitive}
+                onChange={(e) => setCaseSensitive(e.target.checked)}
+                className="rounded border-[#E5E5E5] accent-[#0A0A0A]"
+              />
+              Case sensitive
+            </label>
+          </div>
+          <span className="text-[12px] text-[#6B6B6B] tabular-nums">
+            {matchCount} {matchCount === 1 ? "match" : "matches"}
+          </span>
+        </div>
+
+        {error && (
+          <div className="px-3.5 py-2.5 rounded-[8px] border border-red-200 bg-red-50 text-[13px] text-red-700">
+            {error}
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[13px] font-[500] text-[#0A0A0A]">Input</label>
+              {input && (
+                <button
+                  type="button"
+                  onClick={() => setInput("")}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            <textarea
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Paste your text here..."
+              className={cn(
+                "w-full h-64 px-3.5 py-3 rounded-[8px] border border-[#E5E5E5]",
+                "bg-[#F5F5F5] text-[14px] text-[#0A0A0A] leading-relaxed",
+                "placeholder:text-[#9B9B9B] resize-y outline-none",
+                "focus:bg-white focus:border-[#0A0A0A]"
+              )}
+            />
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <label className="text-[13px] font-[500] text-[#0A0A0A]">Result</label>
+              <button
+                type="button"
+                onClick={handleCopy}
+                disabled={!output}
+                className="px-3 py-1 rounded-[8px] bg-[#0A0A0A] text-white text-[12px] font-[500] hover:bg-[#262626] disabled:opacity-40"
+              >
+                {copied ? "Copied!" : "Copy"}
+              </button>
+            </div>
+            <textarea
+              readOnly
+              value={output}
+              placeholder="Updated text will appear here..."
+              className={cn(
+                "w-full h-64 px-3.5 py-3 rounded-[8px] border border-[#E5E5E5]",
+                "bg-[#F5F5F5] text-[14px] text-[#0A0A0A] leading-relaxed",
+                "placeholder:text-[#9B9B9B] resize-y outline-none"
+              )}
+            />
+          </div>
+        </div>
+      </div>
+    </ToolPageWrapper>
+  );
+}

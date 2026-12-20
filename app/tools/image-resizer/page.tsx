@@ -1,0 +1,261 @@
+"use client";
+
+import { useState, useRef, useCallback } from "react";
+import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { cn } from "@/lib/utils";
+
+const PRESETS = [
+  { label: "50%", scale: 0.5 },
+  { label: "75%", scale: 0.75 },
+  { label: "1080p", w: 1920, h: 1080 },
+  { label: "720p", w: 1280, h: 720 },
+  { label: "Square 1000", w: 1000, h: 1000 },
+];
+
+export default function ImageResizerPage() {
+  const [srcUrl, setSrcUrl] = useState<string | null>(null);
+  const [fileName, setFileName] = useState("image.png");
+  const [origW, setOrigW] = useState(0);
+  const [origH, setOrigH] = useState(0);
+  const [width, setWidth] = useState(0);
+  const [height, setHeight] = useState(0);
+  const [lockAspect, setLockAspect] = useState(true);
+  const [format, setFormat] = useState<"image/png" | "image/jpeg" | "image/webp">("image/png");
+  const [quality, setQuality] = useState(92);
+  const [resultUrl, setResultUrl] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [error, setError] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const loadFile = useCallback((file: File) => {
+    if (!file.type.startsWith("image/")) {
+      setError("Please upload a valid image file.");
+      return;
+    }
+    setError("");
+    setResultUrl(null);
+    setFileName(file.name);
+    const url = URL.createObjectURL(file);
+    const img = new window.Image();
+    img.onload = () => {
+      setOrigW(img.naturalWidth);
+      setOrigH(img.naturalHeight);
+      setWidth(img.naturalWidth);
+      setHeight(img.naturalHeight);
+      setSrcUrl(url);
+    };
+    img.onerror = () => setError("Could not read image.");
+    img.src = url;
+  }, []);
+
+  const handleWidthChange = (val: number) => {
+    const w = Math.max(1, val || 1);
+    setWidth(w);
+    if (lockAspect && origW > 0) {
+      setHeight(Math.max(1, Math.round((w / origW) * origH)));
+    }
+  };
+
+  const handleHeightChange = (val: number) => {
+    const h = Math.max(1, val || 1);
+    setHeight(h);
+    if (lockAspect && origH > 0) {
+      setWidth(Math.max(1, Math.round((h / origH) * origW)));
+    }
+  };
+
+  const applyPreset = (p: (typeof PRESETS)[number]) => {
+    if ("scale" in p && p.scale) {
+      setWidth(Math.max(1, Math.round(origW * p.scale)));
+      setHeight(Math.max(1, Math.round(origH * p.scale)));
+    } else if ("w" in p && p.w && p.h) {
+      setWidth(p.w);
+      setHeight(p.h);
+    }
+  };
+
+  const handleResize = () => {
+    if (!srcUrl || width <= 0 || height <= 0) return;
+    const img = new window.Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return;
+          if (resultUrl) URL.revokeObjectURL(resultUrl);
+          setResultUrl(URL.createObjectURL(blob));
+        },
+        format,
+        quality / 100
+      );
+    };
+    img.src = srcUrl;
+  };
+
+  const ext = format === "image/png" ? "png" : format === "image/jpeg" ? "jpg" : "webp";
+  const baseName = fileName.replace(/\.[^/.]+$/, "");
+
+  return (
+    <ToolPageWrapper
+      toolName="Image Resizer"
+      description="Resize images to exact pixel dimensions with optional aspect ratio lock — 100% in your browser."
+      category="Image & Design"
+      isFree={true}
+      howItWorks={[
+        "Drop or select any JPG, PNG, or WebP image.",
+        "Enter target width and height (with aspect ratio lock) or pick a preset.",
+        "Click Resize Image and download the result.",
+      ]}
+      relatedTools={[
+        { name: "Image Cropper", slug: "image-cropper", desc: "Crop images with preset ratios" },
+        { name: "Image Converter", slug: "image-converter", desc: "Convert between PNG, JPG, WebP" },
+        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files" },
+      ]}
+    >
+      <div className="flex flex-col gap-6">
+        <div
+          onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+          }}
+          onClick={() => inputRef.current?.click()}
+          className={cn(
+            "flex flex-col items-center justify-center gap-2 p-8 rounded-[10px] border-2 border-dashed cursor-pointer transition-colors",
+            isDragging ? "border-[#0A0A0A] bg-[#F5F5F5]" : "border-[#E5E5E5] hover:border-[#0A0A0A]"
+          )}
+        >
+          <p className="text-[14px] font-[500] text-[#0A0A0A] m-0">
+            {srcUrl ? `Loaded: ${fileName} (${origW} × ${origH})` : "Drop an image here or click to browse"}
+          </p>
+          <p className="text-[12px] text-[#6B6B6B] m-0">PNG, JPG, WebP supported</p>
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            className="sr-only"
+            onChange={(e) => e.target.files?.[0] && loadFile(e.target.files[0])}
+          />
+        </div>
+
+        {error && <p className="text-[13px] text-red-600 m-0">{error}</p>}
+
+        {srcUrl && (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              {PRESETS.map((p) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => applyPreset(p)}
+                  className="h-8 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[12px] font-[500] text-[#6B6B6B]">Width (px)</span>
+                <input
+                  type="number"
+                  min={1}
+                  value={width}
+                  onChange={(e) => handleWidthChange(Number(e.target.value))}
+                  className="h-10 px-3 rounded-[8px] border border-[#E5E5E5] text-[14px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[12px] font-[500] text-[#6B6B6B]">Height (px)</span>
+                <input
+                  type="number"
+                  min={1}
+                  value={height}
+                  onChange={(e) => handleHeightChange(Number(e.target.value))}
+                  className="h-10 px-3 rounded-[8px] border border-[#E5E5E5] text-[14px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
+                />
+              </label>
+
+              <label className="flex items-center gap-2 h-10 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={lockAspect}
+                  onChange={(e) => setLockAspect(e.target.checked)}
+                  className="w-4 h-4 accent-[#0A0A0A]"
+                />
+                <span className="text-[13px] text-[#0A0A0A]">Lock aspect ratio</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[12px] font-[500] text-[#6B6B6B]">Output Format</span>
+                <select
+                  value={format}
+                  onChange={(e) => setFormat(e.target.value as typeof format)}
+                  className="h-10 px-3 rounded-[8px] border border-[#E5E5E5] text-[14px] text-[#0A0A0A] bg-white focus:outline-none focus:border-[#0A0A0A]"
+                >
+                  <option value="image/png">PNG</option>
+                  <option value="image/jpeg">JPG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </label>
+
+              {format !== "image/png" && (
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-[12px] font-[500] text-[#6B6B6B]">Quality ({quality}%)</span>
+                  <input
+                    type="range"
+                    min={10}
+                    max={100}
+                    value={quality}
+                    onChange={(e) => setQuality(Number(e.target.value))}
+                    className="h-10 accent-[#0A0A0A]"
+                  />
+                </label>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleResize}
+                className="h-10 px-5 rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-[500] hover:bg-[#222222] transition-colors"
+              >
+                Resize Image
+              </button>
+
+              {resultUrl && (
+                <a
+                  href={resultUrl}
+                  download={`${baseName}-${width}x${height}.${ext}`}
+                  className="h-10 px-5 rounded-[8px] border border-[#0A0A0A] text-[#0A0A0A] text-[13px] font-[500] inline-flex items-center hover:bg-[#F5F5F5] transition-colors"
+                >
+                  Download ({width} × {height})
+                </a>
+              )}
+            </div>
+
+            {resultUrl && (
+              <div className="p-4 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5] flex flex-col gap-2">
+                <span className="text-[12px] font-[500] text-[#6B6B6B]">Preview</span>
+                <img src={resultUrl} alt="Resized preview" className="max-w-full max-h-[360px] object-contain rounded-[6px]" />
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </ToolPageWrapper>
+  );
+}
