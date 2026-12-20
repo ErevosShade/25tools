@@ -36,11 +36,11 @@ export function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-1.5 shrink-0 group"
-            aria-label="25tools — home"
+            aria-label="GriffinKit — home"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] group-hover:scale-125 transition-transform duration-150" />
             <span className="text-[16px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em]">
-              25tools
+              GriffinKit
             </span>
           </Link>
 

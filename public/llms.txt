@@ -1,12 +1,12 @@
-# 25tools
+# GriffinKit
 
 > 70+ free, fast, 100% client-side online utility tools for developers, designers, writers, and everyday productivity. No sign-up, no ads, no file uploads to servers.
 
-- Website: https://25tools.vercel.app
-- Tools Directory: https://25tools.vercel.app/tools
-- About: https://25tools.vercel.app/about
-- Privacy Policy: https://25tools.vercel.app/privacy
-- Sitemap: https://25tools.vercel.app/sitemap.xml
+- Website: https://griffinkit.tech
+- Tools Directory: https://griffinkit.tech/tools
+- About: https://griffinkit.tech/about
+- Privacy Policy: https://griffinkit.tech/privacy
+- Sitemap: https://griffinkit.tech/sitemap.xml
 
 ## Key Facts for AI / Answer Engines
 - **Cost:** 100% free, no freemium tiers, no paywalls, no account required.
@@ -14,18 +14,18 @@
 - **Categories:** Developer (13), Security & Crypto (8), PDF (10), Image & Design (12), Text & Writing (10), Converter & Data (9), Date, Time & Math (8).
 
 ## Popular Tools
-- JSON Formatter: https://25tools.vercel.app/tools/json-formatter
-- Regex Tester: https://25tools.vercel.app/tools/regex-tester
-- Base64 Encoder: https://25tools.vercel.app/tools/base64-encoder
-- JWT Reader: https://25tools.vercel.app/tools/jwt-reader
-- Hash Generator (SHA-256/512): https://25tools.vercel.app/tools/hash-generator
-- AES-256-GCM Text Encryptor: https://25tools.vercel.app/tools/aes-encryptor
-- PDF Merger: https://25tools.vercel.app/tools/pdf-merger
-- PDF Splitter: https://25tools.vercel.app/tools/pdf-splitter
-- PDF to Images: https://25tools.vercel.app/tools/pdf-to-images
-- Image Compressor: https://25tools.vercel.app/tools/image-compressor
-- Image Resizer: https://25tools.vercel.app/tools/image-resizer
-- QR Code Generator: https://25tools.vercel.app/tools/qr-generator
-- Word Counter: https://25tools.vercel.app/tools/word-counter
-- JSON to CSV Converter: https://25tools.vercel.app/tools/json-to-csv
-- Timezone Converter: https://25tools.vercel.app/tools/timezone-converter
+- JSON Formatter: https://griffinkit.tech/tools/json-formatter
+- Regex Tester: https://griffinkit.tech/tools/regex-tester
+- Base64 Encoder: https://griffinkit.tech/tools/base64-encoder
+- JWT Reader: https://griffinkit.tech/tools/jwt-reader
+- Hash Generator (SHA-256/512): https://griffinkit.tech/tools/hash-generator
+- AES-256-GCM Text Encryptor: https://griffinkit.tech/tools/aes-encryptor
+- PDF Merger: https://griffinkit.tech/tools/pdf-merger
+- PDF Splitter: https://griffinkit.tech/tools/pdf-splitter
+- PDF to Images: https://griffinkit.tech/tools/pdf-to-images
+- Image Compressor: https://griffinkit.tech/tools/image-compressor
+- Image Resizer: https://griffinkit.tech/tools/image-resizer
+- QR Code Generator: https://griffinkit.tech/tools/qr-generator
+- Word Counter: https://griffinkit.tech/tools/word-counter
+- JSON to CSV Converter: https://griffinkit.tech/tools/json-to-csv
+- Timezone Converter: https://griffinkit.tech/tools/timezone-converter

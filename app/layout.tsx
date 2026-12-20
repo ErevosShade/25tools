@@ -15,22 +15,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default:  "25tools — 100 Free Tools for Developers & Creators",
-    template: "%s | 25tools",
+    default:  "GriffinKit — 100 Free Tools for Developers & Creators",
+    template: "%s | GriffinKit",
   },
   description:
     "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
   keywords: [
     "free developer tools", "online tools", "json formatter",
     "image compressor", "pdf merger", "regex tester",
-    "base64 encoder", "word counter", "25tools",
+    "base64 encoder", "word counter", "griffinkit",
   ],
-  authors:   [{ name: "25tools", url: BASE_URL }],
-  creator:   "25tools",
+  authors:   [{ name: "GriffinKit", url: BASE_URL }],
+  creator:   "GriffinKit",
   verification: {
     google: "0zjvvGzTzRVTnW3i_Dg6SF5RTx1iNn4IdgKF9T3uwjI",
   },
-  publisher: "25tools",
+  publisher: "GriffinKit",
 
   openGraph: {
     type:        "website",

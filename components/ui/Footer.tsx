@@ -78,14 +78,14 @@ export function Footer() {
           <div className="flex flex-col items-center sm:items-start gap-1">
             <Link href="/" className="flex items-center gap-1.5 group">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] group-hover:scale-125 transition-transform duration-150" />
-              <span className="text-[13px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.01em]">25tools</span>
+              <span className="text-[13px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.01em]">GriffinKit</span>
             </Link>
             <p className="text-[12px] font-[400] text-[#9B9B9B] leading-none m-0">
               20 free tools. No sign-up. No limits.
             </p>
           </div>
           <p className="text-[12px] font-[400] text-[#9B9B9B] m-0 text-center sm:text-right">
-            &copy; 2025 25tools. Built for the web, free for everyone.
+            &copy; 2026 GriffinKit. Built for the web, free for everyone.
           </p>
         </div>
       </div>
