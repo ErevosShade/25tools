@@ -102,7 +102,7 @@ export default function HomePage() {
             id="hero-heading"
             className="text-[clamp(2rem,5vw,3.25rem)] font-[500] text-[#0A0A0A] leading-[1.1] tracking-[-0.03em] text-balance m-0"
           >
-            {TOOLS.length} Free Online Tools for Developers &amp; Creators
+            {TOOLS.length}{" "}Free Online Tools for Developers &amp; Creators
           </h1>
 
           <p className="text-[16px] font-[400] text-[#6B6B6B] leading-relaxed max-w-lg m-0">

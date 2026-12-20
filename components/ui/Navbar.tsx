@@ -35,13 +35,12 @@ export function Navbar() {
           {/* ── Logo ── */}
           <Link
             href="/"
-            className="flex items-center gap-1.5 shrink-0 group"
+            className="flex items-center gap-2 shrink-0 group"
             aria-label="GriffinKit — home"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] group-hover:scale-125 transition-transform duration-150" />
+            <img src="/logo.png" alt="" width={24} height={24} className="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
             <span className="text-[16px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em]">
-              <img src="/logo.png" alt="" width={24} height={24} className="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
-            <span>GriffinKit</span>
+              GriffinKit
             </span>
           </Link>
 
