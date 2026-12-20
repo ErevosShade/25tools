@@ -123,8 +123,11 @@ export default function LoremIpsumPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Count</label>
+            <label htmlFor="lorem-count" className="text-[13px] font-[500] text-[#0A0A0A]">
+              Count
+            </label>
             <input
+              id="lorem-count"
               type="number"
               min={1}
               max={100}

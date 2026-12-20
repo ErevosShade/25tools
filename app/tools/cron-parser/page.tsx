@@ -200,7 +200,7 @@ export default function CronParserPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {["Minute", "Hour", "Day (Mo)", "Month", "Weekday"].map((label, idx) => (
                 <div key={label} className="p-3 rounded-[8px] border border-[#E5E5E5] bg-white text-center">
                   <div className="text-[11px] text-[#737373] mb-1">{label}</div>

@@ -94,28 +94,64 @@ export default function MarkdownTableGeneratorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Rows</label>
-            <input
-              type="number"
-              min={2}
-              max={20}
-              value={rows}
-              onChange={(e) => resizeTable(Number(e.target.value) || 2, cols)}
-              className="w-20 px-3 py-1.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
-            />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2">
+              <label htmlFor="md-table-rows" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Rows
+              </label>
+              <input
+                id="md-table-rows"
+                type="number"
+                min={2}
+                max={20}
+                value={rows}
+                onChange={(e) => resizeTable(Number(e.target.value) || 2, cols)}
+                className="w-20 px-3 py-1.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor="md-table-cols" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Columns
+              </label>
+              <input
+                id="md-table-cols"
+                type="number"
+                min={1}
+                max={10}
+                value={cols}
+                onChange={(e) => resizeTable(rows, Number(e.target.value) || 1)}
+                className="w-20 px-3 py-1.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
+              />
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Columns</label>
-            <input
-              type="number"
-              min={1}
-              max={10}
-              value={cols}
-              onChange={(e) => resizeTable(rows, Number(e.target.value) || 1)}
-              className="w-20 px-3 py-1.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
-            />
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setRows(3);
+                setCols(3);
+                setCells([
+                  ["Name", "Role", "Status"],
+                  ["Alice", "Engineer", "Active"],
+                  ["Bob", "Designer", "Active"],
+                ]);
+                setAlignments(["left", "left", "left"]);
+              }}
+              className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
+            >
+              Sample
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setCells(Array.from({ length: rows }, () => Array.from({ length: cols }, () => "")))
+              }
+              className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
+            >
+              Clear
+            </button>
           </div>
         </div>
 

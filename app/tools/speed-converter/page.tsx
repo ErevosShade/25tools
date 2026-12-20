@@ -62,8 +62,9 @@ export default function SpeedConverterPage() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Speed</label>
+            <label htmlFor="speed-value" className="text-[13px] font-[500] text-[#0A0A0A]">Speed</label>
             <input
+              id="speed-value"
               type="number"
               min={0}
               step="any"
@@ -74,8 +75,9 @@ export default function SpeedConverterPage() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">From Unit</label>
+            <label htmlFor="speed-unit" className="text-[13px] font-[500] text-[#0A0A0A]">From Unit</label>
             <select
+              id="speed-unit"
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value as SpeedUnit)}
               className="h-10 px-3 rounded-[8px] border border-[#E5E5E5] bg-[#FAFAFA] text-[14px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white"

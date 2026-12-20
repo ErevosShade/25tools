@@ -183,10 +183,11 @@ export default function MorseCodeTranslatorPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">
+            <label htmlFor="morse-input" className="text-[13px] font-[500] text-[#0A0A0A]">
               {mode === "text-to-morse" ? "Text Input" : "Morse Code Input"}
             </label>
             <textarea
+              id="morse-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={mode === "text-to-morse" ? "Enter text..." : "... --- ..."}
@@ -196,8 +197,8 @@ export default function MorseCodeTranslatorPage() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <label className="text-[13px] font-[500] text-[#0A0A0A]">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="morse-output" className="text-[13px] font-[500] text-[#0A0A0A]">
                 {mode === "text-to-morse" ? "Morse Code Output" : "Text Output"}
               </label>
               <button

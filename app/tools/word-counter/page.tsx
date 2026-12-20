@@ -62,7 +62,7 @@ export default function WordCounterPage() {
       <div className="flex flex-col gap-5">
 
         {/* Stats grid */}
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <StatCard label="Words"       value={stats.words.toLocaleString()}       />
           <StatCard label="Chars (w/ spaces)"  value={stats.charsWithSp.toLocaleString()} />
           <StatCard label="Chars (no spaces)"  value={stats.charsNoSp.toLocaleString()}   />
@@ -76,19 +76,35 @@ export default function WordCounterPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Your text</label>
-            {text && (
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="word-counter-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              Your text
+            </label>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setText("")}
+                onClick={() =>
+                  setText(
+                    "Writing clear, concise copy helps readers understand your message faster. Good tools stay out of the way and give you instant feedback as you type.\n\nTry editing this sample paragraph or paste your own text to see live word, character, sentence, and reading-time counts."
+                  )
+                }
                 className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
               >
-                Clear
+                Sample
               </button>
-            )}
+              {text && (
+                <button
+                  type="button"
+                  onClick={() => setText("")}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
           <textarea
+            id="word-counter-input"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Paste or type your text here..."

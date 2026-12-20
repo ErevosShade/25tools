@@ -62,8 +62,11 @@ export default function FindAndReplacePage() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Find</label>
+            <label htmlFor="find-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+              Find
+            </label>
             <input
+              id="find-input"
               type="text"
               value={findText}
               onChange={(e) => setFindText(e.target.value)}
@@ -76,8 +79,11 @@ export default function FindAndReplacePage() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Replace with</label>
+            <label htmlFor="replace-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+              Replace with
+            </label>
             <input
+              id="replace-input"
               type="text"
               value={replaceText}
               onChange={(e) => setReplaceText(e.target.value)}
@@ -125,19 +131,35 @@ export default function FindAndReplacePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <label className="text-[13px] font-[500] text-[#0A0A0A]">Input</label>
-              {input && (
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="find-replace-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Input
+              </label>
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setInput("")}
-                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2"
+                  onClick={() => {
+                    setInput("The quick brown fox jumps over the lazy dog. The fox is fast.");
+                    setFindText("fox");
+                    setReplaceText("cat");
+                  }}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
                 >
-                  Clear
+                  Sample
                 </button>
-              )}
+                {input && (
+                  <button
+                    type="button"
+                    onClick={() => setInput("")}
+                    className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
             </div>
             <textarea
+              id="find-replace-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Paste your text here..."

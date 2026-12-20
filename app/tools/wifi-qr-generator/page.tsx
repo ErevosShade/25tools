@@ -64,10 +64,11 @@ export default function WifiQrGeneratorPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="wifi-ssid" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Network Name (SSID) *
             </label>
             <input
+              id="wifi-ssid"
               type="text"
               value={ssid}
               onChange={(e) => setSsid(e.target.value)}
@@ -77,10 +78,11 @@ export default function WifiQrGeneratorPage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="wifi-encryption" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Security Type
             </label>
             <select
+              id="wifi-encryption"
               value={encryption}
               onChange={(e) => setEncryption(e.target.value as Encryption)}
               className="px-3 py-2 text-[13px] bg-white border border-[#E5E5E5] rounded-[8px] focus:outline-none focus:border-[#0A0A0A]"
@@ -93,11 +95,12 @@ export default function WifiQrGeneratorPage() {
 
           {encryption !== "nopass" && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+              <label htmlFor="wifi-password" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
                 Password
               </label>
               <div className="relative">
                 <input
+                  id="wifi-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

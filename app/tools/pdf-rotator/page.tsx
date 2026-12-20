@@ -144,18 +144,23 @@ export default function PdfRotatorPage() {
             aria-label="Upload PDF file"
             onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()}
             className={cn(
-              "flex flex-col items-center justify-center gap-2",
+              "flex flex-col items-center justify-center gap-2 px-4 text-center",
               "w-full h-36 rounded-[10px] border-2 border-dashed",
               "cursor-pointer select-none transition-colors duration-150",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2",
               isDragging
                 ? "border-[#0A0A0A] bg-[#F5F5F5]"
                 : "border-[#D0D0D0] hover:border-[#0A0A0A] hover:bg-[#F5F5F5]"
             )}
           >
+            <svg className="w-7 h-7 text-[#6B6B6B]" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 3h11l7 7v15a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" />
+              <polyline points="16 3 16 10 23 10" />
+            </svg>
             <p className="text-[13px] font-[500] text-[#0A0A0A] m-0">
               {isDragging ? "Drop PDF here" : "Drag & drop or click to upload PDF"}
             </p>
-            <p className="text-[11px] text-[#6B6B6B] m-0">100% client-side — no upload</p>
+            <p className="text-[11px] text-[#6B6B6B] m-0">PDF only — 100% client-side, no size limit</p>
             <input
               ref={inputRef}
               type="file"

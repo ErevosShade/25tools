@@ -25,6 +25,7 @@ function CopyBtn({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
       }}
+      aria-label="Copy hash"
       className={cn(
         "h-6 px-2 rounded-[5px] border text-[11px] font-[500] leading-none transition-colors duration-100 shrink-0",
         copied
@@ -32,7 +33,7 @@ function CopyBtn({ text }: { text: string }) {
           : "bg-white border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
       )}
     >
-      {copied ? "✓" : "Copy"}
+      {copied ? "Copied ✓" : "Copy"}
     </button>
   );
 }

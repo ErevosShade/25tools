@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { marked } from "marked";
-import { Download } from "lucide-react";
+import { Download, Check } from "lucide-react";
 
 const SAMPLE_MD = `# Project Proposal
 
@@ -30,6 +30,7 @@ export default function MarkdownToPdfPage() {
   const [fontSize, setFontSize] = useState<number>(11);
   const [filename, setFilename] = useState("document");
   const [exporting, setExporting] = useState(false);
+  const [exported, setExported] = useState(false);
 
   const previewHtml = useMemo(() => {
     return marked.parse(markdown, { async: false }) as string;
@@ -114,6 +115,8 @@ export default function MarkdownToPdfPage() {
       }
 
       doc.save(`${filename.trim() || "document"}.pdf`);
+      setExported(true);
+      setTimeout(() => setExported(false), 1800);
     } finally {
       setExporting(false);
     }
@@ -186,16 +189,19 @@ export default function MarkdownToPdfPage() {
             disabled={exporting || !markdown.trim()}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 transition-colors"
           >
-            <Download className="w-3.5 h-3.5" />
-            {exporting ? "Generating..." : "Export PDF"}
+            {exported ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+            {exporting ? "Generating..." : exported ? "Exported" : "Export PDF"}
           </button>
         </div>
 
         {/* Split Editor & Preview */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-muted-foreground">Markdown Input</label>
+            <label htmlFor="markdown-input" className="text-xs font-medium text-muted-foreground">
+              Markdown Input
+            </label>
             <textarea
+              id="markdown-input"
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}
               rows={20}

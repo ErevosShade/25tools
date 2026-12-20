@@ -40,6 +40,14 @@ export default function RomanNumeralConverterPage() {
   const [arabic, setArabic] = useState("2025");
   const [roman, setRoman] = useState("MMXXV");
   const [error, setError] = useState("");
+  const [copiedField, setCopiedField] = useState<"arabic" | "roman" | null>(null);
+
+  const handleCopy = async (field: "arabic" | "roman", value: string) => {
+    if (!value) return;
+    await navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 1500);
+  };
 
   const handleArabicChange = (val: string) => {
     setArabic(val);
@@ -95,26 +103,52 @@ export default function RomanNumeralConverterPage() {
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Decimal Number (1 – 3999)</label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="roman-arabic-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Decimal Number (1 – 3999)
+              </label>
+              <button
+                type="button"
+                onClick={() => handleCopy("arabic", arabic)}
+                disabled={!arabic}
+                className="h-6 px-2 rounded-[5px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:opacity-40 transition-colors"
+              >
+                {copiedField === "arabic" ? "Copied!" : "Copy"}
+              </button>
+            </div>
             <input
+              id="roman-arabic-input"
               type="number"
               min={1}
               max={3999}
               value={arabic}
               onChange={(e) => handleArabicChange(e.target.value)}
               placeholder="2025"
-              className="h-11 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[16px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
+              className="h-11 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[16px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A] transition-colors"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Roman Numeral</label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="roman-numeral-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Roman Numeral
+              </label>
+              <button
+                type="button"
+                onClick={() => handleCopy("roman", roman)}
+                disabled={!roman}
+                className="h-6 px-2 rounded-[5px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:opacity-40 transition-colors"
+              >
+                {copiedField === "roman" ? "Copied!" : "Copy"}
+              </button>
+            </div>
             <input
+              id="roman-numeral-input"
               type="text"
               value={roman}
               onChange={(e) => handleRomanChange(e.target.value)}
               placeholder="MMXXV"
-              className="h-11 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[16px] uppercase text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
+              className="h-11 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[16px] uppercase text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A] transition-colors"
             />
           </div>
         </div>

@@ -108,10 +108,48 @@ export default function CompoundInterestCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { label: "Retirement (30y, 8%)", p: "10000", m: "500", r: "8", y: "30" },
+              { label: "Medium-Term (15y, 8%)", p: "10000", m: "250", r: "8", y: "15" },
+              { label: "Short-Term (5y, 5%)", p: "5000", m: "200", r: "5", y: "5" },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setPrincipal(preset.p);
+                  setMonthlyContribution(preset.m);
+                  setAnnualRate(preset.r);
+                  setYears(preset.y);
+                }}
+                className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setPrincipal("10000");
+              setMonthlyContribution("250");
+              setAnnualRate("8");
+              setYears("15");
+              setFrequency("monthly");
+            }}
+            className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[10px] p-4 flex flex-col gap-2">
-            <label className="text-[12px] font-[500] text-[#525252]">Initial Principal ($)</label>
+            <label htmlFor="ci-principal" className="text-[12px] font-[500] text-[#525252]">Initial Principal ($)</label>
             <input
+              id="ci-principal"
               type="number"
               min="0"
               step="any"

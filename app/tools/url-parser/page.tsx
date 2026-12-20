@@ -138,9 +138,26 @@ export default function UrlParserPage() {
               parsed.error || error ? "border-red-300 focus:border-red-400" : "border-[#E5E5E5] focus:border-[#0A0A0A]"
             )}
           />
-          {(parsed.error || error) && (
+            {(parsed.error || error) && (
             <p className="text-[12px] text-red-500 font-mono m-0">{parsed.error || error}</p>
           )}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className="text-[12px] text-[#737373] mr-1">Samples:</span>
+            {[
+              { label: "API Endpoint", url: "https://api.example.com:8080/v1/users?page=2&sort=desc#results" },
+              { label: "UTM Campaign", url: "https://shop.example.com/launch?utm_source=newsletter&utm_medium=email&utm_campaign=spring_sale" },
+              { label: "OAuth Callback", url: "https://app.example.com/auth/callback?code=4/0AX4XfWh&state=xyz123&scope=email%20profile" },
+            ].map((sample) => (
+              <button
+                key={sample.label}
+                type="button"
+                onClick={() => { setUrlInput(sample.url); setError(""); }}
+                className="px-2.5 py-1 rounded-[6px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+              >
+                {sample.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {urlObj && (

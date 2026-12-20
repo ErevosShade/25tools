@@ -15,6 +15,7 @@ export default function ImageFiltersPage() {
   const [saturate, setSaturate] = useState(100);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState("");
+  const [downloaded, setDownloaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const filterCss = `grayscale(${grayscale}%) sepia(${sepia}%) blur(${blur}px) brightness(${brightness}%) contrast(${contrast}%) saturate(${saturate}%)`;
@@ -57,6 +58,8 @@ export default function ImageFiltersPage() {
         a.download = `${fileName}-filtered.png`;
         a.click();
         URL.revokeObjectURL(url);
+        setDownloaded(true);
+        setTimeout(() => setDownloaded(false), 1800);
       }, "image/png");
     };
     img.src = srcUrl;
@@ -145,7 +148,7 @@ export default function ImageFiltersPage() {
                 onClick={handleDownload}
                 className="h-10 px-5 rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-[500] hover:bg-[#222222] transition-colors"
               >
-                Download Filtered PNG
+                {downloaded ? "Downloaded!" : "Download Filtered PNG"}
               </button>
               <button
                 type="button"

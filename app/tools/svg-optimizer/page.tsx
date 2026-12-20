@@ -146,6 +146,22 @@ export default function SvgOptimizerPage() {
             />
           </div>
         </div>
+
+        {/* Live Preview */}
+        <div className="space-y-1.5">
+          <span className="text-xs font-medium text-muted-foreground">Live Optimized Preview</span>
+          <div className="min-h-[160px] rounded-xl border bg-card p-6 flex items-center justify-center">
+            {optimized.includes("<svg") ? (
+              <img
+                src={`data:image/svg+xml;utf8,${encodeURIComponent(optimized)}`}
+                alt="Optimized SVG preview"
+                className="max-w-full max-h-[180px] object-contain"
+              />
+            ) : (
+              <span className="text-xs text-muted-foreground">Enter valid SVG markup to preview</span>
+            )}
+          </div>
+        </div>
       </div>
     </ToolPageWrapper>
   );

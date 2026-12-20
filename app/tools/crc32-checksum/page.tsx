@@ -73,9 +73,9 @@ export default function Crc32ChecksumPage() {
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="crc32-input" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Input Text
-            </span>
+            </label>
             <label className="flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium bg-[#F5F5F5] hover:bg-[#E5E5E5] text-[#0A0A0A] rounded-[6px] cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               {fileName ? `File: ${fileName}` : "Upload File"}
@@ -99,6 +99,7 @@ export default function Crc32ChecksumPage() {
             </div>
           ) : (
             <textarea
+              id="crc32-input"
               rows={6}
               value={text}
               onChange={(e) => setText(e.target.value)}

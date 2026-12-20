@@ -82,7 +82,7 @@ export default function StopwatchPage() {
     >
       <div className="flex flex-col items-center gap-6 py-4">
         <div className="w-full max-w-md p-8 rounded-[16px] border border-[#E5E5E5] bg-white flex flex-col items-center gap-6">
-          <div className="text-[56px] leading-none font-[600] font-mono text-[#0A0A0A] tracking-tight">
+          <div className="text-[48px] sm:text-[56px] leading-none font-[600] font-mono tabular-nums text-[#0A0A0A] tracking-tight">
             {formatMs(elapsedMs)}
           </div>
 

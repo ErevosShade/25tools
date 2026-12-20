@@ -38,6 +38,20 @@ export default function UrlEncoderPage() {
     setCopied(false);
   };
 
+  const handleLoadSample = () => {
+    setInput(
+      tab === "encode"
+        ? "https://example.com/search?q=hello world&lang=en"
+        : "https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world%26lang%3Den"
+    );
+    setCopied(false);
+  };
+
+  const handleClear = () => {
+    setInput("");
+    setCopied(false);
+  };
+
   return (
     <ToolPageWrapper
       toolName="URL Encoder"
@@ -79,10 +93,30 @@ export default function UrlEncoderPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-            {tab === "encode" ? "Raw URL / string" : "Encoded string"}
-          </label>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <label htmlFor="url-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              {tab === "encode" ? "Raw URL / string" : "Encoded string"}
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleLoadSample}
+                className="h-7 px-3 rounded-[6px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors duration-100"
+              >
+                Load Sample
+              </button>
+              <button
+                type="button"
+                onClick={handleClear}
+                disabled={!input}
+                className="h-7 px-3 rounded-[6px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:text-[#9B9B9B] disabled:cursor-not-allowed transition-colors duration-100"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
           <textarea
+            id="url-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={tab === "encode"

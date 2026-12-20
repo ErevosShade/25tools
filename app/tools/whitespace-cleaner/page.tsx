@@ -104,15 +104,28 @@ export default function WhitespaceCleanerPage() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Input</label>
-            {text && (
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setText("")}
+                onClick={() =>
+                  setText(
+                    "  Hello   world!   \n\n\n   This   has   extra   spaces   \n   and   blank lines.  "
+                  )
+                }
                 className="h-7 px-2.5 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
               >
-                Clear
+                Sample
               </button>
-            )}
+              {text && (
+                <button
+                  type="button"
+                  onClick={() => setText("")}
+                  className="h-7 px-2.5 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
           <textarea
             value={text}

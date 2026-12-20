@@ -25,6 +25,7 @@ export default function ImageResizerPage() {
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState("");
+  const [downloaded, setDownloaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const loadFile = useCallback((file: File) => {
@@ -240,9 +241,13 @@ export default function ImageResizerPage() {
                 <a
                   href={resultUrl}
                   download={`${baseName}-${width}x${height}.${ext}`}
+                  onClick={() => {
+                    setDownloaded(true);
+                    setTimeout(() => setDownloaded(false), 1800);
+                  }}
                   className="h-10 px-5 rounded-[8px] border border-[#0A0A0A] text-[#0A0A0A] text-[13px] font-[500] inline-flex items-center hover:bg-[#F5F5F5] transition-colors"
                 >
-                  Download ({width} × {height})
+                  {downloaded ? "Downloaded!" : `Download (${width} × ${height})`}
                 </a>
               )}
             </div>

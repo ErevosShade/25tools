@@ -84,13 +84,15 @@ export default function NumberBaseConverterPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {BASES.map((b) => (
             <div key={b.key} className="flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <label className="text-[13px] font-[500] text-[#0A0A0A]">{b.label}</label>
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor={`base-${b.key}`} className="text-[13px] font-[500] text-[#0A0A0A]">
+                  {b.label}
+                </label>
                 <button
                   type="button"
                   onClick={() => handleCopy(b.key)}
                   disabled={!values[b.key]}
-                  className="text-[12px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] disabled:opacity-40"
+                  className="h-6 px-2 rounded-[5px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:opacity-40 transition-colors"
                 >
                   {copiedKey === b.key ? "Copied!" : "Copy"}
                 </button>
@@ -102,6 +104,7 @@ export default function NumberBaseConverterPage() {
                   </span>
                 )}
                 <input
+                  id={`base-${b.key}`}
                   type="text"
                   value={values[b.key]}
                   onChange={(e) => handleChange(b.key, e.target.value)}

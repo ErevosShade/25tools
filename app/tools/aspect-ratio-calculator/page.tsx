@@ -105,18 +105,41 @@ export default function AspectRatioCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
-        {/* Presets */}
-        <div className="flex flex-wrap gap-1.5">
-          {PRESETS.map((p) => (
+        {/* Presets & Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {PRESETS.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                onClick={() => applyPreset(p.w, p.h)}
+                className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5">
             <button
-              key={p.label}
               type="button"
-              onClick={() => applyPreset(p.w, p.h)}
+              onClick={() => {
+                setWidth(height);
+                setHeight(width);
+                setNewWidth(newHeight);
+                setNewHeight(newWidth);
+              }}
               className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
             >
-              {p.label}
+              Swap W/H
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => applyPreset(1920, 1080)}
+              className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+            >
+              Reset
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -127,8 +150,9 @@ export default function AspectRatioCalculatorPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] text-[#6B6B6B]">Width (px)</label>
+                <label htmlFor="orig-width" className="text-[11px] text-[#6B6B6B]">Width (px)</label>
                 <input
+                  id="orig-width"
                   type="number"
                   value={width}
                   onChange={(e) => handleWidthChange(e.target.value)}
@@ -136,8 +160,9 @@ export default function AspectRatioCalculatorPage() {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] text-[#6B6B6B]">Height (px)</label>
+                <label htmlFor="orig-height" className="text-[11px] text-[#6B6B6B]">Height (px)</label>
                 <input
+                  id="orig-height"
                   type="number"
                   value={height}
                   onChange={(e) => handleHeightChange(e.target.value)}
@@ -171,8 +196,9 @@ export default function AspectRatioCalculatorPage() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] text-[#6B6B6B]">New Width (px)</label>
+                <label htmlFor="new-width" className="text-[11px] text-[#6B6B6B]">New Width (px)</label>
                 <input
+                  id="new-width"
                   type="number"
                   value={newWidth}
                   onChange={(e) => handleNewWidthChange(e.target.value)}
@@ -180,8 +206,9 @@ export default function AspectRatioCalculatorPage() {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] text-[#6B6B6B]">New Height (px)</label>
+                <label htmlFor="new-height" className="text-[11px] text-[#6B6B6B]">New Height (px)</label>
                 <input
+                  id="new-height"
                   type="number"
                   value={newHeight}
                   onChange={(e) => handleNewHeightChange(e.target.value)}

@@ -111,10 +111,10 @@ export default function UuidGeneratorPage() {
 
         {/* Bulk */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <div className="flex items-center gap-2">
-              <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none whitespace-nowrap">How many?</label>
-              <input type="number" min={1} max={100} value={bulkCount}
+              <label htmlFor="uuid-bulk-count" className="text-[13px] font-[500] text-[#0A0A0A] leading-none whitespace-nowrap">How many?</label>
+              <input id="uuid-bulk-count" type="number" min={1} max={100} value={bulkCount}
                 onChange={(e) => setBulkCount(Math.min(100, Math.max(1, Number(e.target.value))))}
                 className="w-20 h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] font-mono outline-none focus:bg-white focus:border-[#0A0A0A] transition-colors duration-100" />
             </div>
@@ -129,9 +129,18 @@ export default function UuidGeneratorPage() {
 
           {bulk.length > 0 && (
             <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <p className="text-[12px] text-[#6B6B6B] m-0">{bulk.length} UUIDs generated</p>
-                <CopyBtn text={bulk.join("\n")} label="Copy all" />
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setBulk([])}
+                    className="h-6 px-2 rounded-[5px] border border-[#E5E5E5] bg-white text-[11px] font-[400] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors duration-100"
+                  >
+                    Clear
+                  </button>
+                  <CopyBtn text={bulk.join("\n")} label="Copy all" />
+                </div>
               </div>
               <div className="max-h-64 overflow-y-auto border border-[#E5E5E5] rounded-[8px] divide-y divide-[#E5E5E5]">
                 {bulk.map((u, i) => (

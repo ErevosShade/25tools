@@ -95,8 +95,39 @@ export default function CaseConverterPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Input</label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="case-converter-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              Input
+            </label>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setText("hello world from 25tools");
+                  setActiveCase("title");
+                  setCopied(false);
+                }}
+                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
+              >
+                Sample
+              </button>
+              {text && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setText("");
+                    setActiveCase(null);
+                    setCopied(false);
+                  }}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
           <textarea
+            id="case-converter-input"
             value={text}
             onChange={(e) => { setText(e.target.value); setActiveCase(null); }}
             placeholder="Paste or type your text here..."

@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
-import { FileText, Upload, X, Copy, Check } from "lucide-react";
+import { FileText, Upload, X, Copy, Check, Loader2 } from "lucide-react";
 
 interface PageInfo {
   pageNumber: number;
@@ -201,8 +201,9 @@ export default function PdfPageCounterPage() {
         )}
 
         {loading && (
-          <div className="text-center py-8 text-sm text-muted-foreground">
-            Inspecting PDF document...
+          <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
+            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+            <span>Inspecting PDF document...</span>
           </div>
         )}
 
@@ -271,7 +272,7 @@ export default function PdfPageCounterPage() {
               <div className="px-5 py-3 border-b">
                 <h2 className="text-sm font-semibold">Page Dimensions</h2>
               </div>
-              <div className="max-h-72 overflow-y-auto">
+              <div className="max-h-72 overflow-y-auto overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50 text-xs text-muted-foreground">
                     <tr>

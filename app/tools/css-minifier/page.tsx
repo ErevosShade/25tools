@@ -67,6 +67,12 @@ export default function CssMinifierPage() {
     setMode("beautify");
   }, [input]);
 
+  const handleLoadSample = useCallback(() => {
+    setInput(`.container {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  /* Main layout */\n  padding: 24px;\n  background-color: #ffffff;\n}`);
+    setOutput("");
+    setMode(null);
+  }, []);
+
   const handleCopy = async () => {
     await navigator.clipboard.writeText(output);
     setCopied(true);
@@ -101,8 +107,9 @@ export default function CssMinifierPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Input CSS</label>
+          <label htmlFor="css-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Input CSS</label>
           <textarea
+            id="css-input"
             value={input}
             onChange={(e) => { setInput(e.target.value); setOutput(""); setMode(null); }}
             placeholder=".container { display: flex; gap: 16px; /* layout */ }"
@@ -132,6 +139,11 @@ export default function CssMinifierPage() {
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2")}>
             Beautify
           </button>
+          <button type="button" onClick={handleLoadSample}
+            className={cn("h-8 px-4 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[400] text-[#6B6B6B] leading-none",
+              "transition-colors duration-100 hover:border-[#0A0A0A] hover:text-[#0A0A0A]")}>
+            Load Sample
+          </button>
           <button type="button" onClick={() => { setInput(""); setOutput(""); setMode(null); }} disabled={!input}
             className={cn("h-8 px-4 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[400] text-[#6B6B6B] leading-none",
               "transition-colors duration-100 hover:border-[#0A0A0A] hover:text-[#0A0A0A]",
@@ -142,7 +154,7 @@ export default function CssMinifierPage() {
 
         {/* Stats */}
         {output && (
-          <div className="flex items-center gap-6 px-4 py-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[12px]">
+          <div className="flex items-center gap-x-6 gap-y-2 flex-wrap px-4 py-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[12px]">
             <span className="text-[#6B6B6B]">Original: <span className="font-[500] text-[#0A0A0A] font-mono">{formatBytes(origSize)}</span></span>
             <span className="text-[#6B6B6B]">Output: <span className="font-[500] text-[#0A0A0A] font-mono">{formatBytes(outSize)}</span></span>
             {mode === "minify" && savings > 0 && (

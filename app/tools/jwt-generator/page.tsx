@@ -109,10 +109,11 @@ export default function JwtGeneratorPage() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="jwt-header" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Header (JSON)
             </label>
             <textarea
+              id="jwt-header"
               rows={5}
               value={header}
               onChange={(e) => setHeader(e.target.value)}
@@ -121,10 +122,11 @@ export default function JwtGeneratorPage() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="jwt-payload" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Payload (JSON)
             </label>
             <textarea
+              id="jwt-payload"
               rows={5}
               value={payload}
               onChange={(e) => setPayload(e.target.value)}
@@ -135,10 +137,11 @@ export default function JwtGeneratorPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+          <label htmlFor="jwt-secret" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
             HS256 Secret Key
           </label>
           <input
+            id="jwt-secret"
             type="text"
             value={secret}
             onChange={(e) => setSecret(e.target.value)}

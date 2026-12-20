@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
-import { Copy, Check, Download, FileText, Upload, X } from "lucide-react";
+import { Copy, Check, Download, FileText, Upload, X, Loader2 } from "lucide-react";
 
 interface PageText {
   pageNumber: number;
@@ -18,6 +18,7 @@ export default function PdfTextExtractorPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const [downloaded, setDownloaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const extractText = useCallback(async (pdfFile: File) => {
@@ -98,6 +99,8 @@ export default function PdfTextExtractorPage() {
     a.download = `${file?.name.replace(/\.pdf$/i, "") || "extracted"}-text.txt`;
     a.click();
     URL.revokeObjectURL(url);
+    setDownloaded(true);
+    setTimeout(() => setDownloaded(false), 1800);
   };
 
   return (
@@ -170,8 +173,9 @@ export default function PdfTextExtractorPage() {
         )}
 
         {loading && (
-          <div className="text-center py-8 text-sm text-muted-foreground">
-            Extracting text from PDF pages...
+          <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
+            <Loader2 className="w-4 h-4 animate-spin text-primary" />
+            <span>Extracting text from PDF pages...</span>
           </div>
         )}
 
@@ -232,8 +236,8 @@ export default function PdfTextExtractorPage() {
                   onClick={downloadTxt}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  Download .txt
+                  {downloaded ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+                  {downloaded ? "Downloaded" : "Download .txt"}
                 </button>
               </div>
             </div>
@@ -242,6 +246,7 @@ export default function PdfTextExtractorPage() {
             {viewMode === "combined" ? (
               <textarea
                 readOnly
+                aria-label="Extracted PDF text"
                 value={combinedText}
                 rows={16}
                 className="w-full rounded-xl border bg-background p-4 font-mono text-sm leading-relaxed focus:outline-none"

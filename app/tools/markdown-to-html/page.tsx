@@ -98,13 +98,32 @@ export default function MarkdownToHtmlPage() {
       <div className="flex flex-col gap-4">
 
         {/* Toolbar */}
-        <div className="flex items-center gap-1 flex-wrap">
-          {TOOLBAR.map(({ label, title, before, after }) => (
-            <button key={title} type="button" title={title} onClick={() => insertSyntax(before, after)}
-              className="w-8 h-8 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[600] font-mono text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]">
-              {label}
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="flex items-center gap-1 flex-wrap">
+            {TOOLBAR.map(({ label, title, before, after }) => (
+              <button key={title} type="button" title={title} onClick={() => insertSyntax(before, after)}
+                className="w-8 h-8 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[600] font-mono text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]">
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMarkdown(PLACEHOLDER)}
+              className="h-8 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[400] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors duration-100"
+            >
+              Load Sample
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setMarkdown("")}
+              disabled={!markdown}
+              className="h-8 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[400] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:text-[#9B9B9B] disabled:cursor-not-allowed transition-colors duration-100"
+            >
+              Clear
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -112,10 +131,11 @@ export default function MarkdownToHtmlPage() {
           {/* Input */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Markdown</label>
+              <label htmlFor="markdown-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Markdown</label>
               <span className="text-[11px] text-[#6B6B6B]">{charCount.toLocaleString()} chars</span>
             </div>
             <textarea
+              id="markdown-input"
               ref={textareaRef}
               value={markdown}
               onChange={(e) => setMarkdown(e.target.value)}

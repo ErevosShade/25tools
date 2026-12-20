@@ -93,29 +93,45 @@ export default function BmiCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
-        <div className="flex items-center gap-2">
-          {(["metric", "imperial"] as const).map((u) => (
-            <button
-              key={u}
-              type="button"
-              onClick={() => setUnit(u)}
-              className={cn(
-                "h-8 px-4 rounded-[8px] text-[12px] font-[500] capitalize transition-colors",
-                unit === u
-                  ? "bg-[#0A0A0A] text-white"
-                  : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]"
-              )}
-            >
-              {u === "metric" ? "Metric (cm / kg)" : "Imperial (ft, in / lbs)"}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            {(["metric", "imperial"] as const).map((u) => (
+              <button
+                key={u}
+                type="button"
+                onClick={() => setUnit(u)}
+                className={cn(
+                  "h-8 px-4 rounded-[8px] text-[12px] font-[500] capitalize transition-colors",
+                  unit === u
+                    ? "bg-[#0A0A0A] text-white"
+                    : "bg-[#FAFAFA] border border-[#E5E5E5] text-[#525252] hover:bg-[#F5F5F5]"
+                )}
+              >
+                {u === "metric" ? "Metric (cm / kg)" : "Imperial (ft, in / lbs)"}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setHeightCm("175");
+              setWeightKg("70");
+              setHeightFt("5");
+              setHeightIn("9");
+              setWeightLbs("154");
+            }}
+            className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+          >
+            Reset
+          </button>
         </div>
 
         {unit === "metric" ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[10px] p-4 flex flex-col gap-2">
-              <label className="text-[12px] font-[500] text-[#525252]">Height (cm)</label>
+              <label htmlFor="bmi-height-cm" className="text-[12px] font-[500] text-[#525252]">Height (cm)</label>
               <input
+                id="bmi-height-cm"
                 type="number"
                 min="1"
                 step="any"

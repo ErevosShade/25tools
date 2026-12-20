@@ -75,8 +75,11 @@ export default function TextToSpeechPage() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Voice</label>
+            <label htmlFor="tts-voice" className="text-[13px] font-[500] text-[#0A0A0A]">
+              Voice
+            </label>
             <select
+              id="tts-voice"
               value={selectedVoice}
               onChange={(e) => setSelectedVoice(e.target.value)}
               className="w-full px-3 py-2 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] text-[13px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
@@ -94,10 +97,11 @@ export default function TextToSpeechPage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">
+            <label htmlFor="tts-rate" className="text-[13px] font-[500] text-[#0A0A0A]">
               Rate: {rate.toFixed(1)}x
             </label>
             <input
+              id="tts-rate"
               type="range"
               min={0.5}
               max={2}
@@ -109,10 +113,11 @@ export default function TextToSpeechPage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">
+            <label htmlFor="tts-pitch" className="text-[13px] font-[500] text-[#0A0A0A]">
               Pitch: {pitch.toFixed(1)}
             </label>
             <input
+              id="tts-pitch"
               type="range"
               min={0.5}
               max={2}
@@ -125,19 +130,38 @@ export default function TextToSpeechPage() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Text to read</label>
-            {text && (
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="tts-text" className="text-[13px] font-[500] text-[#0A0A0A]">
+              Text to read
+            </label>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setText("")}
-                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2"
+                onClick={() =>
+                  setText(
+                    "Welcome to 25tools. Adjust the voice, speaking rate, and pitch above, then press Speak to listen."
+                  )
+                }
+                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
               >
-                Clear
+                Sample
               </button>
-            )}
+              {text && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleStop();
+                    setText("");
+                  }}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
           <textarea
+            id="tts-text"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Paste or type text to read aloud..."

@@ -137,18 +137,23 @@ export default function PdfMetadataEditorPage() {
             aria-label="Upload PDF file"
             onKeyDown={(e) => e.key === "Enter" && inputRef.current?.click()}
             className={cn(
-              "flex flex-col items-center justify-center gap-2",
+              "flex flex-col items-center justify-center gap-2 px-4 text-center",
               "w-full h-36 rounded-[10px] border-2 border-dashed",
               "cursor-pointer select-none transition-colors duration-150",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2",
               isDragging
                 ? "border-[#0A0A0A] bg-[#F5F5F5]"
                 : "border-[#D0D0D0] hover:border-[#0A0A0A] hover:bg-[#F5F5F5]"
             )}
           >
+            <svg className="w-7 h-7 text-[#6B6B6B]" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 3h11l7 7v15a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z" />
+              <polyline points="16 3 16 10 23 10" />
+            </svg>
             <p className="text-[13px] font-[500] text-[#0A0A0A] m-0">
               {isDragging ? "Drop PDF here" : "Drag & drop or click to upload PDF"}
             </p>
-            <p className="text-[11px] text-[#6B6B6B] m-0">100% client-side — no upload</p>
+            <p className="text-[11px] text-[#6B6B6B] m-0">PDF only — 100% client-side, no size limit</p>
             <input
               ref={inputRef}
               type="file"
@@ -160,12 +165,17 @@ export default function PdfMetadataEditorPage() {
           </div>
         ) : (
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-[8px]">
-              <p className="text-[13px] font-[500] text-[#0A0A0A] m-0 truncate">{file.name}</p>
+            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#F5F5F5] border border-[#E5E5E5] rounded-[8px]">
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <p className="text-[13px] font-[500] text-[#0A0A0A] m-0 truncate">{file.name}</p>
+                <p className="text-[11px] text-[#6B6B6B] m-0">
+                  {file.size < 1024 ? `${file.size} B` : file.size < 1024 * 1024 ? `${(file.size / 1024).toFixed(1)} KB` : `${(file.size / (1024 * 1024)).toFixed(2)} MB`}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => { setFile(null); setError(""); setSuccessMsg(""); }}
-                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 shrink-0 ml-3"
+                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 shrink-0"
               >
                 Change file
               </button>

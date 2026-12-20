@@ -106,6 +106,14 @@ export default function UnitConverterPage() {
   const [fromUnit, setFromUnit] = useState("km");
   const [toUnit, setToUnit] = useState("mi");
   const [amount, setAmount] = useState("1");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (text: string) => {
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   const currentCat = CATEGORIES.find((c) => c.id === category)!;
 
@@ -161,8 +169,9 @@ export default function UnitConverterPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">From</label>
+            <label htmlFor="unit-from-select" className="text-[13px] font-[500] text-[#0A0A0A]">From</label>
             <select
+              id="unit-from-select"
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
               className="h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
@@ -174,16 +183,29 @@ export default function UnitConverterPage() {
               ))}
             </select>
             <input
+              id="unit-from-input"
+              aria-label="From value"
               type="number"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="h-10 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[15px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A]"
+              className="h-10 px-3.5 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[15px] text-[#0A0A0A] outline-none focus:bg-white focus:border-[#0A0A0A] transition-colors"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">To</label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="unit-to-select" className="text-[13px] font-[500] text-[#0A0A0A]">To</label>
+              <button
+                type="button"
+                onClick={() => handleCopy(result)}
+                disabled={!result}
+                className="h-6 px-2 rounded-[5px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:opacity-40 transition-colors"
+              >
+                {copied ? "Copied!" : "Copy"}
+              </button>
+            </div>
             <select
+              id="unit-to-select"
               value={toUnit}
               onChange={(e) => setToUnit(e.target.value)}
               className="h-9 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
@@ -195,6 +217,8 @@ export default function UnitConverterPage() {
               ))}
             </select>
             <input
+              id="unit-to-output"
+              aria-label="Converted value"
               type="text"
               value={result}
               readOnly

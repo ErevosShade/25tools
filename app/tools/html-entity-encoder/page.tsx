@@ -116,10 +116,22 @@ export default function HtmlEntityEncoderPage() {
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-3">
-            <label htmlFor="entity-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-              Input
-            </label>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <label htmlFor="entity-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+                Input
+              </label>
+              <button
+                type="button"
+                onClick={() => {
+                  setInput('<div class="card">Price: €49 &amp; 5 < 10 — "Special" © 2026</div>');
+                  setOutput("");
+                }}
+                className="px-2 py-0.5 rounded-[5px] border border-[#E5E5E5] bg-[#FAFAFA] text-[11px] font-[500] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#0A0A0A] cursor-pointer"
+              >
+                Sample
+              </button>
+            </div>
             <label className="inline-flex items-center gap-1.5 text-[12px] text-[#525252] cursor-pointer select-none">
               <input
                 type="checkbox"

@@ -89,24 +89,42 @@ export default function WordFrequencyCounterPage() {
               Case Sensitive
             </button>
           </div>
-          {text && (
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setText("")}
+              onClick={() =>
+                setText(
+                  "Design is not just what it looks like and feels like. Design is how it works. Good design is as little design as possible."
+                )
+              }
               className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
             >
-              Clear
+              Sample
             </button>
-          )}
+            {text && (
+              <button
+                type="button"
+                onClick={() => setText("")}
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Paste or type text to analyze word frequency..."
-          rows={6}
-          className="w-full p-3.5 rounded-[10px] border border-[#E5E5E5] bg-[#FAFAFA] text-[14px] text-[#0A0A0A] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-colors resize-y"
-        />
+        <div className="flex flex-col gap-2">
+          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+            Your Text
+          </label>
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Paste or type text to analyze word frequency..."
+            rows={6}
+            className="w-full p-3.5 rounded-[10px] border border-[#E5E5E5] bg-[#FAFAFA] text-[14px] text-[#0A0A0A] placeholder:text-[#A3A3A3] focus:outline-none focus:border-[#0A0A0A] focus:bg-white transition-colors resize-y"
+          />
+        </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3 rounded-[8px] border border-[#E5E5E5] bg-[#FAFAFA]">

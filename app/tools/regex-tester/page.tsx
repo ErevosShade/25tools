@@ -18,6 +18,19 @@ export default function RegexTesterPage() {
       return next;
     });
 
+  const handleLoadSample = () => {
+    setPattern("\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b");
+    setFlags(new Set(["g"]));
+    setTestStr(
+      "Contact us at support@25tools.dev or sales@example.com.\nInvalid: user@.com, @domain.org"
+    );
+  };
+
+  const handleClear = () => {
+    setPattern("");
+    setTestStr("");
+  };
+
   const { segments, matchCount, regexError } = useMemo(() => {
     if (!pattern) return { segments: [{ text: testStr, match: false }], matchCount: 0, regexError: "" };
 
@@ -70,10 +83,30 @@ export default function RegexTesterPage() {
 
         {/* Pattern + flags */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Pattern</label>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <label htmlFor="regex-pattern" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Pattern</label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleLoadSample}
+                className="h-7 px-3 rounded-[8px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors duration-100"
+              >
+                Load Sample
+              </button>
+              <button
+                type="button"
+                onClick={handleClear}
+                disabled={!pattern && !testStr}
+                className="h-7 px-3 rounded-[8px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:text-[#9B9B9B] disabled:cursor-not-allowed transition-colors duration-100"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             <span className="text-[16px] text-[#9B9B9B] font-mono leading-none">/</span>
             <input
+              id="regex-pattern"
               type="text"
               value={pattern}
               onChange={(e) => setPattern(e.target.value)}
@@ -112,8 +145,9 @@ export default function RegexTesterPage() {
 
         {/* Test string */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Test string</label>
+          <label htmlFor="regex-test-str" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Test string</label>
           <textarea
+            id="regex-test-str"
             value={testStr}
             onChange={(e) => setTestStr(e.target.value)}
             placeholder="Paste your test string here..."

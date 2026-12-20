@@ -110,8 +110,9 @@ export default function RandomPickerPage() {
           <div className="p-6 rounded-[12px] border border-[#E5E5E5] bg-white flex flex-col items-center gap-5">
             <div className="flex items-center gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-[11px] text-[#6B6B6B]">Min</label>
+                <label htmlFor="rand-min" className="text-[11px] text-[#6B6B6B]">Min</label>
                 <input
+                  id="rand-min"
                   type="number"
                   value={min}
                   onChange={(e) => setMin(e.target.value)}

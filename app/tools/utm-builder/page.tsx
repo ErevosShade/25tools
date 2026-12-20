@@ -63,6 +63,29 @@ export default function UtmBuilderPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[12px] text-[#737373] mr-1">Presets:</span>
+          {[
+            { label: "Newsletter", source: "newsletter", medium: "email", campaign: "weekly_digest" },
+            { label: "Google Ads", source: "google", medium: "cpc", campaign: "search_brand" },
+            { label: "Social Post", source: "linkedin", medium: "social", campaign: "product_launch" },
+          ].map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => {
+                if (!baseUrl.trim()) setBaseUrl("https://example.com");
+                setSource(preset.source);
+                setMedium(preset.medium);
+                setCampaign(preset.campaign);
+              }}
+              className="px-2.5 py-1 rounded-[6px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="sm:col-span-2 flex flex-col gap-1.5">
             <label className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">

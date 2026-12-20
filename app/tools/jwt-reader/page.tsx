@@ -133,10 +133,20 @@ export default function JwtReaderPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-            JWT Token
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="jwt-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              JWT Token
+            </label>
+            <button
+              type="button"
+              onClick={() => handleChange("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c")}
+              className="px-2.5 py-1 rounded-[6px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+            >
+              Load Sample JWT
+            </button>
+          </div>
           <textarea
+            id="jwt-input"
             value={input}
             onChange={(e) => handleChange(e.target.value)}
             placeholder="Paste your JWT token here — eyJhbGciOiJIUzI1NiJ9..."

@@ -88,6 +88,13 @@ export default function SqlFormatterPage() {
     setCopied(false);
   }, []);
 
+  const handleLoadSample = useCallback(() => {
+    setInput(
+      "select u.id, u.name, u.email, count(o.id) as order_count from users u left join orders o on o.user_id = u.id where u.active = 1 and u.created_at >= '2025-01-01' group by u.id, u.name, u.email order by order_count desc limit 10;"
+    );
+    setOutput("");
+  }, []);
+
   const handleCopy = useCallback(async () => {
     if (!output) return;
     try {
@@ -177,6 +184,13 @@ export default function SqlFormatterPage() {
             className="px-4 py-2 rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-[500] hover:bg-[#262626] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             Format SQL
+          </button>
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className="px-4 py-2 rounded-[8px] border border-[#E5E5E5] bg-white text-[#6B6B6B] text-[13px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+          >
+            Load Sample
           </button>
           <button
             type="button"

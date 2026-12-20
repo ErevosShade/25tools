@@ -76,19 +76,31 @@ export default function TextReverserPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <label className="text-[13px] font-[500] text-[#0A0A0A]">Input</label>
-              {input && (
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="text-reverser-input" className="text-[13px] font-[500] text-[#0A0A0A]">
+                Input
+              </label>
+              <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setInput("")}
-                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2"
+                  onClick={() => setInput("Hello world from 25tools")}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
                 >
-                  Clear
+                  Sample
                 </button>
-              )}
+                {input && (
+                  <button
+                    type="button"
+                    onClick={() => setInput("")}
+                    className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
             </div>
             <textarea
+              id="text-reverser-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type or paste text to reverse..."

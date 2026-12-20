@@ -154,11 +154,13 @@ export default function ColorPickerPage() {
           <div className="grid grid-cols-5 gap-2">
             {tints.map((color, i) => (
               <div key={i} className="flex flex-col gap-1.5 items-center">
-                <div
-                  className="w-full aspect-square rounded-[8px] border border-[#E5E5E5] cursor-pointer hover:scale-105 transition-transform"
+                <button
+                  type="button"
+                  className="w-full aspect-square rounded-[8px] border border-[#E5E5E5] cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
                   style={{ backgroundColor: color }}
                   onClick={() => setHex(color)}
                   title={color.toUpperCase()}
+                  aria-label={`Select color ${color.toUpperCase()}`}
                 />
                 <span className="text-[10px] font-mono text-[#6B6B6B] leading-none">
                   {color.toUpperCase()}
@@ -176,11 +178,13 @@ export default function ColorPickerPage() {
           <div className="grid grid-cols-5 gap-2">
             {shades.map((color, i) => (
               <div key={i} className="flex flex-col gap-1.5 items-center">
-                <div
-                  className="w-full aspect-square rounded-[8px] border border-[#E5E5E5] cursor-pointer hover:scale-105 transition-transform"
+                <button
+                  type="button"
+                  className="w-full aspect-square rounded-[8px] border border-[#E5E5E5] cursor-pointer hover:scale-105 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]"
                   style={{ backgroundColor: color }}
                   onClick={() => setHex(color)}
                   title={color.toUpperCase()}
+                  aria-label={`Select color ${color.toUpperCase()}`}
                 />
                 <span className="text-[10px] font-mono text-[#6B6B6B] leading-none">
                   {color.toUpperCase()}

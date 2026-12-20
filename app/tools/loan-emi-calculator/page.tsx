@@ -98,10 +98,47 @@ export default function LoanEmiCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { label: "Home ($350k, 6.5%, 30y)", p: "350000", r: "6.5", t: "30", u: "years" as const },
+              { label: "Auto ($35k, 5.9%, 5y)", p: "35000", r: "5.9", t: "5", u: "years" as const },
+              { label: "Personal ($15k, 9.5%, 3y)", p: "15000", r: "9.5", t: "3", u: "years" as const },
+            ].map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => {
+                  setPrincipal(preset.p);
+                  setAnnualRate(preset.r);
+                  setTenureValue(preset.t);
+                  setTenureUnit(preset.u);
+                }}
+                className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setPrincipal("250000");
+              setAnnualRate("6.5");
+              setTenureValue("30");
+              setTenureUnit("years");
+            }}
+            className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[10px] p-4 flex flex-col gap-2">
-            <label className="text-[12px] font-[500] text-[#525252]">Loan Amount ($)</label>
+            <label htmlFor="loan-principal" className="text-[12px] font-[500] text-[#525252]">Loan Amount ($)</label>
             <input
+              id="loan-principal"
               type="number"
               min="0"
               step="any"
@@ -113,8 +150,9 @@ export default function LoanEmiCalculatorPage() {
           </div>
 
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[10px] p-4 flex flex-col gap-2">
-            <label className="text-[12px] font-[500] text-[#525252]">Annual Interest Rate (%)</label>
+            <label htmlFor="loan-rate" className="text-[12px] font-[500] text-[#525252]">Annual Interest Rate (%)</label>
             <input
+              id="loan-rate"
               type="number"
               min="0"
               step="0.01"

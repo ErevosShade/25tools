@@ -79,6 +79,13 @@ export default function HtmlFormatterPage() {
     setCopied(false);
   }, []);
 
+  const handleLoadSample = useCallback(() => {
+    setInput(
+      `<div class="card"><h2>Welcome to 25tools</h2><p>Format, indent, and minify HTML <strong>instantly</strong>.</p><ul><li>Fast</li><li>Private</li></ul></div>`
+    );
+    setOutput("");
+  }, []);
+
   const handleCopy = useCallback(async () => {
     if (!output) return;
     try {
@@ -157,6 +164,13 @@ export default function HtmlFormatterPage() {
             className="px-4 py-2 rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-[500] hover:bg-[#262626] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             Format HTML
+          </button>
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className="px-4 py-2 rounded-[8px] border border-[#E5E5E5] bg-white text-[#6B6B6B] text-[13px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+          >
+            Load Sample
           </button>
           <button
             type="button"

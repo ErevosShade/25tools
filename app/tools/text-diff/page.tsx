@@ -102,6 +102,34 @@ export default function TextDiffPage() {
     setJsonError("");
   }, []);
 
+  const handleLoadSample = useCallback(() => {
+    setLeft(
+      JSON.stringify(
+        {
+          name: "25tools",
+          version: "1.0.0",
+          features: ["fast", "private"],
+          active: true,
+        },
+        null,
+        2
+      )
+    );
+    setRight(
+      JSON.stringify(
+        {
+          name: "25tools",
+          version: "1.1.0",
+          features: ["fast", "private", "client-side"],
+          active: true,
+        },
+        null,
+        2
+      )
+    );
+    setJsonError("");
+  }, []);
+
   return (
     <ToolPageWrapper
       toolName="JSON / Text Diff Checker"
@@ -157,6 +185,13 @@ export default function TextDiffPage() {
             className="px-3.5 py-2 rounded-[8px] border border-[#E5E5E5] bg-white text-[#0A0A0A] text-[13px] font-[500] hover:bg-[#F5F5F5] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
             Format Both as JSON
+          </button>
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className="px-3.5 py-2 rounded-[8px] border border-[#E5E5E5] bg-white text-[#6B6B6B] text-[13px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+          >
+            Load Sample
           </button>
           <label className="inline-flex items-center gap-1.5 text-[12px] text-[#525252] cursor-pointer select-none">
             <input

@@ -70,10 +70,11 @@ export default function Rot13CaesarCipherPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <label className="text-[13px] font-medium text-[#0A0A0A]">
+            <label htmlFor="caesar-shift" className="text-[13px] font-medium text-[#0A0A0A]">
               Shift: <span className="font-mono font-bold">{shift}</span>
             </label>
             <input
+              id="caesar-shift"
               type="range"
               min={1}
               max={25}
@@ -92,10 +93,11 @@ export default function Rot13CaesarCipherPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+            <label htmlFor="caesar-input" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
               Input
-            </span>
+            </label>
             <textarea
+              id="caesar-input"
               rows={8}
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -106,9 +108,9 @@ export default function Rot13CaesarCipherPage() {
 
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
+              <label htmlFor="caesar-output" className="text-[12px] font-semibold uppercase tracking-wider text-[#737373]">
                 Output
-              </span>
+              </label>
               <button
                 onClick={handleCopy}
                 disabled={!output}
@@ -119,6 +121,7 @@ export default function Rot13CaesarCipherPage() {
               </button>
             </div>
             <textarea
+              id="caesar-output"
               readOnly
               rows={8}
               value={output}

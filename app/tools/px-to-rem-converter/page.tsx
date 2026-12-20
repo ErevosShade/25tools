@@ -142,6 +142,26 @@ export default function PxToRemConverterPage() {
           </div>
         </div>
 
+        {/* Live Preview */}
+        <div className="rounded-xl border bg-card p-5 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Live Size Preview
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {pxValue || 0}px / {remValue || 0}rem
+            </span>
+          </div>
+          <div className="min-h-[64px] flex items-center overflow-x-auto py-1">
+            <p
+              className="font-medium text-foreground m-0 leading-tight"
+              style={{ fontSize: `${Math.min(Math.max(parseFloat(pxValue) || 16, 8), 72)}px` }}
+            >
+              The quick brown fox jumps over the lazy dog
+            </p>
+          </div>
+        </div>
+
         {/* Reference Table */}
         <div className="rounded-xl border bg-card overflow-hidden">
           <div className="px-5 py-3 border-b">

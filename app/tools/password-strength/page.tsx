@@ -104,6 +104,7 @@ export default function PasswordStrengthPage() {
             <button
               type="button"
               onClick={() => setShow((s) => !s)}
+              aria-label={show ? "Hide password" : "Show password"}
               className="absolute right-2.5 px-2 py-1 rounded-[5px] text-[11px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] bg-[#F5F5F5] border border-[#E5E5E5]"
             >
               {show ? "Hide" : "Show"}
@@ -135,7 +136,7 @@ export default function PasswordStrengthPage() {
         </div>
 
         {/* Metrics */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-3.5 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5]">
             <div className="text-[11px] text-[#6B6B6B] font-[500]">Entropy</div>
             <div className="text-[18px] font-[600] text-[#0A0A0A] tabular-nums mt-0.5">

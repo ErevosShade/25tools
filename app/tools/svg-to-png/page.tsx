@@ -107,14 +107,37 @@ export default function SvgToPngPage() {
           </div>
         </div>
 
-        <textarea
-          value={svgCode}
-          onChange={(e) => setSvgCode(e.target.value)}
-          rows={8}
-          spellCheck={false}
-          className="w-full p-3.5 rounded-[10px] border border-[#E5E5E5] font-mono text-[12px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
-          placeholder="Paste your <svg>...</svg> code here"
-        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="svg-markup" className="text-[12px] font-[500] text-[#6B6B6B]">
+              SVG Markup
+            </label>
+            <textarea
+              id="svg-markup"
+              value={svgCode}
+              onChange={(e) => setSvgCode(e.target.value)}
+              rows={9}
+              spellCheck={false}
+              className="w-full p-3.5 rounded-[10px] border border-[#E5E5E5] font-mono text-[12px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
+              placeholder="Paste your <svg>...</svg> code here"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[12px] font-[500] text-[#6B6B6B]">Live SVG Preview</span>
+            <div className="flex-1 min-h-[200px] p-4 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5] flex items-center justify-center overflow-hidden">
+              {svgCode.trim().includes("<svg") ? (
+                <img
+                  src={`data:image/svg+xml;utf8,${encodeURIComponent(svgCode)}`}
+                  alt="Live SVG preview"
+                  className="max-w-full max-h-[200px] object-contain"
+                />
+              ) : (
+                <span className="text-[12px] text-[#6B6B6B]">Enter valid SVG markup to preview</span>
+              )}
+            </div>
+          </div>
+        </div>
 
         {error && <p className="text-[13px] text-red-600 m-0">{error}</p>}
 

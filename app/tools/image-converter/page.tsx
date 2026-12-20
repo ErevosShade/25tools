@@ -15,6 +15,7 @@ export default function ImageConverterPage() {
   const [resultSize, setResultSize] = useState<number>(0);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState("");
+  const [downloaded, setDownloaded] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const loadFile = useCallback((file: File) => {
@@ -148,12 +149,23 @@ export default function ImageConverterPage() {
                 <a
                   href={resultUrl}
                   download={`${fileName}.${ext}`}
+                  onClick={() => {
+                    setDownloaded(true);
+                    setTimeout(() => setDownloaded(false), 1800);
+                  }}
                   className="h-10 px-5 rounded-[8px] border border-[#0A0A0A] text-[#0A0A0A] text-[13px] font-[500] inline-flex items-center hover:bg-[#F5F5F5] transition-colors"
                 >
-                  Download .{ext} ({(resultSize / 1024).toFixed(1)} KB)
+                  {downloaded ? "Downloaded!" : `Download .${ext} (${(resultSize / 1024).toFixed(1)} KB)`}
                 </a>
               )}
             </div>
+
+            {resultUrl && (
+              <div className="p-4 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5] flex flex-col gap-2">
+                <span className="text-[12px] font-[500] text-[#6B6B6B]">Converted Preview</span>
+                <img src={resultUrl} alt="Converted preview" className="max-w-full max-h-[360px] object-contain rounded-[6px]" />
+              </div>
+            )}
           </>
         )}
       </div>

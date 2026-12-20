@@ -131,6 +131,7 @@ export default function ImageToBase64Page() {
               <p className="text-[11px] text-[#6B6B6B] m-0">Base64 size: {formatBytes(base64Size)}</p>
             </div>
             <button type="button" onClick={() => { setFile(null); setDataUri(""); }}
+              aria-label="Clear image"
               className="text-[#9B9B9B] hover:text-[#0A0A0A] transition-colors duration-100 shrink-0 ml-auto">
               <svg className="w-3.5 h-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                 <line x1="2" y1="2" x2="12" y2="12" /><line x1="12" y1="2" x2="2" y2="12" />
@@ -159,7 +160,7 @@ export default function ImageToBase64Page() {
         {output && (
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Output</label>
+              <label htmlFor="base64-output" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Output</label>
               <button type="button" onClick={handleCopy}
                 className={cn("h-7 px-3 rounded-[6px] border text-[12px] font-[500] leading-none transition-colors duration-100",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-1",
@@ -167,7 +168,7 @@ export default function ImageToBase64Page() {
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
-            <textarea readOnly value={output}
+            <textarea id="base64-output" readOnly value={output}
               className="w-full h-40 px-3.5 py-3 rounded-[8px] border border-[#E5E5E5] bg-[#F5F5F5] font-mono text-[11px] text-[#0A0A0A] leading-relaxed resize-none outline-none cursor-default overflow-y-auto" />
           </div>
         )}

@@ -59,9 +59,29 @@ export default function QrGeneratorPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-            URL or text
-          </label>
+          <div className="flex items-center justify-between">
+            <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              URL or text
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setText("https://25tools.vercel.app")}
+                className="h-7 px-2.5 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+              >
+                Sample
+              </button>
+              {text && (
+                <button
+                  type="button"
+                  onClick={() => setText("")}
+                  className="h-7 px-2.5 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          </div>
           <input
             type="text"
             value={text}

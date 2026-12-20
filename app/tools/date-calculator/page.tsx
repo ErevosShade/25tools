@@ -89,42 +89,82 @@ export default function DateCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
-        {/* Mode Tabs */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setMode("diff")}
-            className={cn(
-              "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
-              mode === "diff"
-                ? "bg-[#0A0A0A] text-white"
-                : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
+        {/* Mode Tabs & Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMode("diff")}
+              className={cn(
+                "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
+                mode === "diff"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
+              )}
+            >
+              Date Difference
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("age")}
+              className={cn(
+                "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
+                mode === "age"
+                  ? "bg-[#0A0A0A] text-white"
+                  : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
+              )}
+            >
+              Age Calculator
+            </button>
+          </div>
+          <div className="flex items-center gap-2">
+            {mode === "diff" && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStartDate(endDate);
+                  setEndDate(startDate);
+                }}
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+              >
+                Swap Dates
+              </button>
             )}
-          >
-            Date Difference
-          </button>
-          <button
-            type="button"
-            onClick={() => setMode("age")}
-            className={cn(
-              "h-8 px-4 rounded-[8px] text-[12px] font-[500] transition-colors",
-              mode === "age"
-                ? "bg-[#0A0A0A] text-white"
-                : "bg-white border border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A]"
-            )}
-          >
-            Age Calculator
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (mode === "diff") {
+                  setStartDate("2025-01-01");
+                  setEndDate(today);
+                } else {
+                  setBirthDate("1998-06-15");
+                }
+              }}
+              className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+            >
+              Reset
+            </button>
+          </div>
         </div>
 
         {mode === "diff" ? (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[12px] border border-[#E5E5E5] bg-[#FAFAFA]">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
-                  Start Date
-                </label>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="start-date" className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
+                    Start Date
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setStartDate(today)}
+                    className="text-[11px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors"
+                  >
+                    Today
+                  </button>
+                </div>
                 <input
+                  id="start-date"
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
@@ -132,10 +172,20 @@ export default function DateCalculatorPage() {
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
-                  End Date
-                </label>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="end-date" className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
+                    End Date
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setEndDate(today)}
+                    className="text-[11px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors"
+                  >
+                    Today
+                  </button>
+                </div>
                 <input
+                  id="end-date"
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
@@ -180,10 +230,11 @@ export default function DateCalculatorPage() {
         ) : (
           <div className="flex flex-col gap-4">
             <div className="p-4 rounded-[12px] border border-[#E5E5E5] bg-[#FAFAFA]">
-              <label className="block text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em] mb-1.5">
+              <label htmlFor="birth-date" className="block text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em] mb-1.5">
                 Date of Birth
               </label>
               <input
+                id="birth-date"
                 type="date"
                 value={birthDate}
                 max={today}

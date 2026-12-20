@@ -219,16 +219,27 @@ export default function JsonYamlConverterPage() {
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setMode("json-to-yaml");
-              setInput(SAMPLE_JSON);
-            }}
-            className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
-          >
-            Load Sample
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("json-to-yaml");
+                setInput(SAMPLE_JSON);
+              }}
+              className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+            >
+              Load Sample
+            </button>
+            {input && (
+              <button
+                type="button"
+                onClick={() => setInput("")}
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

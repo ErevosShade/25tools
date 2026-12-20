@@ -110,6 +110,24 @@ export default function JsonFormatterPage() {
     setCopied(false);
   }, []);
 
+  // ── Load Sample ──
+  const handleLoadSample = useCallback(() => {
+    const sample = JSON.stringify(
+      {
+        name: "25tools",
+        version: "1.0.0",
+        features: ["fast", "private", "client-side"],
+        meta: { openSource: true, toolsCount: 25 },
+      },
+      null,
+      2
+    );
+    setInput(sample);
+    setOutput("");
+    setValidation("valid");
+    setError("");
+  }, []);
+
   // ── Copy output ──
   const handleCopy = useCallback(async () => {
     if (!output) return;
@@ -236,6 +254,22 @@ export default function JsonFormatterPage() {
             )}
           >
             Minify
+          </button>
+
+          <button
+            type="button"
+            onClick={handleLoadSample}
+            className={cn(
+              "h-8 px-4 rounded-[8px]",
+              "bg-white text-[#6B6B6B]",
+              "border border-[#E5E5E5]",
+              "text-[13px] font-[400] leading-none",
+              "transition-colors duration-100",
+              "hover:border-[#0A0A0A] hover:text-[#0A0A0A]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+            )}
+          >
+            Load Sample
           </button>
 
           <button

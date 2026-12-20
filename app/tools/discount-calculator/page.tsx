@@ -73,10 +73,26 @@ export default function DiscountCalculatorPage() {
       ]}
     >
       <div className="flex flex-col gap-5">
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={() => {
+              setOriginalPrice("120");
+              setDiscountPct("25");
+              setExtraDiscountPct("0");
+              setTaxPct("0");
+            }}
+            className="h-7 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="bg-[#FAFAFA] border border-[#E5E5E5] rounded-[10px] p-4 flex flex-col gap-2">
-            <label className="text-[12px] font-[500] text-[#525252]">Original Price ($)</label>
+            <label htmlFor="orig-price" className="text-[12px] font-[500] text-[#525252]">Original Price ($)</label>
             <input
+              id="orig-price"
               type="number"
               min="0"
               step="any"

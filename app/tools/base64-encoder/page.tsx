@@ -37,6 +37,20 @@ export default function Base64EncoderPage() {
     setCopied(false);
   };
 
+  const handleLoadSample = () => {
+    setInput(
+      tab === "encode"
+        ? "Hello, 25tools! Fast, private, client-side utilities."
+        : "SGVsbG8sIDI1dG9vbHMhIEZhc3QsIHByaXZhdGUsIGNsaWVudC1zaWRlIHV0aWxpdGllcy4="
+    );
+    setCopied(false);
+  };
+
+  const handleClear = () => {
+    setInput("");
+    setCopied(false);
+  };
+
   return (
     <ToolPageWrapper
       toolName="Base64 Encoder"
@@ -78,10 +92,30 @@ export default function Base64EncoderPage() {
 
         {/* Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-            {tab === "encode" ? "Plain text" : "Base64 string"}
-          </label>
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <label htmlFor="base64-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              {tab === "encode" ? "Plain text" : "Base64 string"}
+            </label>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleLoadSample}
+                className="h-7 px-3 rounded-[6px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors duration-100"
+              >
+                Load Sample
+              </button>
+              <button
+                type="button"
+                onClick={handleClear}
+                disabled={!input}
+                className="h-7 px-3 rounded-[6px] bg-white text-[#6B6B6B] border border-[#E5E5E5] text-[12px] font-[400] hover:border-[#0A0A0A] hover:text-[#0A0A0A] disabled:text-[#9B9B9B] disabled:cursor-not-allowed transition-colors duration-100"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
           <textarea
+            id="base64-input"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={tab === "encode" ? "Enter text to encode..." : "Enter Base64 to decode..."}

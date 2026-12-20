@@ -68,8 +68,9 @@ export default function DataSizeConverterPage() {
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">Value</label>
+            <label htmlFor="data-size-value" className="text-[13px] font-[500] text-[#0A0A0A]">Value</label>
             <input
+              id="data-size-value"
               type="number"
               min={0}
               step="any"
@@ -80,8 +81,9 @@ export default function DataSizeConverterPage() {
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[13px] font-[500] text-[#0A0A0A]">From Unit</label>
+            <label htmlFor="data-size-unit" className="text-[13px] font-[500] text-[#0A0A0A]">From Unit</label>
             <select
+              id="data-size-unit"
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value as UnitId)}
               className="h-10 px-3 rounded-[8px] border border-[#E5E5E5] bg-[#FAFAFA] text-[14px] text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A] focus:bg-white"

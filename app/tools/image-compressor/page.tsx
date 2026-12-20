@@ -92,6 +92,7 @@ export default function ImageCompressorPage() {
   const [loading,    setLoading]    = useState(false);
   const [results,    setResults]    = useState<CompressedItem[]>([]);
   const [error,      setError]      = useState("");
+  const [downloadedAll, setDownloadedAll] = useState(false);
   // 🆕 ADDED: progress state for chunked compression feedback
   const [progress,   setProgress]   = useState({ current: 0, total: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
@@ -434,7 +435,11 @@ export default function ImageCompressorPage() {
             </div>
             <button
               type="button"
-              onClick={downloadAll}
+              onClick={() => {
+                downloadAll();
+                setDownloadedAll(true);
+                setTimeout(() => setDownloadedAll(false), 1800);
+              }}
               className={cn(
                 "w-full h-9 rounded-[8px] flex items-center justify-center gap-2",
                 "bg-white border border-[#0A0A0A]",
@@ -448,7 +453,7 @@ export default function ImageCompressorPage() {
                 <polyline points="5 8 8 11 11 8" />
                 <path d="M3 13h10" />
               </svg>
-              Download all {results.length} images
+              {downloadedAll ? "Downloaded all!" : `Download all ${results.length} images`}
             </button>
           </div>
         )}

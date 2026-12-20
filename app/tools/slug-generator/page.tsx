@@ -86,19 +86,31 @@ export default function SlugGeneratorPage() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <label className="text-[13px] font-[500] text-[#0A0A0A] leading-none">Input text</label>
-            {input && (
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="slug-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
+              Input text
+            </label>
+            <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setInput("")}
-                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline"
+                onClick={() => setInput("10 Tips for Writing Clean TypeScript Code!")}
+                className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
               >
-                Clear
+                Sample
               </button>
-            )}
+              {input && (
+                <button
+                  type="button"
+                  onClick={() => setInput("")}
+                  className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100 leading-none"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
           </div>
           <input
+            id="slug-input"
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}

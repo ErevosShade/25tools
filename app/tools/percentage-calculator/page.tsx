@@ -66,6 +66,17 @@ export default function PercentageCalculatorPage() {
   const inputCls =
     "h-9 w-24 px-2.5 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-mono text-[#0A0A0A] outline-none focus:border-[#0A0A0A]";
 
+  const handleReset = () => {
+    setP1("15");
+    setV1("200");
+    setX2("45");
+    setY2("180");
+    setFrom3("100");
+    setTo3("125");
+    setBase4("500");
+    setPct4("20");
+  };
+
   return (
     <ToolPageWrapper
       toolName="Percentage Calculator"
@@ -83,7 +94,17 @@ export default function PercentageCalculatorPage() {
         { name: "Random Picker", slug: "random-picker", desc: "Generate random numbers, coin flips, and dice" },
       ]}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={handleReset}
+            className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
+          >
+            Reset All
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Card 1 */}
         <div className="p-5 rounded-[12px] border border-[#E5E5E5] bg-white flex flex-col justify-between gap-4">
           <div className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.04em]">
@@ -91,9 +112,9 @@ export default function PercentageCalculatorPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#0A0A0A]">
             <span>What is</span>
-            <input type="number" value={p1} onChange={(e) => setP1(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Percentage" value={p1} onChange={(e) => setP1(e.target.value)} className={inputCls} />
             <span>% of</span>
-            <input type="number" value={v1} onChange={(e) => setV1(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Total value" value={v1} onChange={(e) => setV1(e.target.value)} className={inputCls} />
             <span>?</span>
           </div>
           <div className="flex items-center justify-between pt-3 border-t border-[#F5F5F5]">
@@ -108,9 +129,9 @@ export default function PercentageCalculatorPage() {
             Find Percentage
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#0A0A0A]">
-            <input type="number" value={x2} onChange={(e) => setX2(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Part value" value={x2} onChange={(e) => setX2(e.target.value)} className={inputCls} />
             <span>is what % of</span>
-            <input type="number" value={y2} onChange={(e) => setY2(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Whole value" value={y2} onChange={(e) => setY2(e.target.value)} className={inputCls} />
             <span>?</span>
           </div>
           <div className="flex items-center justify-between pt-3 border-t border-[#F5F5F5]">
@@ -126,9 +147,9 @@ export default function PercentageCalculatorPage() {
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#0A0A0A]">
             <span>From</span>
-            <input type="number" value={from3} onChange={(e) => setFrom3(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Initial value" value={from3} onChange={(e) => setFrom3(e.target.value)} className={inputCls} />
             <span>to</span>
-            <input type="number" value={to3} onChange={(e) => setTo3(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="New value" value={to3} onChange={(e) => setTo3(e.target.value)} className={inputCls} />
           </div>
           <div className="flex items-center justify-between pt-3 border-t border-[#F5F5F5]">
             <span
@@ -149,22 +170,29 @@ export default function PercentageCalculatorPage() {
             Increase / Decrease by %
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#0A0A0A]">
-            <input type="number" value={base4} onChange={(e) => setBase4(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Base value" value={base4} onChange={(e) => setBase4(e.target.value)} className={inputCls} />
             <span>by</span>
-            <input type="number" value={pct4} onChange={(e) => setPct4(e.target.value)} className={inputCls} />
+            <input type="number" aria-label="Percentage change" value={pct4} onChange={(e) => setPct4(e.target.value)} className={inputCls} />
             <span>%</span>
           </div>
           <div className="flex items-center justify-between gap-4 pt-3 border-t border-[#F5F5F5]">
-            <div>
-              <span className="text-[11px] text-[#6B6B6B] block">+{pct4 || 0}%</span>
-              <span className="text-[18px] font-[600] font-mono text-[#0A0A0A]">{inc4}</span>
+            <div className="flex items-center gap-2">
+              <div>
+                <span className="text-[11px] text-[#6B6B6B] block">+{pct4 || 0}%</span>
+                <span className="text-[18px] font-[600] font-mono text-[#0A0A0A]">{inc4}</span>
+              </div>
+              <CopyResult value={inc4} />
             </div>
-            <div>
-              <span className="text-[11px] text-[#6B6B6B] block">-{pct4 || 0}%</span>
-              <span className="text-[18px] font-[600] font-mono text-[#0A0A0A]">{dec4}</span>
+            <div className="flex items-center gap-2">
+              <div>
+                <span className="text-[11px] text-[#6B6B6B] block">-{pct4 || 0}%</span>
+                <span className="text-[18px] font-[600] font-mono text-[#0A0A0A]">{dec4}</span>
+              </div>
+              <CopyResult value={dec4} />
             </div>
           </div>
         </div>
+      </div>
       </div>
     </ToolPageWrapper>
   );

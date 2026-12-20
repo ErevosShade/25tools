@@ -125,6 +125,24 @@ export default function AspectRatioResizerPage() {
               />
             </label>
           </div>
+
+          <div className="pt-2 border-t flex flex-col gap-2">
+            <span className="text-xs font-medium text-muted-foreground">Live Aspect Ratio Preview</span>
+            <div className="h-36 rounded-lg border bg-muted/30 flex items-center justify-center p-4 overflow-hidden">
+              <div
+                className="rounded border-2 border-primary/50 bg-primary/10 flex items-center justify-center text-xs font-mono text-foreground transition-all"
+                style={{
+                  aspectRatio: `${targetW} / ${targetH}`,
+                  height: targetH >= targetW ? "100%" : "auto",
+                  width: targetW > targetH ? "min(100%, 220px)" : "auto",
+                  maxHeight: "100%",
+                  maxWidth: "100%",
+                }}
+              >
+                {scaledW} × {scaledH}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Filter */}

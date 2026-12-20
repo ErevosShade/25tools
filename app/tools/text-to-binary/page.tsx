@@ -102,15 +102,30 @@ export default function TextToBinaryPage() {
               </button>
             ))}
           </div>
-          {input && (
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setInput("")}
+              onClick={() =>
+                setInput(
+                  mode === "text-to-binary"
+                    ? "Hello, World!"
+                    : "01001000 01100101 01101100 01101100 01101111"
+                )
+              }
               className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
             >
-              Clear
+              Sample
             </button>
-          )}
+            {input && (
+              <button
+                type="button"
+                onClick={() => setInput("")}
+                className="h-8 px-3 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-col gap-2">
