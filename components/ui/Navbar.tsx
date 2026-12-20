@@ -40,7 +40,8 @@ export function Navbar() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] group-hover:scale-125 transition-transform duration-150" />
             <span className="text-[16px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em]">
-              GriffinKit
+              <img src="/logo.png" alt="" className="w-6 h-6 object-contain shrink-0" aria-hidden="true" />
+            <span>GriffinKit</span>
             </span>
           </Link>
 
