@@ -11,8 +11,8 @@
   --color-surface-hover: #EFEFEF;
   --color-border:      #E5E5E5;
   --color-border-strong: #D0D0D0;
-  --color-muted:       #6B6B6B;
-  --color-muted-light: #9B9B9B;
+  --color-muted:       #525252;
+  --color-muted-light: #737373;
 
   /* Semantic */
   --background:        var(--color-white);
@@ -243,4 +243,9 @@ html.dark .from-\[\#FAFAFA\] {
 
 html.dark .to-white {
   --tw-gradient-to: #0A0A0A var(--tw-gradient-to-position) !important;
+}
+
+/* Improve WCAG AA contrast for muted text in light mode */
+html:not(.dark) .text-\[\#6B6B6B\] {
+  color: #525252 !important;
 }
