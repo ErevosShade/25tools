@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
@@ -87,6 +87,46 @@ export default function JwtReaderPage() {
   const [input,   setInput]   = useState(SAMPLE_JWT);
   const [decoded, setDecoded] = useState<JwtParts | null>(null);
   const [error,   setError]   = useState("");
+  const [secret,  setSecret]  = useState("your-256-bit-secret");
+  const [sigStatus, setSigStatus] = useState<"idle" | "valid" | "invalid" | "unsupported">("idle");
+
+  useEffect(() => {
+    let cancelled = false;
+    async function verifySig() {
+      if (!decoded || !secret.trim()) {
+        if (!cancelled) setSigStatus("idle");
+        return;
+      }
+      const alg = String(decoded.header?.alg || "");
+      const hashMap: Record<string, string> = { HS256: "SHA-256", HS384: "SHA-384", HS512: "SHA-512" };
+      const hash = hashMap[alg];
+      if (!hash) {
+        if (!cancelled) setSigStatus("unsupported");
+        return;
+      }
+      try {
+        const parts = input.trim().split(".");
+        if (parts.length !== 3) return;
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey(
+          "raw",
+          enc.encode(secret),
+          { name: "HMAC", hash },
+          false,
+          ["verify"]
+        );
+        const sigB64 = parts[2].replace(/-/g, "+").replace(/_/g, "/");
+        const sigPad = sigB64.padEnd(sigB64.length + ((4 - (sigB64.length % 4)) % 4), "=");
+        const sigBytes = Uint8Array.from(atob(sigPad), (c) => c.charCodeAt(0));
+        const ok = await crypto.subtle.verify("HMAC", key, sigBytes, enc.encode(`${parts[0]}.${parts[1]}`));
+        if (!cancelled) setSigStatus(ok ? "valid" : "invalid");
+      } catch {
+        if (!cancelled) setSigStatus("invalid");
+      }
+    }
+    verifySig();
+    return () => { cancelled = true; };
+  }, [decoded, input, secret]);
 
   const decode = useCallback((raw: string) => {
     const token = raw.trim();
@@ -256,10 +296,31 @@ export default function JwtReaderPage() {
             </JwtCard>
 
             {/* Signature */}
-            <JwtCard title="Signature" content={decoded.signature}>
-              <p className="text-[12px] text-[#6B6B6B] m-0 leading-snug">
-                Signature verification requires the secret key and is not performed client-side.
-              </p>
+            <JwtCard title="Signature Verification (Optional)" content={decoded.signature}>
+              <div className="flex flex-col gap-2 pt-1">
+                <label htmlFor="jwt-verify-secret" className="text-[11px] font-[500] text-[#6B6B6B]">
+                  Secret key (HS256 / HS384 / HS512 — verified locally)
+                </label>
+                <input
+                  id="jwt-verify-secret"
+                  type="text"
+                  value={secret}
+                  onChange={(e) => setSecret(e.target.value)}
+                  placeholder="Enter secret to verify signature..."
+                  className="w-full px-2.5 py-1.5 font-mono text-[12px] bg-white border border-[#E5E5E5] rounded-[6px] focus:outline-none focus:border-[#0A0A0A]"
+                />
+                {sigStatus === "valid" && (
+                  <p className="text-[12px] font-[500] text-emerald-700 m-0">✓ Signature Verified</p>
+                )}
+                {sigStatus === "invalid" && (
+                  <p className="text-[12px] font-[500] text-red-600 m-0">✗ Invalid Signature</p>
+                )}
+                {sigStatus === "unsupported" && (
+                  <p className="text-[12px] text-[#6B6B6B] m-0">
+                    Client-side verification supports HS256, HS384, and HS512.
+                  </p>
+                )}
+              </div>
             </JwtCard>
           </div>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check } from "lucide-react";
 
@@ -172,6 +173,13 @@ export default function JwtGeneratorPage() {
             </p>
           )}
         </div>
+
+        <p className="text-[13.5px] text-[#6B6B6B] m-0">
+          Need to decode or inspect an existing token?{" "}
+          <Link href="/tools/jwt-reader" className="text-[#0A0A0A] font-[500] underline underline-offset-2 hover:no-underline">
+            Open JWT Decoder →
+          </Link>
+        </p>
       </div>
     </ToolPageWrapper>
   );
