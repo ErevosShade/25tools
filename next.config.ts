@@ -17,6 +17,17 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
   },
 
+  async redirects() {
+    return [
+      {
+        source:      "/:path*",
+        has:         [{ type: "host", value: "25tools.vercel.app" }],
+        destination: "https://griffinkit.tech/:path*",
+        permanent:   true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
