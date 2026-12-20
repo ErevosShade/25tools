@@ -6,8 +6,8 @@ import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title:       "About | 25tools",
-  description: "25tools is a free collection of developer and productivity tools. No sign-up, no paywalls, no ads. Just tools that work.",
+  title:       "About | GriffinKit",
+  description: "GriffinKit is a free collection of developer and productivity tools. No sign-up, no paywalls, no ads. Just tools that work.",
   alternates: { canonical: `${BASE_URL}/about` },
 };
 
@@ -39,7 +39,7 @@ export default function AboutPage() {
       {/* ══ Header ════════════════════════════════════════════ */}
       <section className="flex flex-col gap-5">
         <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.08em] leading-none m-0">
-          About 25tools
+          About GriffinKit
         </p>
         <h1 className="text-[40px] font-[500] text-[#0A0A0A] leading-[1.05] tracking-[-0.03em] m-0 text-balance">
           Free tools, no strings attached.
@@ -52,7 +52,7 @@ export default function AboutPage() {
       {/* ══ Mission ═══════════════════════════════════════════ */}
       <section className="flex flex-col gap-5 pb-16 border-b border-[#E5E5E5]">
         <h2 className="text-[22px] font-[500] text-[#0A0A0A] leading-snug tracking-[-0.02em] m-0">
-          Why 25tools exists
+          Why GriffinKit exists
         </h2>
         <div className="flex flex-col gap-4">
           <p className="text-[15px] font-[400] text-[#6B6B6B] leading-relaxed m-0 max-w-none">
@@ -62,7 +62,7 @@ export default function AboutPage() {
             they should just work.
           </p>
           <p className="text-[15px] font-[400] text-[#6B6B6B] leading-relaxed m-0 max-w-none">
-            25tools is different. Every tool is completely free, loads instantly, and requires no account
+            GriffinKit is different. Every tool is completely free, loads instantly, and requires no account
             of any kind. Most tools — including the image compressor, PDF merger, and all text tools —
             run entirely in your browser. Your files and data{" "}
             <span className="text-[#0A0A0A] font-[500]">never leave your device.</span>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               href={BASE_URL}
               className="text-[#0A0A0A] underline underline-offset-3 hover:no-underline transition-all duration-100"
             >
-              25tools.vercel.app
+              griffinkit.tech
             </a>
             .
           </p>
@@ -148,7 +148,7 @@ export default function AboutPage() {
           I&apos;m always looking to add tools people actually need. Reach out anytime.
         </p>
         <a
-          href="mailto:hello@25tools.vercel.app"
+          href="mailto:hello@griffinkit.tech"
           className={cn(
             "inline-flex items-center justify-center h-9 px-5 rounded-full mt-1",
             "bg-[#0A0A0A] text-white text-[13px] font-[500] leading-none",

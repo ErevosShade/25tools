@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:       "Privacy Policy | 25tools",
-  description: "Privacy policy for 25tools.vercel.app — we collect no personal data and require no accounts.",
+  title:       "Privacy Policy | GriffinKit",
+  description: "Privacy policy for griffinkit.tech — we collect no personal data and require no accounts.",
 };
 
 export default function PrivacyPage() {
@@ -26,13 +26,13 @@ export default function PrivacyPage() {
       {/* ── Intro ── */}
       <div className="prose-section mb-8">
         <p className="text-[15px] font-[400] text-[#0A0A0A] leading-relaxed m-0">
-          This Privacy Policy explains how <strong className="font-[500]">25tools</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;),
+          This Privacy Policy explains how <strong className="font-[500]">GriffinKit</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;),
           operated at{" "}
           <a
-            href="https://25tools.vercel.app/"
+            href="https://griffinkit.tech/"
             className="text-[#0A0A0A] underline underline-offset-3 hover:no-underline transition-all duration-100"
           >
-            25tools.vercel.app
+            griffinkit.tech
           </a>
           , handles information when you use our free online tools. The short version:{" "}
           <strong className="font-[500]">we collect no personal data.</strong>
@@ -90,7 +90,7 @@ export default function PrivacyPage() {
 
         <Section title="4. Third-party services">
           <p>
-            25tools is hosted on{" "}
+            GriffinKit is hosted on{" "}
             <a
               href="https://vercel.com"
               target="_blank"
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
 
         <Section title="5. Children's privacy">
           <p>
-            25tools does not knowingly collect any information from children under
+            GriffinKit does not knowingly collect any information from children under
             the age of 13. The site contains no advertising and no account system,
             and is designed to be safe for general use.
           </p>
@@ -133,10 +133,10 @@ export default function PrivacyPage() {
           <p>
             If you have any questions about this Privacy Policy, please contact us at{" "}
             <a
-              href="mailto:hello@25tools.vercel.app"
+              href="mailto:hello@griffinkit.tech"
               className="text-[#0A0A0A] underline underline-offset-3 hover:no-underline"
             >
-              hello@25tools.vercel.app
+              hello@griffinkit.tech
             </a>
             .
           </p>

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:       "Terms of Use | 25tools",
-  description: "Terms of use for 25tools.vercel.app — free tools provided as-is, no warranty.",
+  title:       "Terms of Use | GriffinKit",
+  description: "Terms of use for griffinkit.tech — free tools provided as-is, no warranty.",
 };
 
 export default function TermsPage() {
@@ -27,12 +27,12 @@ export default function TermsPage() {
       <div className="mb-8">
         <p className="text-[15px] font-[400] text-[#0A0A0A] leading-relaxed m-0">
           These Terms of Use govern your access to and use of{" "}
-          <strong className="font-[500]">25tools</strong> at{" "}
+          <strong className="font-[500]">GriffinKit</strong> at{" "}
           <a
-            href="https://25tools.vercel.app/"
+            href="https://griffinkit.tech/"
             className="text-[#0A0A0A] underline underline-offset-3 hover:no-underline transition-all duration-100"
           >
-            25tools.vercel.app
+            griffinkit.tech
           </a>
           {" "}(&ldquo;the Site&rdquo;), operated by DevKit25. By using the Site you agree to
           these terms. If you do not agree, please do not use the Site.
@@ -44,7 +44,7 @@ export default function TermsPage() {
 
         <Section title="1. Free service, provided as-is">
           <p>
-            All tools on 25tools are provided <strong className="font-[500]">free of charge</strong>,
+            All tools on GriffinKit are provided <strong className="font-[500]">free of charge</strong>,
             with no subscription, no payment, and no account required.
           </p>
           <p>
@@ -58,7 +58,7 @@ export default function TermsPage() {
 
         <Section title="2. Acceptable use">
           <p>
-            You agree to use 25tools only for lawful purposes. You must not use the
+            You agree to use GriffinKit only for lawful purposes. You must not use the
             Site to upload, process, or transmit any content that:
           </p>
           <ul className="flex flex-col gap-2 m-0 pl-5 list-disc marker:text-[#D0D0D0]">
@@ -107,7 +107,7 @@ export default function TermsPage() {
 
         <Section title="4. No responsibility for data loss">
           <p>
-            Files processed by 25tools are handled transiently and are not stored
+            Files processed by GriffinKit are handled transiently and are not stored
             on our servers after processing. However, we strongly recommend that you
             always <strong className="font-[500]">keep backups of any files</strong> before
             uploading them for processing.
@@ -121,7 +121,7 @@ export default function TermsPage() {
 
         <Section title="5. Intellectual property">
           <p>
-            All content, code, and design on 25tools is the property of DevKit25
+            All content, code, and design on GriffinKit is the property of DevKit25
             unless otherwise noted. You may not reproduce, redistribute, or create
             derivative works from the Site without explicit written permission.
           </p>
@@ -158,10 +158,10 @@ export default function TermsPage() {
           <p>
             For any questions about these Terms of Use, please contact us at{" "}
             <a
-              href="mailto:hello@25tools.vercel.app"
+              href="mailto:hello@griffinkit.tech"
               className="text-[#0A0A0A] underline underline-offset-3 hover:no-underline"
             >
-              hello@25tools.vercel.app
+              hello@griffinkit.tech
             </a>
             .
           </p>
