@@ -998,6 +998,22 @@ export const TOOLS: Tool[] = [
     keywords: ["bmi calculator","body mass index","ideal weight calculator"],
     faqs: [{ question: "Are both Metric and Imperial supported?", answer: "Yes, switch between kg/cm and lbs/ft-in anytime." }],
   },
+  {
+    name: "Derivative Calculator", slug: "derivative-calculator", category: "Date, Time & Math",
+    desc: "Compute symbolic derivatives & slopes step by step", free: true,
+    metaTitle: "Derivative Calculator Online — Step-by-Step Differentiation | GriffinKit",
+    metaDescription: "Free online derivative calculator — compute symbolic derivatives for polynomials, trig, exp, and ln with step-by-step rules in your browser. — GriffinKit",
+    keywords: ["derivative calculator","differentiation calculator","d/dx calculator"],
+    faqs: [{ question: "Which functions are supported?", answer: "Polynomials, trig (sin, cos, tan), exponential (e^x), natural log (ln(x)), and 1/x." }],
+  },
+  {
+    name: "Integral Calculator", slug: "integral-calculator", category: "Date, Time & Math",
+    desc: "Compute indefinite & definite integrals step by step", free: true,
+    metaTitle: "Integral Calculator Online — Definite & Indefinite Integrals | GriffinKit",
+    metaDescription: "Free online integral calculator — compute symbolic antiderivatives and definite integrals with step-by-step rules locally in your browser. — GriffinKit",
+    keywords: ["integral calculator","integration calculator","definite integral"],
+    faqs: [{ question: "Does it compute definite integrals?", answer: "Yes, enter lower and upper bounds to compute the definite integral numerically." }],
+  },
 ];
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
