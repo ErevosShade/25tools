@@ -187,7 +187,7 @@ export const TOOLS: Tool[] = [
     name: "JWT Reader", slug: "jwt-reader", category: "Security & Crypto",
     desc: "Decode and inspect JWT tokens instantly", free: true,
     metaTitle: "JWT Decoder & Reader Online — Free, No Signup, 100% Private | GriffinKit",
-    metaDescription: "Decode and read JWT tokens online instantly. Free JWT decoder & token reader — runs 100% in your browser, your tokens are never uploaded. — GriffinKit",
+    metaDescription: "Free online JWT decoder & token reader — decode and inspect JWT tokens instantly. Runs 100% in your browser, zero uploads. — GriffinKit",
     keywords: ["GriffinKit jwt decoder","jwt reader","token reader","jwt token reader","jwt decode online","jwt decoder online free"],
     faqs: [
       { question: "Is it safe to paste my JWT here?", answer: "Yes. This JWT decoder & reader runs 100% in your browser using JavaScript. Your token is never uploaded or logged anywhere." },
