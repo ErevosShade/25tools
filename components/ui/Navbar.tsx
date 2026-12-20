@@ -5,9 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { CommandSearch } from "@/components/ui/CommandSearch";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_LINKS = [
-  { label: "Tools", href: "/tools" },
+  { label: "All Tools", href: "/tools" },
+  { label: "Developer", href: "/tools/developer" },
+  { label: "PDF", href: "/tools/pdf" },
+  { label: "Image", href: "/tools/image" },
+  { label: "Text", href: "/tools/text" },
   { label: "About", href: "/about" },
 ] as const;
 
@@ -61,9 +66,10 @@ export function Navbar() {
           </nav>
 
           {/* ── Right slot ── */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <CommandSearch />
-            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#6B6B6B] leading-none">
+            <ThemeToggle />
+            <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#6B6B6B] leading-none">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
               100% Client-Side
             </span>
