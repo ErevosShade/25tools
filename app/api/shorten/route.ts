@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkRateLimit, ensureShortUrlsTable, getSql } from "@/lib/db";
+import { checkRateLimit, getSql } from "@/lib/db";
 
 const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const ALIAS_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
@@ -22,6 +22,16 @@ function isPgUniqueViolation(err: unknown): boolean {
     "code" in err &&
     (err as { code?: string }).code === "23505"
   );
+}
+
+export async function GET() {
+  try {
+    const sql = getSql();
+    await sql`SELECT 1`;
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 500 });
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -81,7 +91,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    await ensureShortUrlsTable();
     const sql = getSql();
     const normalizedUrl = parsedUrl.toString();
     const expiresAt = expiresInDays

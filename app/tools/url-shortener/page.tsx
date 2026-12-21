@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import QRCode from "qrcode";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 
@@ -31,6 +31,10 @@ export default function UrlShortenerPage() {
       return [];
     }
   });
+
+  useEffect(() => {
+    fetch("/api/shorten").catch(() => {});
+  }, []);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

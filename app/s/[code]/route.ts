@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ensureShortUrlsTable, getSql } from "@/lib/db";
+import { getSql } from "@/lib/db";
 
 export async function GET(
   _request: NextRequest,
@@ -12,7 +12,6 @@ export async function GET(
   }
 
   try {
-    await ensureShortUrlsTable();
     const sql = getSql();
 
     const rows = await sql`

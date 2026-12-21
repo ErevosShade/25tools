@@ -8,44 +8,11 @@ export function getSql() {
   return neon(connectionString);
 }
 
-let tableInitialized = false;
-
-export async function ensureShortUrlsTable() {
-  if (tableInitialized) return;
-  const sql = getSql();
-  await sql`
-    CREATE TABLE IF NOT EXISTS short_urls (
-      id SERIAL PRIMARY KEY,
-      code VARCHAR(64) UNIQUE NOT NULL,
-      original_url TEXT NOT NULL,
-      clicks INTEGER NOT NULL DEFAULT 0,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      expires_at TIMESTAMPTZ
-    );
-  `;
-  await sql`
-    ALTER TABLE short_urls
-    ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
-  `;
-  await sql`
-    CREATE INDEX IF NOT EXISTS idx_short_urls_code ON short_urls (code);
-  `;
-  await sql`
-    CREATE TABLE IF NOT EXISTS rate_limits (
-      ip VARCHAR(64) PRIMARY KEY,
-      count INTEGER NOT NULL DEFAULT 1,
-      reset_at TIMESTAMPTZ NOT NULL
-    );
-  `;
-  tableInitialized = true;
-}
-
 export async function checkRateLimit(
   ip: string,
   limit = 20,
   windowMinutes = 60
 ): Promise<boolean> {
-  await ensureShortUrlsTable();
   const sql = getSql();
   const rows = await sql`
     INSERT INTO rate_limits (ip, count, reset_at)
