@@ -380,6 +380,17 @@ export const TOOLS: Tool[] = [
       { question: "Can I choose where numbers appear?", answer: "Yes, choose from 6 header/footer positions." },
     ],
   },
+  {
+    name: "PDF Password Remover", slug: "pdf-unlock", category: "PDF",
+    desc: "Unlock and remove password protection from PDFs locally", free: true,
+    metaTitle: "PDF Password Remover Online Free — Unlock PDF | GriffinKit",
+    metaDescription: "Remove password protection and restrictions from PDF files 100% client-side in your browser. No upload, no server, instant download. — GriffinKit",
+    keywords: ["pdf password remover","unlock pdf","remove pdf password","decrypt pdf online"],
+    faqs: [
+      { question: "Are my PDFs uploaded to a server?", answer: "No. Decryption and PDF rebuilding happen 100% locally in your browser." },
+      { question: "Can it remove a password without knowing it?", answer: "If a PDF only has owner/editing restrictions, it can often be unlocked without a password. If it requires a user password to open, you must enter the correct password first." },
+    ],
+  },
 
   // ── Image & Design (12) ───────────────────────────────────
   {

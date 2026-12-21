@@ -48,6 +48,7 @@ Currently, **70 tools** are available across **7 categories**. All tools are 100
 | **PDF Metadata Editor** | `pdf-metadata-editor` | View and edit PDF title, author & keywords |
 | **PDF Watermark** | `pdf-watermark` | Add custom text watermarks to PDF pages |
 | **PDF Page Numberer** | `pdf-page-numbers` | Add page numbers to any PDF document |
+| **PDF Password Remover** | `pdf-unlock` | Unlock and remove password protection from PDFs locally |
 
 ## Image & Design (12)
 
