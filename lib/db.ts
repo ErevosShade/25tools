@@ -19,8 +19,13 @@ export async function ensureShortUrlsTable() {
       code VARCHAR(64) UNIQUE NOT NULL,
       original_url TEXT NOT NULL,
       clicks INTEGER NOT NULL DEFAULT 0,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      expires_at TIMESTAMPTZ
     );
+  `;
+  await sql`
+    ALTER TABLE short_urls
+    ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
   `;
   await sql`
     CREATE INDEX IF NOT EXISTS idx_short_urls_code ON short_urls (code);

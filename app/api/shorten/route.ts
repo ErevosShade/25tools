@@ -36,9 +36,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = (await request.json()) as { url?: unknown; customAlias?: unknown };
+    const body = (await request.json()) as {
+      url?: unknown;
+      customAlias?: unknown;
+      expiresInDays?: unknown;
+    };
     const rawUrl = typeof body.url === "string" ? body.url.trim() : "";
     const rawAlias = typeof body.customAlias === "string" ? body.customAlias.trim() : "";
+    const allowedDays = new Set([1, 7, 30, 90]);
+    const expiresInDays =
+      typeof body.expiresInDays === "number" && allowedDays.has(body.expiresInDays)
+        ? body.expiresInDays
+        : null;
 
     if (!rawUrl) {
       return NextResponse.json({ error: "Please enter a URL to shorten." }, { status: 400 });
@@ -75,12 +84,15 @@ export async function POST(request: NextRequest) {
     await ensureShortUrlsTable();
     const sql = getSql();
     const normalizedUrl = parsedUrl.toString();
+    const expiresAt = expiresInDays
+      ? new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000).toISOString()
+      : null;
 
     if (rawAlias) {
       try {
         await sql`
-          INSERT INTO short_urls (code, original_url)
-          VALUES (${rawAlias}, ${normalizedUrl})
+          INSERT INTO short_urls (code, original_url, expires_at)
+          VALUES (${rawAlias}, ${normalizedUrl}, ${expiresAt})
         `;
         return NextResponse.json({
           code: rawAlias,
@@ -99,8 +111,8 @@ export async function POST(request: NextRequest) {
       const code = generateBase62Code(7);
       try {
         await sql`
-          INSERT INTO short_urls (code, original_url)
-          VALUES (${code}, ${normalizedUrl})
+          INSERT INTO short_urls (code, original_url, expires_at)
+          VALUES (${code}, ${normalizedUrl}, ${expiresAt})
         `;
         return NextResponse.json({
           code,

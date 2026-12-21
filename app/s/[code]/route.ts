@@ -18,7 +18,7 @@ export async function GET(
     const rows = await sql`
       UPDATE short_urls
       SET clicks = clicks + 1
-      WHERE code = ${code}
+      WHERE code = ${code} AND (expires_at IS NULL OR expires_at > NOW())
       RETURNING original_url
     `;
 

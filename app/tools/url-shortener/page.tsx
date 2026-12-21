@@ -16,6 +16,7 @@ const STORAGE_KEY = "25tools_short_urls";
 export default function UrlShortenerPage() {
   const [url, setUrl] = useState("");
   const [customAlias, setCustomAlias] = useState("");
+  const [expiresInDays, setExpiresInDays] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<ShortenedItem | null>(null);
@@ -43,6 +44,7 @@ export default function UrlShortenerPage() {
         body: JSON.stringify({
           url: url.trim(),
           customAlias: customAlias.trim() || undefined,
+          expiresInDays: expiresInDays ? Number(expiresInDays) : null,
         }),
       });
 
@@ -126,24 +128,44 @@ export default function UrlShortenerPage() {
             />
           </div>
 
-          <div>
-            <label htmlFor="custom-alias" className="block text-sm font-medium mb-1.5">
-              Custom Alias <span className="text-zinc-500 font-normal">(optional)</span>
-            </label>
-            <div className="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-              <span className="px-3 py-2.5 text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 border-r border-zinc-300 dark:border-zinc-700 select-none">
-                /s/
-              </span>
-              <input
-                id="custom-alias"
-                type="text"
-                value={customAlias}
-                onChange={(e) => setCustomAlias(e.target.value)}
-                placeholder="my-custom-link (3–32 chars)"
-                pattern="[a-zA-Z0-9_-]{3,32}"
-                title="3–32 characters: letters, numbers, hyphens, or underscores"
-                className="w-full bg-transparent px-3 py-2.5 text-sm focus:outline-none"
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="custom-alias" className="block text-sm font-medium mb-1.5">
+                Custom Alias <span className="text-zinc-500 font-normal">(optional)</span>
+              </label>
+              <div className="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
+                <span className="px-3 py-2.5 text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 border-r border-zinc-300 dark:border-zinc-700 select-none">
+                  /s/
+                </span>
+                <input
+                  id="custom-alias"
+                  type="text"
+                  value={customAlias}
+                  onChange={(e) => setCustomAlias(e.target.value)}
+                  placeholder="my-custom-link (3–32 chars)"
+                  pattern="[a-zA-Z0-9_-]{3,32}"
+                  title="3–32 characters: letters, numbers, hyphens, or underscores"
+                  className="w-full bg-transparent px-3 py-2.5 text-sm focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="expires-in" className="block text-sm font-medium mb-1.5">
+                Link Expiration
+              </label>
+              <select
+                id="expires-in"
+                value={expiresInDays}
+                onChange={(e) => setExpiresInDays(e.target.value)}
+                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="">Lifetime (Never expires)</option>
+                <option value="1">24 hours</option>
+                <option value="7">7 days</option>
+                <option value="30">30 days</option>
+                <option value="90">90 days</option>
+              </select>
             </div>
           </div>
 
