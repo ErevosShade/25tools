@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { randomBytes } from "crypto";
 import { checkRateLimit, ensureShortUrlsTable, getSql } from "@/lib/db";
 
 const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -7,7 +6,8 @@ const ALIAS_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
 const RESERVED_ALIASES = new Set(["api", "tools", "about", "privacy", "terms", "admin", "s"]);
 
 function generateBase62Code(length = 7): string {
-  const bytes = randomBytes(length);
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
   let code = "";
   for (let i = 0; i < length; i++) {
     code += BASE62[bytes[i] % BASE62.length];
