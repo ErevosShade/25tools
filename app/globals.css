@@ -5,12 +5,12 @@
 /* ─── CSS Variables ─────────────────────────────────────────── */
 :root {
   /* Core palette */
-  --color-white:       #F7F7F5;
-  --color-black:       #0A0A0A;
-  --color-surface:     #F5F5F5;
-  --color-surface-hover: #EFEFEF;
-  --color-border:      #E5E5E5;
-  --color-border-strong: #D0D0D0;
+  --color-white:       #EFECE6;
+  --color-black:       #1C1917;
+  --color-surface:     #E6E2DA;
+  --color-surface-hover: #DDD8CE;
+  --color-border:      #D8D3C8;
+  --color-border-strong: #C4BEB0;
   --color-muted:       #525252;
   --color-muted-light: #737373;
 
