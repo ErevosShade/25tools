@@ -26,7 +26,19 @@ export interface Tool {
 
 export const TOOLS: Tool[] = [
 
-  // ── Developer (15) ────────────────────────────────────────
+  // ── Developer (16) ────────────────────────────────────────
+  {
+    name: "URL Shortener", slug: "url-shortener", category: "Developer",
+    desc: "Shorten long URLs with custom aliases and QR codes", free: true,
+    metaTitle: "URL Shortener Online Free — Custom Short Links & QR Codes | GriffinKit",
+    metaDescription: "Shorten long URLs with optional custom aliases and instant QR codes. Free online URL shortener — no sign-up required. — GriffinKit",
+    keywords: ["GriffinKit url shortener","url shortener online free","custom short url","link shortener"],
+    faqs: [
+      { question: "Is the URL shortener free to use?",      answer: "Yes, completely free with no sign-up or account required." },
+      { question: "Can I use a custom alias?",               answer: "Yes. You can specify any available 3–32 character alias using letters, numbers, hyphens, or underscores." },
+      { question: "Do shortened links include a QR code?",   answer: "Yes. Every shortened link generates an instant downloadable QR code." },
+    ],
+  },
   {
     name: "JSON Formatter", slug: "json-formatter", category: "Developer",
     desc: "Format and validate JSON instantly", free: true,

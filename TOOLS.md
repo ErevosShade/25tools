@@ -6,6 +6,7 @@ Currently, **70 tools** are available across **7 categories**. All tools are 100
 
 | Tool | Slug | Description |
 | --- | --- | --- |
+| **URL Shortener** | `url-shortener` | Shorten long URLs with custom aliases and QR codes |
 | **JSON Formatter** | `json-formatter` | Format and validate JSON instantly |
 | **Regex Tester** | `regex-tester` | Test regex patterns with live highlighting |
 | **Base64 Encoder** | `base64-encoder` | Encode and decode Base64 strings |

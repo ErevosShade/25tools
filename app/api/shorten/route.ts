@@ -1,0 +1,111 @@
+import { NextRequest, NextResponse } from "next/server";
+import { randomBytes } from "crypto";
+import { ensureShortUrlsTable, getSql } from "@/lib/db";
+
+const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const ALIAS_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
+const RESERVED_ALIASES = new Set(["api", "tools", "about", "privacy", "terms", "admin", "s"]);
+
+function generateBase62Code(length = 7): string {
+  const bytes = randomBytes(length);
+  let code = "";
+  for (let i = 0; i < length; i++) {
+    code += BASE62[bytes[i] % BASE62.length];
+  }
+  return code;
+}
+
+function isPgUniqueViolation(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "code" in err &&
+    (err as { code?: string }).code === "23505"
+  );
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = (await request.json()) as { url?: unknown; customAlias?: unknown };
+    const rawUrl = typeof body.url === "string" ? body.url.trim() : "";
+    const rawAlias = typeof body.customAlias === "string" ? body.customAlias.trim() : "";
+
+    if (!rawUrl) {
+      return NextResponse.json({ error: "Please enter a URL to shorten." }, { status: 400 });
+    }
+
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(rawUrl);
+    } catch {
+      return NextResponse.json({ error: "Please enter a valid URL (including https:// or http://)." }, { status: 400 });
+    }
+
+    if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
+      return NextResponse.json({ error: "Only http:// and https:// URLs are supported." }, { status: 400 });
+    }
+
+    const requestHost = request.headers.get("host");
+    if (requestHost && parsedUrl.host === requestHost && parsedUrl.pathname.startsWith("/s/")) {
+      return NextResponse.json({ error: "Cannot shorten an already shortened link from this site." }, { status: 400 });
+    }
+
+    if (rawAlias) {
+      if (!ALIAS_REGEX.test(rawAlias)) {
+        return NextResponse.json(
+          { error: "Custom alias must be 3–32 characters using letters, numbers, hyphens, or underscores." },
+          { status: 400 }
+        );
+      }
+      if (RESERVED_ALIASES.has(rawAlias.toLowerCase())) {
+        return NextResponse.json({ error: "That custom alias is reserved. Please choose another." }, { status: 400 });
+      }
+    }
+
+    await ensureShortUrlsTable();
+    const sql = getSql();
+    const normalizedUrl = parsedUrl.toString();
+
+    if (rawAlias) {
+      try {
+        await sql`
+          INSERT INTO short_urls (code, original_url)
+          VALUES (${rawAlias}, ${normalizedUrl})
+        `;
+        return NextResponse.json({
+          code: rawAlias,
+          shortPath: `/s/${rawAlias}`,
+          originalUrl: normalizedUrl,
+        });
+      } catch (err) {
+        if (isPgUniqueViolation(err)) {
+          return NextResponse.json({ error: "That custom alias is already taken. Try another." }, { status: 409 });
+        }
+        throw err;
+      }
+    }
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const code = generateBase62Code(7);
+      try {
+        await sql`
+          INSERT INTO short_urls (code, original_url)
+          VALUES (${code}, ${normalizedUrl})
+        `;
+        return NextResponse.json({
+          code,
+          shortPath: `/s/${code}`,
+          originalUrl: normalizedUrl,
+        });
+      } catch (err) {
+        if (isPgUniqueViolation(err)) continue;
+        throw err;
+      }
+    }
+
+    return NextResponse.json({ error: "Could not generate a unique short code. Please try again." }, { status: 500 });
+  } catch (err) {
+    console.error("POST /api/shorten error:", err);
+    return NextResponse.json({ error: "Failed to shorten URL. Please try again." }, { status: 500 });
+  }
+}
