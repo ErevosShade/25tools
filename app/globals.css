@@ -173,7 +173,19 @@
     padding-inline: 1.5rem;
   }
 
-  .no-scrollbar::-webkit-scrollbar { display: none; }
+  @layer base {
+  button,
+  [role="button"] {
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+
+  button:not(:disabled):active,
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
