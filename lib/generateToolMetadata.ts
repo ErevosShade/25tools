@@ -6,7 +6,7 @@ export function generateToolMetadata(slug: string): Metadata {
 
   if (!tool) {
     return {
-      title:       "Tool Not Found | 25tools",
+      title:       "Tool Not Found | GriffinKit",
       description: "This tool could not be found.",
     };
   }
@@ -26,7 +26,7 @@ export function generateToolMetadata(slug: string): Metadata {
     openGraph: {
       type:        "website",
       url:         canonicalUrl,
-      siteName:    "25tools",
+      siteName:    "GriffinKit",
       title:       tool.metaTitle,
       description: tool.metaDescription,
       images: [
@@ -34,7 +34,7 @@ export function generateToolMetadata(slug: string): Metadata {
           url:    ogImageUrl,
           width:  1200,
           height: 630,
-          alt:    `${tool.name} — 25tools`,
+          alt:    `${tool.name} — GriffinKit`,
         },
       ],
     },

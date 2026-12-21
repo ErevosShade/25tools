@@ -66,7 +66,7 @@ export default function QrGeneratorPage() {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setText("https://25tools.vercel.app")}
+                onClick={() => setText("https://GriffinKit.vercel.app")}
                 className="h-7 px-2.5 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#737373] hover:text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
               >
                 Sample

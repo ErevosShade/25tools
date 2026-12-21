@@ -40,7 +40,7 @@ export default function Base64EncoderPage() {
   const handleLoadSample = () => {
     setInput(
       tab === "encode"
-        ? "Hello, 25tools! Fast, private, client-side utilities."
+        ? "Hello, GriffinKit! Fast, private, client-side utilities."
         : "SGVsbG8sIDI1dG9vbHMhIEZhc3QsIHByaXZhdGUsIGNsaWVudC1zaWRlIHV0aWxpdGllcy4="
     );
     setCopied(false);

@@ -18,7 +18,7 @@ const greeting = "Hello, world!";
 console.log(greeting);
 \`\`\`
 
-[Visit DevKit25](https://25tools.dev)`;
+[Visit DevKit25](https://GriffinKit.dev)`;
 
 type ViewMode = "preview" | "source";
 

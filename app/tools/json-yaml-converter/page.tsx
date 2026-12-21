@@ -143,7 +143,7 @@ function yamlToJson(yamlStr: string): unknown {
 }
 
 const SAMPLE_JSON = `{
-  "name": "25tools",
+  "name": "GriffinKit",
   "version": 1,
   "features": ["fast", "private", "client-side"],
   "config": {

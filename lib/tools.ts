@@ -40,6 +40,16 @@ export const TOOLS: Tool[] = [
     ],
   },
   {
+    name: "QR Generator", slug: "qr-generator", category: "Developer",
+    desc: "Generate QR codes for any URL or text", free: true,
+    metaTitle: "QR Code Generator Online Free — Create QR Codes | GriffinKit",
+    metaDescription: "Generate QR codes for any URL or text instantly. Free online QR code generator — no sign-up, download as PNG. — GriffinKit",
+    keywords: ["GriffinKit qr generator","qr code generator online free"],
+    faqs: [
+      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser." },
+    ],
+  },
+  {
     name: "JSON Formatter", slug: "json-formatter", category: "Developer",
     desc: "Format and validate JSON instantly", free: true,
     metaTitle: "JSON Formatter Online Free — Validate & Beautify JSON | GriffinKit",
@@ -596,16 +606,7 @@ export const TOOLS: Tool[] = [
   },
 
   // ── Converter & Data (9) ──────────────────────────────────
-  {
-    name: "QR Generator", slug: "qr-generator", category: "Converter & Data",
-    desc: "Generate QR codes for any URL or text", free: true,
-    metaTitle: "QR Code Generator Online Free — Create QR Codes | GriffinKit",
-    metaDescription: "Generate QR codes for any URL or text instantly. Free online QR code generator — no sign-up, download as PNG. — GriffinKit",
-    keywords: ["GriffinKit qr generator","qr code generator online free"],
-    faqs: [
-      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser." },
-    ],
-  },
+
   {
     name: "JSON to CSV Converter", slug: "json-to-csv", category: "Converter & Data",
     desc: "Convert JSON arrays into downloadable CSVs", free: true,

@@ -4,16 +4,17 @@ import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
+import { Copy, Check, Trash2, ShieldCheck, ShieldAlert, CheckCircle2, XCircle } from "lucide-react";
 
 interface JwtParts {
-  header:    Record<string, unknown>;
-  payload:   Record<string, unknown>;
+  header: Record<string, unknown>;
+  payload: Record<string, unknown>;
   signature: string;
 }
 
 function base64UrlDecode(str: string): string {
   const base64 = str.replace(/-/g, "+").replace(/_/g, "/");
-  const padded  = base64.padEnd(base64.length + (4 - (base64.length % 4)) % 4, "=");
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
   return decodeURIComponent(
     atob(padded)
       .split("")
@@ -24,13 +25,15 @@ function base64UrlDecode(str: string): string {
 
 function formatTimestamp(unix: number): string {
   return new Date(unix * 1000).toLocaleString(undefined, {
-    dateStyle: "medium", timeStyle: "medium",
+    dateStyle: "medium",
+    timeStyle: "medium",
   });
 }
 
-function CopyButton({ text }: { text: string }) {
+function CopyIconButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   const handleCopy = async () => {
+    if (!text) return;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -39,56 +42,46 @@ function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={handleCopy}
+      disabled={!text}
+      title={label}
       className={cn(
-        "h-6 px-2 rounded-[5px] border text-[11px] font-[500] leading-none transition-colors duration-100",
+        "inline-flex items-center gap-1 h-7 px-2 rounded-[6px] border text-[11px] font-[500] leading-none transition-colors duration-100 cursor-pointer",
         "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]",
+        "disabled:opacity-40 disabled:cursor-not-allowed",
         copied
-          ? "bg-green-50 border-green-200 text-green-700"
+          ? "bg-emerald-50 border-emerald-200 text-emerald-700"
           : "bg-white border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
       )}
     >
-      {copied ? "Copied!" : "Copy"}
+      {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+      <span>{copied ? "Copied" : label}</span>
     </button>
   );
 }
 
-function JwtCard({
-  title,
-  content,
-  children,
-}: {
-  title:    string;
-  content:  string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-2 border border-[#E5E5E5] rounded-[10px] overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] bg-[#F5F5F5]">
-        <span className="text-[12px] font-[500] text-[#0A0A0A] uppercase tracking-[0.05em] leading-none">
-          {title}
-        </span>
-        <CopyButton text={content} />
-      </div>
-      {children && (
-        <div className="px-4 pb-3 flex flex-col gap-2">
-          {children}
-        </div>
-      )}
-      <pre className="px-4 pb-4 text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
-        {content}
-      </pre>
-    </div>
-  );
-}
-
-const SAMPLE_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+const SAMPLE_JWT =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
 
 export default function JwtReaderPage() {
-  const [input,   setInput]   = useState(SAMPLE_JWT);
-  const [decoded, setDecoded] = useState<JwtParts | null>(null);
-  const [error,   setError]   = useState("");
-  const [secret,  setSecret]  = useState("your-256-bit-secret");
+  const [input, setInput] = useState(SAMPLE_JWT);
+  const [decoded, setDecoded] = useState<JwtParts | null>(() => {
+    try {
+      const parts = SAMPLE_JWT.split(".");
+      return {
+        header: JSON.parse(base64UrlDecode(parts[0])),
+        payload: JSON.parse(base64UrlDecode(parts[1])),
+        signature: parts[2],
+      };
+    } catch {
+      return null;
+    }
+  });
+  const [error, setError] = useState("");
+  const [secret, setSecret] = useState("your-256-bit-secret");
+  const [isBase64Secret, setIsBase64Secret] = useState(false);
   const [sigStatus, setSigStatus] = useState<"idle" | "valid" | "invalid" | "unsupported">("idle");
+  const [headerTab, setHeaderTab] = useState<"json" | "claims">("json");
+  const [payloadTab, setPayloadTab] = useState<"json" | "claims">("json");
 
   useEffect(() => {
     let cancelled = false;
@@ -98,7 +91,11 @@ export default function JwtReaderPage() {
         return;
       }
       const alg = String(decoded.header?.alg || "");
-      const hashMap: Record<string, string> = { HS256: "SHA-256", HS384: "SHA-384", HS512: "SHA-512" };
+      const hashMap: Record<string, string> = {
+        HS256: "SHA-256",
+        HS384: "SHA-384",
+        HS512: "SHA-512",
+      };
       const hash = hashMap[alg];
       if (!hash) {
         if (!cancelled) setSigStatus("unsupported");
@@ -108,9 +105,17 @@ export default function JwtReaderPage() {
         const parts = input.trim().split(".");
         if (parts.length !== 3) return;
         const enc = new TextEncoder();
+        let keyBytes: Uint8Array;
+        if (isBase64Secret) {
+          const b64 = secret.trim().replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64.padEnd(b64.length + ((4 - (b64.length % 4)) % 4), "=");
+          keyBytes = Uint8Array.from(atob(pad), (c) => c.charCodeAt(0));
+        } else {
+          keyBytes = enc.encode(secret);
+        }
         const key = await crypto.subtle.importKey(
           "raw",
-          enc.encode(secret),
+          keyBytes as BufferSource,
           { name: "HMAC", hash },
           false,
           ["verify"]
@@ -118,19 +123,30 @@ export default function JwtReaderPage() {
         const sigB64 = parts[2].replace(/-/g, "+").replace(/_/g, "/");
         const sigPad = sigB64.padEnd(sigB64.length + ((4 - (sigB64.length % 4)) % 4), "=");
         const sigBytes = Uint8Array.from(atob(sigPad), (c) => c.charCodeAt(0));
-        const ok = await crypto.subtle.verify("HMAC", key, sigBytes, enc.encode(`${parts[0]}.${parts[1]}`));
+        const ok = await crypto.subtle.verify(
+          "HMAC",
+          key,
+          sigBytes,
+          enc.encode(`${parts[0]}.${parts[1]}`)
+        );
         if (!cancelled) setSigStatus(ok ? "valid" : "invalid");
       } catch {
         if (!cancelled) setSigStatus("invalid");
       }
     }
     verifySig();
-    return () => { cancelled = true; };
-  }, [decoded, input, secret]);
+    return () => {
+      cancelled = true;
+    };
+  }, [decoded, input, secret, isBase64Secret]);
 
   const decode = useCallback((raw: string) => {
     const token = raw.trim();
-    if (!token) { setDecoded(null); setError(""); return; }
+    if (!token) {
+      setDecoded(null);
+      setError("");
+      return;
+    }
     const parts = token.split(".");
     if (parts.length !== 3) {
       setError("Invalid JWT format — expected 3 parts separated by dots.");
@@ -138,7 +154,7 @@ export default function JwtReaderPage() {
       return;
     }
     try {
-      const header  = JSON.parse(base64UrlDecode(parts[0]));
+      const header = JSON.parse(base64UrlDecode(parts[0]));
       const payload = JSON.parse(base64UrlDecode(parts[1]));
       setDecoded({ header, payload, signature: parts[2] });
       setError("");
@@ -154,177 +170,340 @@ export default function JwtReaderPage() {
   };
 
   const now = Math.floor(Date.now() / 1000);
+  const tokenParts = input.trim().split(".");
 
   return (
     <ToolPageWrapper
       toolName="JWT Reader"
-      description="Decode and inspect JWT tokens instantly in your browser. Your token never leaves your device."
+      description="Decode, validate, and verify JSON Web Tokens (JWT) instantly in your browser. Nothing leaves your device."
       category="Developer"
       isFree={true}
       howItWorks={[
-        "Paste your JWT token into the input field.",
-        "The header and payload are decoded and displayed instantly.",
-        "Check the expiry status — green means valid, red means expired.",
+        "Paste your JWT token into the Encoded Token panel on the left.",
+        "Header and Payload are decoded in real time on the right.",
+        "Optionally enter your HMAC secret to verify the signature locally.",
       ]}
       relatedTools={[
+        { name: "JWT Encoder", slug: "jwt-generator", desc: "Create and sign JWT tokens" },
         { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
         { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly" },
-        { name: "URL Encoder",    slug: "url-encoder",    desc: "Encode and decode URLs safely" },
       ]}
     >
-      <div className="flex flex-col gap-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-
-        {/* Input */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2">
-            <label htmlFor="jwt-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
-              JWT Token
-            </label>
+      <div className="flex flex-col gap-5">
+        {/* Top Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[13px] text-[#6B6B6B] m-0">
+            Paste a JWT below that you&apos;d like to decode, validate, and verify.
+          </p>
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handleChange("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c")}
-              className="px-2.5 py-1 rounded-[6px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#525252] hover:bg-[#F5F5F5] hover:text-[#0A0A0A] transition-colors cursor-pointer"
+              onClick={() => handleChange(SAMPLE_JWT)}
+              className="h-8 px-3 rounded-[7px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#0A0A0A] hover:bg-[#F0F0F0] transition-colors cursor-pointer"
             >
-              Load Sample JWT
+              Generate example
             </button>
-          </div>
-          <textarea
-            id="jwt-input"
-            value={input}
-            onChange={(e) => handleChange(e.target.value)}
-            placeholder="Paste your JWT token here — eyJhbGciOiJIUzI1NiJ9..."
-            spellCheck={false}
-            rows={4}
-            className={cn(
-              "w-full px-3.5 py-3 rounded-[8px] border font-mono",
-              "bg-[#F5F5F5] text-[12px] text-[#0A0A0A] leading-relaxed",
-              "placeholder:text-[#9B9B9B] resize-y outline-none",
-              "focus:bg-white transition-colors duration-100",
-              error ? "border-red-300 focus:border-red-400" : "border-[#E5E5E5] focus:border-[#0A0A0A]"
-            )}
-          />
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => decode(input)}
-            disabled={!input.trim()}
-            className={cn(
-              "h-8 px-4 rounded-[8px] bg-[#0A0A0A] text-white text-[13px] font-[500] leading-none",
-              "transition-colors duration-100 hover:bg-[#1a1a1a]",
-              "disabled:bg-[#E5E5E5] disabled:text-[#9B9B9B] disabled:cursor-not-allowed",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
-            )}
-          >
-            Decode
-          </button>
-          <button
-            type="button"
-            onClick={() => { setInput(""); setDecoded(null); setError(""); }}
-            disabled={!input}
-            className={cn(
-              "h-8 px-4 rounded-[8px] border border-[#E5E5E5] bg-white text-[13px] font-[400] text-[#6B6B6B] leading-none",
-              "transition-colors duration-100 hover:border-[#0A0A0A] hover:text-[#0A0A0A]",
-              "disabled:text-[#9B9B9B] disabled:cursor-not-allowed",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
-            )}
-          >
-            Clear
-          </button>
-        </div>
-
-        {/* Error */}
-        {error && (
-          <div className="px-4 py-3 rounded-[8px] border border-red-200 bg-red-50">
-            <p className="text-[13px] text-red-600 font-[500] m-0">{error}</p>
-          </div>
-        )}
-
-        {/* Decoded output */}
-        {decoded && (
-          <div className="flex flex-col gap-4">
-            <div className="h-px bg-[#E5E5E5]" />
-
-            {/* Header */}
-            <JwtCard
-              title="Header"
-              content={JSON.stringify(decoded.header, null, 2)}
-            />
-
-            {/* Payload */}
-            <JwtCard
-              title="Payload"
-              content={JSON.stringify(decoded.payload, null, 2)}
+            <Link
+              href="/tools/jwt-generator"
+              className="h-8 px-3 rounded-[7px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] inline-flex items-center transition-colors"
             >
-              {/* Highlighted fields */}
-              <div className="flex flex-col gap-1.5 pt-1">
-                {typeof decoded.payload.exp === "number" && (
-                  <div className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#F5F5F5]">
-                    <span className="text-[#6B6B6B] font-mono">exp</span>
-                    <span className="flex items-center gap-2">
-                      <span className="text-[#0A0A0A]">{formatTimestamp(decoded.payload.exp as number)}</span>
-                      <span className={cn(
-                        "px-1.5 py-0.5 rounded-full text-[10px] font-[500] border",
-                        (decoded.payload.exp as number) > now
-                          ? "bg-green-50 text-green-700 border-green-200"
-                          : "bg-red-50 text-red-600 border-red-200"
-                      )}>
-                        {(decoded.payload.exp as number) > now ? "Valid" : "Expired"}
-                      </span>
-                    </span>
-                  </div>
-                )}
-                {typeof decoded.payload.iat === "number" && (
-                  <div className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#F5F5F5]">
-                    <span className="text-[#6B6B6B] font-mono">iat</span>
-                    <span className="text-[#0A0A0A]">{formatTimestamp(decoded.payload.iat as number)}</span>
-                  </div>
-                )}
-                {["sub","iss","aud"].map((key) =>
-                  decoded.payload[key] !== undefined ? (
-                    <div key={key} className="flex items-center justify-between text-[12px] py-1.5 border-b border-[#F5F5F5] last:border-0">
-                      <span className="text-[#6B6B6B] font-mono">{key}</span>
-                      <span className="text-[#0A0A0A] truncate max-w-[60%] text-right">
-                        {String(decoded.payload[key])}
-                      </span>
-                    </div>
-                  ) : null
+              JWT Encoder →
+            </Link>
+          </div>
+        </div>
+
+        {/* Main 2-Column Split Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          {/* LEFT COLUMN: Encoded Token */}
+          <div className="flex flex-col border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="flex items-center gap-2">
+                <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em]">
+                  Encoded Token
+                </span>
+                {tokenParts.length === 3 && (
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#6B6B6B] ml-2">
+                    <span className="w-2 h-2 rounded-full bg-rose-500" />
+                    Header
+                    <span className="w-2 h-2 rounded-full bg-violet-500 ml-1" />
+                    Payload
+                    <span className="w-2 h-2 rounded-full bg-cyan-600 ml-1" />
+                    Signature
+                  </span>
                 )}
               </div>
-            </JwtCard>
+              <div className="flex items-center gap-1.5">
+                <CopyIconButton text={input} />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInput("");
+                    setDecoded(null);
+                    setError("");
+                  }}
+                  disabled={!input}
+                  title="Clear token"
+                  className={cn(
+                    "inline-flex items-center gap-1 h-7 px-2 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B]",
+                    "hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer",
+                    "disabled:opacity-40 disabled:cursor-not-allowed"
+                  )}
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
 
-            {/* Signature */}
-            <JwtCard title="Signature Verification (Optional)" content={decoded.signature}>
-              <div className="flex flex-col gap-2 pt-1">
-                <label htmlFor="jwt-verify-secret" className="text-[11px] font-[500] text-[#6B6B6B]">
-                  Secret key (HS256 / HS384 / HS512 — verified locally)
+            <div className="flex-1 flex flex-col p-4 gap-3">
+              <textarea
+                id="jwt-input"
+                value={input}
+                onChange={(e) => handleChange(e.target.value)}
+                placeholder="Paste your JWT token here — eyJhbGciOiJIUzI1NiJ9..."
+                spellCheck={false}
+                rows={14}
+                className={cn(
+                  "w-full flex-1 min-h-[280px] p-3.5 rounded-[8px] border font-mono text-[12.5px] leading-relaxed resize-y outline-none transition-colors",
+                  "bg-[#FAFAFA] text-[#0A0A0A] placeholder:text-[#9B9B9B] focus:bg-white",
+                  error ? "border-red-300 focus:border-red-500" : "border-[#E5E5E5] focus:border-[#0A0A0A]"
+                )}
+              />
+
+              {/* Color-coded segment preview when valid */}
+              {decoded && tokenParts.length === 3 && (
+                <div className="p-3 rounded-[8px] bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11.5px] break-all leading-relaxed">
+                  <span className="text-rose-600">{tokenParts[0]}</span>
+                  <span className="text-[#9B9B9B]">.</span>
+                  <span className="text-violet-600">{tokenParts[1]}</span>
+                  <span className="text-[#9B9B9B]">.</span>
+                  <span className="text-cyan-700">{tokenParts[2]}</span>
+                </div>
+              )}
+
+              {error && (
+                <div className="px-3.5 py-2.5 rounded-[8px] border border-red-200 bg-red-50">
+                  <p className="text-[12.5px] text-red-600 font-[500] m-0">{error}</p>
+                </div>
+              )}
+            </div>
+
+            {/* Bottom Status Bar */}
+            <div className="px-4 py-2.5 border-t border-[#E5E5E5] bg-[#FAFAFA] flex flex-wrap items-center gap-4 text-[12px]">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 font-[500]",
+                  decoded ? "text-emerald-700" : error ? "text-red-600" : "text-[#6B6B6B]"
+                )}
+              >
+                {decoded ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : (
+                  <XCircle className="w-3.5 h-3.5" />
+                )}
+                {decoded ? "Valid JWT" : error ? "Invalid JWT" : "Waiting for JWT"}
+              </span>
+
+              {decoded && (
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 font-[500]",
+                    sigStatus === "valid"
+                      ? "text-emerald-700"
+                      : sigStatus === "invalid"
+                      ? "text-red-600"
+                      : "text-[#6B6B6B]"
+                  )}
+                >
+                  {sigStatus === "valid" ? (
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                  ) : (
+                    <ShieldAlert className="w-3.5 h-3.5" />
+                  )}
+                  {sigStatus === "valid"
+                    ? "Signature Verified"
+                    : sigStatus === "invalid"
+                    ? "Invalid Signature"
+                    : sigStatus === "unsupported"
+                    ? "Algorithm not HS256/384/512"
+                    : "Enter secret to verify"}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: Decoded Header, Payload & Signature Verification */}
+          <div className="flex flex-col gap-4">
+            {/* Decoded Header */}
+            <div className="border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="flex items-center gap-3">
+                  <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em]">
+                    Decoded Header
+                  </span>
+                  <div className="inline-flex rounded-[6px] border border-[#E5E5E5] bg-white p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setHeaderTab("json")}
+                      className={cn(
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
+                        headerTab === "json" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                      )}
+                    >
+                      JSON
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeaderTab("claims")}
+                      className={cn(
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
+                        headerTab === "claims" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                      )}
+                    >
+                      Claims
+                    </button>
+                  </div>
+                </div>
+                <CopyIconButton text={decoded ? JSON.stringify(decoded.header, null, 2) : ""} />
+              </div>
+              <div className="p-4">
+                {!decoded ? (
+                  <p className="text-[12px] text-[#9B9B9B] m-0 font-mono">No valid header decoded.</p>
+                ) : headerTab === "json" ? (
+                  <pre className="text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
+                    {JSON.stringify(decoded.header, null, 2)}
+                  </pre>
+                ) : (
+                  <div className="flex flex-col divide-y divide-[#F0F0F0]">
+                    {Object.entries(decoded.header).map(([k, v]) => (
+                      <div key={k} className="flex items-center justify-between py-1.5 text-[12px]">
+                        <span className="font-mono text-[#6B6B6B]">{k}</span>
+                        <span className="font-mono text-[#0A0A0A]">{String(v)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Decoded Payload */}
+            <div className="border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                <div className="flex items-center gap-3">
+                  <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em]">
+                    Decoded Payload
+                  </span>
+                  <div className="inline-flex rounded-[6px] border border-[#E5E5E5] bg-white p-0.5">
+                    <button
+                      type="button"
+                      onClick={() => setPayloadTab("json")}
+                      className={cn(
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
+                        payloadTab === "json" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                      )}
+                    >
+                      JSON
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPayloadTab("claims")}
+                      className={cn(
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
+                        payloadTab === "claims" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                      )}
+                    >
+                      Claims Breakdown
+                    </button>
+                  </div>
+                </div>
+                <CopyIconButton text={decoded ? JSON.stringify(decoded.payload, null, 2) : ""} />
+              </div>
+              <div className="p-4">
+                {!decoded ? (
+                  <p className="text-[12px] text-[#9B9B9B] m-0 font-mono">No valid payload decoded.</p>
+                ) : payloadTab === "json" ? (
+                  <pre className="text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
+                    {JSON.stringify(decoded.payload, null, 2)}
+                  </pre>
+                ) : (
+                  <div className="flex flex-col divide-y divide-[#F0F0F0]">
+                    {Object.entries(decoded.payload).map(([key, val]) => {
+                      const isExp = key === "exp" && typeof val === "number";
+                      const isIat = (key === "iat" || key === "nbf") && typeof val === "number";
+                      return (
+                        <div key={key} className="flex items-center justify-between py-2 text-[12px] gap-3">
+                          <span className="font-mono text-[#6B6B6B]">{key}</span>
+                          <span className="flex items-center gap-2 text-right">
+                            <span className="text-[#0A0A0A] font-mono break-all">
+                              {isExp || isIat ? formatTimestamp(val as number) : String(val)}
+                            </span>
+                            {isExp && (
+                              <span
+                                className={cn(
+                                  "px-1.5 py-0.5 rounded-full text-[10px] font-[500] border",
+                                  (val as number) > now
+                                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                    : "bg-red-50 text-red-600 border-red-200"
+                                )}
+                              >
+                                {(val as number) > now ? "Valid" : "Expired"}
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* JWT Signature Verification */}
+            <div className="border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+                <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em]">
+                  JWT Signature Verification
+                </span>
+                <label className="inline-flex items-center gap-1.5 text-[11px] font-[500] text-[#6B6B6B] cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={isBase64Secret}
+                    onChange={(e) => setIsBase64Secret(e.target.checked)}
+                    className="rounded border-[#D4D4D4] accent-[#0A0A0A]"
+                  />
+                  <span>BASE64URL ENCODED</span>
+                </label>
+              </div>
+              <div className="p-4 flex flex-col gap-2.5">
+                <label htmlFor="jwt-verify-secret" className="text-[11.5px] text-[#6B6B6B]">
+                  Enter the secret used to sign the JWT (HS256 / HS384 / HS512 — verified locally):
                 </label>
                 <input
                   id="jwt-verify-secret"
                   type="text"
                   value={secret}
                   onChange={(e) => setSecret(e.target.value)}
-                  placeholder="Enter secret to verify signature..."
-                  className="w-full px-2.5 py-1.5 font-mono text-[12px] bg-white border border-[#E5E5E5] rounded-[6px] focus:outline-none focus:border-[#0A0A0A]"
+                  placeholder="Enter secret key..."
+                  className="w-full px-3 py-2 font-mono text-[12.5px] bg-[#FAFAFA] border border-[#E5E5E5] rounded-[8px] focus:bg-white focus:outline-none focus:border-[#0A0A0A]"
                 />
-                {sigStatus === "valid" && (
-                  <p className="text-[12px] font-[500] text-emerald-700 m-0">✓ Signature Verified</p>
+                {decoded && sigStatus === "valid" && (
+                  <p className="text-[12px] font-[500] text-emerald-700 m-0 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Valid secret — Signature Verified
+                  </p>
                 )}
-                {sigStatus === "invalid" && (
-                  <p className="text-[12px] font-[500] text-red-600 m-0">✗ Invalid Signature</p>
+                {decoded && sigStatus === "invalid" && (
+                  <p className="text-[12px] font-[500] text-red-600 m-0 flex items-center gap-1.5">
+                    <XCircle className="w-3.5 h-3.5" /> Invalid Signature
+                  </p>
                 )}
-                {sigStatus === "unsupported" && (
+                {decoded && sigStatus === "unsupported" && (
                   <p className="text-[12px] text-[#6B6B6B] m-0">
                     Client-side verification supports HS256, HS384, and HS512.
                   </p>
                 )}
               </div>
-            </JwtCard>
+            </div>
           </div>
-        )}
         </div>
 
         {/* SEO & Educational Content */}
@@ -339,18 +518,24 @@ export default function JwtReaderPage() {
             Base64URL parts:
           </p>
           <ul className="list-disc pl-5 m-0 flex flex-col gap-1">
-            <li><strong className="font-[500] text-[#0A0A0A]">Header:</strong> Specifies the signing algorithm (e.g. HS256, RS256) and token type.</li>
-            <li><strong className="font-[500] text-[#0A0A0A]">Payload:</strong> Contains claims such as user ID (<code className="font-mono text-[12px]">sub</code>), issuer (<code className="font-mono text-[12px]">iss</code>), and expiration (<code className="font-mono text-[12px]">exp</code>).</li>
-            <li><strong className="font-[500] text-[#0A0A0A]">Signature:</strong> Cryptographic proof verified by your backend server using your secret or public key.</li>
+            <li>
+              <strong className="font-[500] text-[#0A0A0A]">Header:</strong> Specifies the signing
+              algorithm (e.g. HS256, RS256) and token type.
+            </li>
+            <li>
+              <strong className="font-[500] text-[#0A0A0A]">Payload:</strong> Contains claims such
+              as user ID (<code className="font-mono text-[12px]">sub</code>), issuer (
+              <code className="font-mono text-[12px]">iss</code>), and expiration (
+              <code className="font-mono text-[12px]">exp</code>).
+            </li>
+            <li>
+              <strong className="font-[500] text-[#0A0A0A]">Signature:</strong> Cryptographic proof
+              verified by your backend server using your secret or public key.
+            </li>
           </ul>
           <p className="m-0">
-            Everything runs 100% client-side in your browser — your tokens are never uploaded or logged.
-          </p>
-          <p className="m-0">
-            Need to create or sign a new token?{" "}
-            <Link href="/tools/jwt-generator" className="text-[#0A0A0A] font-[500] underline underline-offset-2 hover:no-underline">
-              Open JWT Encoder →
-            </Link>
+            Everything runs 100% client-side in your browser — your tokens are never uploaded or
+            logged.
           </p>
         </section>
       </div>

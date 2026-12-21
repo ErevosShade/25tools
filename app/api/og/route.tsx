@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
   const slug = searchParams.get("tool") ?? "";
   const tool = TOOLS.find((t) => t.slug === slug);
 
-  const toolName    = tool?.name        ?? "25tools";
+  const toolName    = tool?.name        ?? "GriffinKit";
   const description = tool?.desc        ?? "Free online utility tools for developers and creators.";
   const isFree      = tool?.free        ?? true;
   const category    = tool?.category    ?? "";
@@ -78,7 +78,7 @@ export async function GET(req: NextRequest) {
                 letterSpacing: "-0.02em",
               }}
             >
-              25tools
+              GriffinKit
             </span>
           </div>
 
@@ -160,7 +160,7 @@ export async function GET(req: NextRequest) {
               letterSpacing: "0.01em",
             }}
           >
-            25tools.dev/tools/{slug}
+            GriffinKit.dev/tools/{slug}
           </span>
 
           {/* Free pill */}

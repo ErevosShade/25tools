@@ -36,22 +36,22 @@ export const metadata: Metadata = {
     type:        "website",
     locale:      "en_US",
     url:         BASE_URL,
-    siteName:    "25tools",
-    title:       "25tools — 20 Free Tools for Developers & Creators",
+    siteName:    "GriffinKit",
+    title:       "GriffinKit — 20 Free Tools for Developers & Creators",
     description: "20 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
     images: [
       {
         url:    "/og-image.png",
         width:  1200,
         height: 630,
-        alt:    "25tools — Free Developer Tools",
+        alt:    "GriffinKit — Free Developer Tools",
       },
     ],
   },
 
   twitter: {
     card:        "summary_large_image",
-    title:       "25tools — 20 Free Tools for Developers & Creators",
+    title:       "GriffinKit — 20 Free Tools for Developers & Creators",
     description: "20 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
     images:      ["/og-image.png"],
   },

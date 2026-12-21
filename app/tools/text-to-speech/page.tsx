@@ -139,7 +139,7 @@ export default function TextToSpeechPage() {
                 type="button"
                 onClick={() =>
                   setText(
-                    "Welcome to 25tools. Adjust the voice, speaking rate, and pitch above, then press Speak to listen."
+                    "Welcome to GriffinKit. Adjust the voice, speaking rate, and pitch above, then press Speak to listen."
                   )
                 }
                 className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"

@@ -114,7 +114,7 @@ export default function JsonFormatterPage() {
   const handleLoadSample = useCallback(() => {
     const sample = JSON.stringify(
       {
-        name: "25tools",
+        name: "GriffinKit",
         version: "1.0.0",
         features: ["fast", "private", "client-side"],
         meta: { openSource: true, toolsCount: 25 },

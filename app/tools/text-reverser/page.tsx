@@ -83,7 +83,7 @@ export default function TextReverserPage() {
               <div className="flex items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setInput("Hello world from 25tools")}
+                  onClick={() => setInput("Hello world from GriffinKit")}
                   className="text-[12px] text-[#6B6B6B] hover:text-[#0A0A0A] underline underline-offset-2 hover:no-underline transition-colors duration-100"
                 >
                   Sample

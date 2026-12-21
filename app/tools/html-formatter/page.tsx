@@ -81,7 +81,7 @@ export default function HtmlFormatterPage() {
 
   const handleLoadSample = useCallback(() => {
     setInput(
-      `<div class="card"><h2>Welcome to 25tools</h2><p>Format, indent, and minify HTML <strong>instantly</strong>.</p><ul><li>Fast</li><li>Private</li></ul></div>`
+      `<div class="card"><h2>Welcome to GriffinKit</h2><p>Format, indent, and minify HTML <strong>instantly</strong>.</p><ul><li>Fast</li><li>Private</li></ul></div>`
     );
     setOutput("");
   }, []);

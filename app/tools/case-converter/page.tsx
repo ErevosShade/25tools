@@ -103,7 +103,7 @@ export default function CaseConverterPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setText("hello world from 25tools");
+                  setText("hello world from GriffinKit");
                   setActiveCase("title");
                   setCopied(false);
                 }}

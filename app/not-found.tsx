@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:  "404 — Page Not Found | 25tools",
+  title:  "404 — Page Not Found | GriffinKit",
   robots: { index: false, follow: false },
 };
 

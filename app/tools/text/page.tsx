@@ -4,15 +4,15 @@ import { CategoryPageShell } from "@/components/tools/CategoryPageShell";
 import { BASE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title:       "Free Online Text Tools — 25tools | No Sign-up",
+  title:       "Free Online Text Tools — GriffinKit | No Sign-up",
   description: "Free text tools online. Count words and characters, convert text case, generate passwords and more. No sign-up, instant results in your browser.",
-  keywords:    ["free online text tools","text tools online free","word counter online free","text converter online","25tools text tools"],
+  keywords:    ["free online text tools","text tools online free","word counter online free","text converter online","GriffinKit text tools"],
   alternates:  { canonical: `${BASE_URL}/tools/text` },
   openGraph: {
-    title:       "Free Online Text Tools — 25tools",
+    title:       "Free Online Text Tools — GriffinKit",
     description: "Free text tools online. No sign-up, instant results in your browser.",
     url:         `${BASE_URL}/tools/text`,
-    siteName:    "25tools",
+    siteName:    "GriffinKit",
   },
 };
 
@@ -23,8 +23,8 @@ const textTools = TOOLS.filter(
 export default function TextToolsPage() {
   return (
     <CategoryPageShell
-      heading="Free Online Text Tools — 25tools"
-      intro="25tools text tools work instantly in your browser with no sign-up needed. Count words and characters, convert between text cases, generate strong passwords, and convert Markdown to HTML — simple tools that just work."
+      heading="Free Online Text Tools — GriffinKit"
+      intro="GriffinKit text tools work instantly in your browser with no sign-up needed. Count words and characters, convert between text cases, generate strong passwords, and convert Markdown to HTML — simple tools that just work."
       tools={textTools}
       breadcrumbLabel="Text Tools"
       breadcrumbSlug="text"

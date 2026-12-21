@@ -22,7 +22,7 @@ export default function RegexTesterPage() {
     setPattern("\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b");
     setFlags(new Set(["g"]));
     setTestStr(
-      "Contact us at support@25tools.dev or sales@example.com.\nInvalid: user@.com, @domain.org"
+      "Contact us at support@GriffinKit.dev or sales@example.com.\nInvalid: user@.com, @domain.org"
     );
   };
 

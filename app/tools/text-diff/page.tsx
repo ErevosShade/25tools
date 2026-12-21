@@ -106,7 +106,7 @@ export default function TextDiffPage() {
     setLeft(
       JSON.stringify(
         {
-          name: "25tools",
+          name: "GriffinKit",
           version: "1.0.0",
           features: ["fast", "private"],
           active: true,
@@ -118,7 +118,7 @@ export default function TextDiffPage() {
     setRight(
       JSON.stringify(
         {
-          name: "25tools",
+          name: "GriffinKit",
           version: "1.1.0",
           features: ["fast", "private", "client-side"],
           active: true,

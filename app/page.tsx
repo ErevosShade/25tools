@@ -98,15 +98,21 @@ export default function HomePage() {
       <section className="w-full border-b border-[#E5E5E5] bg-gradient-to-b from-[#FAFAFA] to-white" aria-labelledby="hero-heading">
         <div className="mx-auto max-w-3xl px-5 pt-16 sm:pt-20 pb-14 sm:pb-16 flex flex-col items-center text-center gap-5">
 
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#141414] px-3.5 py-1.5 text-[12px] font-[500] text-[#0A0A0A] dark:text-[#FAFAFA] shadow-xs">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span>GriffinKit · 100% Free · Client-Side · Zero Secret Leaks</span>
+          </div>
+
           <h1
             id="hero-heading"
             className="text-[clamp(2rem,5vw,3.25rem)] font-[500] text-[#0A0A0A] leading-[1.1] tracking-[-0.03em] text-balance m-0"
           >
-            {TOOLS.length}{" "}Free Online Tools for Developers &amp; Creators
+            {TOOLS.length}{" "}Client-Side Tools.{" "}
+            <span className="text-[#6B6B6B]">Zero Secret Leaks.</span>
           </h1>
 
           <p className="text-[16px] font-[400] text-[#6B6B6B] leading-relaxed max-w-lg m-0">
-            Fast, private, zero-upload tools that run 100% in your browser. No sign-up, no tracking.
+            Everything runs locally in your browser. Your tokens, files, and payloads never leave your device—no sign-up, no tracking.
           </p>
 
           <div className="relative w-full max-w-xl mt-2">
@@ -199,45 +205,185 @@ export default function HomePage() {
           })}
         </div>
 
-        <p className="text-[13px] font-[400] text-[#6B6B6B] mb-5 m-0">
-          {filtered.length === TOOLS.length
-            ? `All ${TOOLS.length} tools`
-            : `${filtered.length} of ${TOOLS.length} tools`}
-          {activeTab !== "All" && ` in ${activeTab}`}
-          {query && ` matching "${query}"`}
-        </p>
-
-        {/* ── Grid ── */}
-        {filtered.length > 0 ? (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0" aria-label="Available tools">
-            {filtered.map((tool) => (
-              <li key={tool.slug}>
-                <ToolCard tool={tool} />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
-            <div className="w-10 h-10 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center">
-              <SearchIcon />
+        {/* ── Directory: Tree View (default) or Filtered Grid ── */}
+        {!isFiltering ? (
+          <div className="flex flex-col items-center">
+            {/* Root Node: All Tools */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#0A0A0A] dark:border-[#FAFAFA] bg-[#0A0A0A] dark:bg-[#FAFAFA] text-white dark:text-[#0A0A0A] px-5 py-2 text-[14px] font-[500] shadow-sm">
+              <span>All Tools</span>
+              <span className="rounded-full bg-white/15 dark:bg-black/10 px-2 py-0.5 text-[11px] tabular-nums">
+                {TOOLS.length}
+              </span>
             </div>
-            <p className="text-[14px] font-[500] text-[#0A0A0A] m-0">No tools found</p>
-            <p className="text-[13px] font-[400] text-[#6B6B6B] m-0">
-              Try a different keyword or{" "}
-              <button
-                onClick={() => { setQuery(""); setActiveTab("All"); }}
-                className="underline underline-offset-2 text-[#0A0A0A] hover:no-underline transition-all duration-100"
-              >
-                clear filters
-              </button>
-            </p>
+
+            {/* Tree Trunk & Branch Connectors */}
+            <div className="w-px h-6 bg-[#D4D4D4] dark:bg-[#2E2E2E]" aria-hidden="true" />
+            <div className="hidden md:block w-2/3 h-px bg-[#D4D4D4] dark:bg-[#2E2E2E]" aria-hidden="true" />
+            <div className="hidden md:grid md:grid-cols-3 w-2/3" aria-hidden="true">
+              <div className="flex justify-start"><div className="w-px h-5 bg-[#D4D4D4] dark:bg-[#2E2E2E]" /></div>
+              <div className="flex justify-center"><div className="w-px h-5 bg-[#D4D4D4] dark:bg-[#2E2E2E]" /></div>
+              <div className="flex justify-end"><div className="w-px h-5 bg-[#D4D4D4] dark:bg-[#2E2E2E]" /></div>
+            </div>
+
+            {/* Mobile: uniform 1-column stack; Tablet/Desktop: 3 on top (most tools) + 4 on bottom */}
+            <div className="w-full flex flex-col gap-3 md:gap-4 mt-2 md:mt-0">
+              {/* Top Row: 3 Categories */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                {[...TOOL_CATEGORIES]
+                  .sort((a, b) => (CATEGORY_COUNTS[b] ?? 0) - (CATEGORY_COUNTS[a] ?? 0))
+                  .slice(0, 3)
+                  .map((cat) => {
+                  const catTools = TOOLS.filter((t) => t.category === cat);
+                  const topFour = catTools.slice(0, 4);
+                  return (
+                    <div
+                      key={cat}
+                      className="group flex flex-col bg-white border border-[#E5E5E5] rounded-[14px] p-4 transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_6px_16px_rgba(0,0,0,0.05)]"
+                    >
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-[#F0F0F0]">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-8 h-8 rounded-[8px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                            <ToolIcon category={cat} />
+                          </div>
+                          <h2 className="text-[14px] font-[600] text-[#0A0A0A] truncate m-0">
+                            {cat}
+                          </h2>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] px-2.5 py-0.5 text-[11px] font-[500] text-[#6B6B6B] tabular-nums">
+                          {catTools.length}
+                        </span>
+                      </div>
+
+                      <ul className="flex flex-col gap-1 list-none p-0 m-0 flex-1">
+                        {topFour.map((tool) => (
+                          <li key={tool.slug}>
+                            <Link
+                              href={`/tools/${tool.slug}`}
+                              className="group/row flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13px] text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
+                            >
+                              <span className="truncate font-[500]">{tool.name}</span>
+                              <span className="text-[12px] text-[#9B9B9B] group-hover/row:text-[#0A0A0A] group-hover/row:translate-x-0.5 transition-all">
+                                →
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pt-3 mt-2 border-t border-[#F0F0F0]">
+                        <button
+                          type="button"
+                          onClick={() => { setActiveTab(cat); setQuery(""); }}
+                          className="w-full flex items-center justify-between rounded-[8px] px-2.5 py-1.5 text-[12px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
+                        >
+                          <span>View all {catTools.length} tools</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Row: 4 Categories (slightly more compact on md+) */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                {[...TOOL_CATEGORIES]
+                  .sort((a, b) => (CATEGORY_COUNTS[b] ?? 0) - (CATEGORY_COUNTS[a] ?? 0))
+                  .slice(3, 7)
+                  .map((cat) => {
+                  const catTools = TOOLS.filter((t) => t.category === cat);
+                  const topFour = catTools.slice(0, 4);
+                  return (
+                    <div
+                      key={cat}
+                      className="group flex flex-col bg-white border border-[#E5E5E5] rounded-[14px] p-4 md:p-3.5 transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_6px_16px_rgba(0,0,0,0.05)]"
+                    >
+                      <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-[#F0F0F0]">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div className="w-8 h-8 md:w-7 md:h-7 rounded-[8px] bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                            <ToolIcon category={cat} />
+                          </div>
+                          <h2 className="text-[14px] md:text-[13px] font-[600] text-[#0A0A0A] truncate m-0">
+                            {cat}
+                          </h2>
+                        </div>
+                        <span className="shrink-0 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] px-2 py-0.5 text-[11px] font-[500] text-[#6B6B6B] tabular-nums">
+                          {catTools.length}
+                        </span>
+                      </div>
+
+                      <ul className="flex flex-col gap-1 list-none p-0 m-0 flex-1">
+                        {topFour.map((tool) => (
+                          <li key={tool.slug}>
+                            <Link
+                              href={`/tools/${tool.slug}`}
+                              className="group/row flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 md:px-2 md:py-1.5 text-[13px] md:text-[12.5px] text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
+                            >
+                              <span className="truncate font-[500]">{tool.name}</span>
+                              <span className="text-[12px] text-[#9B9B9B] group-hover/row:text-[#0A0A0A] group-hover/row:translate-x-0.5 transition-all">
+                                →
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pt-2.5 mt-2 border-t border-[#F0F0F0]">
+                        <button
+                          type="button"
+                          onClick={() => { setActiveTab(cat); setQuery(""); }}
+                          className="w-full flex items-center justify-between rounded-[8px] px-2 py-1.5 text-[12px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
+                        >
+                          <span>View all {catTools.length}</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
+        ) : (
+          <>
+            <p className="text-[13px] font-[400] text-[#6B6B6B] mb-5 m-0">
+              {filtered.length} of {TOOLS.length} tools
+              {activeTab !== "All" && ` in ${activeTab}`}
+              {query && ` matching "${query}"`}
+            </p>
+
+            {filtered.length > 0 ? (
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0" aria-label="Available tools">
+                {filtered.map((tool) => (
+                  <li key={tool.slug}>
+                    <ToolCard tool={tool} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-24 gap-3 text-center">
+                <div className="w-10 h-10 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] flex items-center justify-center">
+                  <SearchIcon />
+                </div>
+                <p className="text-[14px] font-[500] text-[#0A0A0A] m-0">No tools found</p>
+                <p className="text-[13px] font-[400] text-[#6B6B6B] m-0">
+                  Try a different keyword or{" "}
+                  <button
+                    onClick={() => { setQuery(""); setActiveTab("All"); }}
+                    className="underline underline-offset-2 text-[#0A0A0A] hover:no-underline transition-all duration-100"
+                  >
+                    clear filters
+                  </button>
+                </p>
+              </div>
+            )}
+          </>
         )}
 
         {/* ── SEO paragraph ── */}
         {!isFiltering && (
           <p className="mt-10 text-[14px] font-[400] text-[#9B9B9B] leading-relaxed text-center max-w-2xl mx-auto m-0">
-            25tools is a free collection of {TOOLS.length} online tools for developers, designers and creators.
+            GriffinKit is a free collection of {TOOLS.length} online tools for developers, designers and creators.
             Every tool runs in your browser — your files and data never leave your device.
             No sign-up, no paywalls, no limits. New tools added regularly.
           </p>

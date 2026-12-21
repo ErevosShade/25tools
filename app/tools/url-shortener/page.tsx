@@ -11,7 +11,7 @@ interface ShortenedItem {
   createdAt: string;
 }
 
-const STORAGE_KEY = "25tools_short_urls";
+const STORAGE_KEY = "GriffinKit_short_urls";
 
 export default function UrlShortenerPage() {
   const [url, setUrl] = useState("");

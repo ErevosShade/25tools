@@ -39,7 +39,7 @@ export function jsonLd(tool: Tool): SoftwareApplicationSchema {
     },
     provider: {
       "@type": "Organization",
-      name:    "25tools",
+      name:    "GriffinKit",
       url:     BASE_URL,
     },
   };
