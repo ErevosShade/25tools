@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { Loader2 } from "lucide-react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,8 @@ export default function ImageResizerPage() {
   const [format, setFormat] = useState<"image/png" | "image/jpeg" | "image/webp">("image/png");
   const [quality, setQuality] = useState(92);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
+  const [activePreset, setActivePreset] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState("");
   const [downloaded, setDownloaded] = useState(false);
@@ -67,6 +70,7 @@ export default function ImageResizerPage() {
   };
 
   const applyPreset = (p: (typeof PRESETS)[number]) => {
+    setActivePreset(p.label);
     if ("targetKb" in p && p.targetKb) {
       const targetFormat = format === "image/png" ? "image/jpeg" : format;
       if (format === "image/png") setFormat("image/jpeg");
@@ -84,13 +88,14 @@ export default function ImageResizerPage() {
 
   const handleResizeToSize = (targetKb: number, outFormat: "image/jpeg" | "image/webp" | "image/png") => {
     if (!srcUrl || width <= 0 || height <= 0) return;
+    setIsProcessing(true);
     const img = new window.Image();
     img.onload = async () => {
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) { setIsProcessing(false); return; }
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, width, height);
@@ -119,6 +124,7 @@ export default function ImageResizerPage() {
           canvas.toBlob(resolve, outFormat, 0.1)
         );
       }
+      setIsProcessing(false);
       if (!bestBlob) return;
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       setResultUrl(URL.createObjectURL(bestBlob));
@@ -128,18 +134,20 @@ export default function ImageResizerPage() {
 
   const handleResize = () => {
     if (!srcUrl || width <= 0 || height <= 0) return;
+    setIsProcessing(true);
     const img = new window.Image();
     img.onload = () => {
       const canvas = document.createElement("canvas");
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!ctx) { setIsProcessing(false); return; }
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, 0, 0, width, height);
       canvas.toBlob(
         (blob) => {
+          setIsProcessing(false);
           if (!blob) return;
           if (resultUrl) URL.revokeObjectURL(resultUrl);
           setResultUrl(URL.createObjectURL(blob));
@@ -209,8 +217,16 @@ export default function ImageResizerPage() {
                   key={p.label}
                   type="button"
                   onClick={() => applyPreset(p)}
-                  className="h-8 px-3 rounded-[6px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#0A0A0A] hover:border-[#0A0A0A] transition-colors"
+                  className={cn(
+                    "h-8 px-3 rounded-[6px] border text-[12px] font-[500] transition-all inline-flex items-center gap-1.5",
+                    activePreset === p.label
+                      ? "bg-[#0A0A0A] text-white border-[#0A0A0A]"
+                      : "border-[#E5E5E5] bg-white text-[#0A0A0A] hover:border-[#0A0A0A]"
+                  )}
                 >
+                  {isProcessing && activePreset === p.label && (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  )}
                   {p.label}
                 </button>
               ))}
