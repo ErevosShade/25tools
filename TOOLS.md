@@ -1,4 +1,4 @@
-# 25tools — Available Tools
+# GriffinKit — Available Tools
 
 Currently, **70 tools** are available across **7 categories**. All tools are 100% free and run locally in your browser.
 
