@@ -200,7 +200,12 @@ export default function PdfCompressorPage() {
     file && result ? Math.max(0, Math.round(((file.size - result.size) / file.size) * 100)) : 0;
 
   return (
-    <ToolPageWrapper slug="pdf-compressor">
+    <ToolPageWrapper
+      toolName="PDF Compressor"
+      description="Compress PDF files online without losing quality — includes 100KB & 200KB target size modes."
+      category="PDF"
+      isFree={true}
+    >
       <div className="space-y-6">
         {/* Upload Area */}
         <div
