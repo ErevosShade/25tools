@@ -7,8 +7,9 @@ import { cn } from "@/lib/utils";
 const PRESETS = [
   { label: "50%", scale: 0.5 },
   { label: "75%", scale: 0.75 },
-  { label: "1080p", w: 1920, h: 1080 },
-  { label: "720p", w: 1280, h: 720 },
+  { label: "100 KB", targetKb: 100 },
+  { label: "200 KB", targetKb: 200 },
+  { label: "500 KB", targetKb: 500 },
   { label: "Square 1000", w: 1000, h: 1000 },
 ];
 
@@ -66,6 +67,12 @@ export default function ImageResizerPage() {
   };
 
   const applyPreset = (p: (typeof PRESETS)[number]) => {
+    if ("targetKb" in p && p.targetKb) {
+      const targetFormat = format === "image/png" ? "image/jpeg" : format;
+      if (format === "image/png") setFormat("image/jpeg");
+      handleResizeToSize(p.targetKb, targetFormat);
+      return;
+    }
     if ("scale" in p && p.scale) {
       setWidth(Math.max(1, Math.round(origW * p.scale)));
       setHeight(Math.max(1, Math.round(origH * p.scale)));
@@ -73,6 +80,50 @@ export default function ImageResizerPage() {
       setWidth(p.w);
       setHeight(p.h);
     }
+  };
+
+  const handleResizeToSize = (targetKb: number, outFormat: "image/jpeg" | "image/webp" | "image/png") => {
+    if (!srcUrl || width <= 0 || height <= 0) return;
+    const img = new window.Image();
+    img.onload = async () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const targetBytes = targetKb * 1024;
+      let low = 0.1;
+      let high = 0.95;
+      let bestBlob: Blob | null = null;
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (low + high) / 2;
+        const blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, outFormat, mid)
+        );
+        if (!blob) break;
+        if (blob.size <= targetBytes) {
+          bestBlob = blob;
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+
+      if (!bestBlob) {
+        bestBlob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, outFormat, 0.1)
+        );
+      }
+      if (!bestBlob) return;
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      setResultUrl(URL.createObjectURL(bestBlob));
+    };
+    img.src = srcUrl;
   };
 
   const handleResize = () => {
