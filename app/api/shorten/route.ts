@@ -24,16 +24,6 @@ function isPgUniqueViolation(err: unknown): boolean {
   );
 }
 
-export async function GET() {
-  try {
-    const sql = getSql();
-    await sql`SELECT 1`;
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 500 });
-  }
-}
-
 export async function POST(request: NextRequest) {
   try {
     const forwardedFor = request.headers.get("x-forwarded-for");
