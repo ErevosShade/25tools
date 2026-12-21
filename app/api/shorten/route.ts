@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkRateLimit, getSql } from "@/lib/db";
+import { checkRateLimit, getD1 } from "@/lib/db";
 
 const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const ALIAS_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
@@ -15,12 +15,10 @@ function generateBase62Code(length = 7): string {
   return code;
 }
 
-function isPgUniqueViolation(err: unknown): boolean {
+function isUniqueConstraintError(err: unknown): boolean {
   return (
-    typeof err === "object" &&
-    err !== null &&
-    "code" in err &&
-    (err as { code?: string }).code === "23505"
+    err instanceof Error &&
+    (err.message.includes("UNIQUE constraint failed") || err.message.includes("SQLITE_CONSTRAINT"))
   );
 }
 
@@ -81,7 +79,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const sql = getSql();
+    const db = getD1();
     const normalizedUrl = parsedUrl.toString();
     const expiresAt = expiresInDays
       ? new Date(Date.now() + expiresInDays * 24 * 60 * 60 * 1000).toISOString()
@@ -89,17 +87,17 @@ export async function POST(request: NextRequest) {
 
     if (rawAlias) {
       try {
-        await sql`
-          INSERT INTO short_urls (code, original_url, expires_at)
-          VALUES (${rawAlias}, ${normalizedUrl}, ${expiresAt})
-        `;
+        await db
+          .prepare("INSERT INTO short_urls (code, original_url, expires_at) VALUES (?, ?, ?)")
+          .bind(rawAlias, normalizedUrl, expiresAt)
+          .run();
         return NextResponse.json({
           code: rawAlias,
           shortPath: `/s/${rawAlias}`,
           originalUrl: normalizedUrl,
         });
       } catch (err) {
-        if (isPgUniqueViolation(err)) {
+        if (isUniqueConstraintError(err)) {
           return NextResponse.json({ error: "That custom alias is already taken. Try another." }, { status: 409 });
         }
         throw err;
@@ -109,17 +107,17 @@ export async function POST(request: NextRequest) {
     for (let attempt = 0; attempt < 5; attempt++) {
       const code = generateBase62Code(7);
       try {
-        await sql`
-          INSERT INTO short_urls (code, original_url, expires_at)
-          VALUES (${code}, ${normalizedUrl}, ${expiresAt})
-        `;
+        await db
+          .prepare("INSERT INTO short_urls (code, original_url, expires_at) VALUES (?, ?, ?)")
+          .bind(code, normalizedUrl, expiresAt)
+          .run();
         return NextResponse.json({
           code,
           shortPath: `/s/${code}`,
           originalUrl: normalizedUrl,
         });
       } catch (err) {
-        if (isPgUniqueViolation(err)) continue;
+        if (isUniqueConstraintError(err)) continue;
         throw err;
       }
     }

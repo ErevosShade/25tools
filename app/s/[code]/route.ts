@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSql } from "@/lib/db";
+import { getD1 } from "@/lib/db";
 
 export async function GET(
   _request: NextRequest,
@@ -12,20 +12,24 @@ export async function GET(
   }
 
   try {
-    const sql = getSql();
+    const db = getD1();
+    const nowIso = new Date().toISOString();
 
-    const rows = await sql`
-      UPDATE short_urls
-      SET clicks = clicks + 1
-      WHERE code = ${code} AND (expires_at IS NULL OR expires_at > NOW())
-      RETURNING original_url
-    `;
+    const row = await db
+      .prepare(
+        `UPDATE short_urls
+         SET clicks = clicks + 1
+         WHERE code = ? AND (expires_at IS NULL OR expires_at > ?)
+         RETURNING original_url`
+      )
+      .bind(code, nowIso)
+      .first<{ original_url: string }>();
 
-    if (!rows.length || !rows[0]?.original_url) {
+    if (!row?.original_url) {
       return new NextResponse("Short link not found.", { status: 404 });
     }
 
-    return NextResponse.redirect(rows[0].original_url as string, 307);
+    return NextResponse.redirect(row.original_url, 307);
   } catch (err) {
     console.error("GET /s/[code] error:", err);
     return new NextResponse("Internal server error.", { status: 500 });
