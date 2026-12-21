@@ -95,10 +95,10 @@ export default function HomePage() {
     <div className="w-full">
 
       {/* ══ Hero ══════════════════════════════════════════════ */}
-      <section className="w-full border-b border-[#E5E5E5] bg-gradient-to-b from-[#FAFAFA] to-white" aria-labelledby="hero-heading">
+      <section className="w-full border-b border-[#E4E4E0] dark:border-[#262626] bg-gradient-to-b from-[#F2F2EE] to-[#F7F7F5] dark:from-[#121212] dark:to-[#0A0A0A]" aria-labelledby="hero-heading">
         <div className="mx-auto max-w-3xl px-5 pt-16 sm:pt-20 pb-14 sm:pb-16 flex flex-col items-center text-center gap-5">
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] dark:border-[#262626] bg-white dark:bg-[#141414] px-3.5 py-1.5 text-[12px] font-[500] text-[#0A0A0A] dark:text-[#FAFAFA] shadow-xs">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E0] dark:border-[#262626] bg-[#FCFCFA] dark:bg-[#141414] px-3.5 py-1.5 text-[12px] font-[500] text-[#1A1A1A] dark:text-[#FAFAFA] shadow-xs">
             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             <span>GriffinKit · 100% Free · Client-Side · Zero Secret Leaks</span>
           </div>
@@ -238,7 +238,7 @@ export default function HomePage() {
                   return (
                     <div
                       key={cat}
-                      className="group flex flex-col bg-white border border-[#E5E5E5] rounded-[14px] p-4 transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_6px_16px_rgba(0,0,0,0.05)]"
+                      className="group flex flex-col bg-[#FCFCFA] dark:bg-[#141414] border border-[#E4E4E0] dark:border-[#262626] rounded-[14px] p-4 transition-all duration-150 hover:border-[#0A0A0A] dark:hover:border-[#525252] hover:shadow-[0_6px_16px_rgba(0,0,0,0.04)]"
                     >
                       <div className="flex items-center justify-between gap-2 pb-3 mb-2 border-b border-[#F0F0F0]">
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -296,7 +296,7 @@ export default function HomePage() {
                   return (
                     <div
                       key={cat}
-                      className="group flex flex-col bg-white border border-[#E5E5E5] rounded-[14px] p-4 md:p-3.5 transition-all duration-150 hover:border-[#0A0A0A] hover:shadow-[0_6px_16px_rgba(0,0,0,0.05)]"
+                      className="group flex flex-col bg-[#FCFCFA] dark:bg-[#141414] border border-[#E4E4E0] dark:border-[#262626] rounded-[14px] p-4 md:p-3.5 transition-all duration-150 hover:border-[#0A0A0A] dark:hover:border-[#525252] hover:shadow-[0_6px_16px_rgba(0,0,0,0.04)]"
                     >
                       <div className="flex items-center justify-between gap-2 pb-2.5 mb-2 border-b border-[#F0F0F0]">
                         <div className="flex items-center gap-2 min-w-0">

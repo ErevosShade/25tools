@@ -124,7 +124,7 @@ export default function UrlShortenerPage() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://example.com/very/long/path?utm_source=..."
-              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-lg border border-[#E5E5E5] bg-[#F9F9F7] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#9B9B9B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
             />
           </div>
 
@@ -133,8 +133,8 @@ export default function UrlShortenerPage() {
               <label htmlFor="custom-alias" className="block text-sm font-medium mb-1.5">
                 Custom Alias <span className="text-zinc-500 font-normal">(optional)</span>
               </label>
-              <div className="flex items-center rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 overflow-hidden focus-within:ring-2 focus-within:ring-blue-500">
-                <span className="px-3 py-2.5 text-sm text-zinc-500 bg-zinc-100 dark:bg-zinc-800 border-r border-zinc-300 dark:border-zinc-700 select-none">
+              <div className="flex items-center rounded-lg border border-[#E5E5E5] bg-[#F9F9F7] overflow-hidden focus-within:ring-2 focus-within:ring-[#0A0A0A]">
+                <span className="px-3 py-2.5 text-sm text-[#6B6B6B] bg-[#EFEFED] border-r border-[#E5E5E5] select-none">
                   /s/
                 </span>
                 <input
@@ -145,7 +145,7 @@ export default function UrlShortenerPage() {
                   placeholder="my-custom-link (3–32 chars)"
                   pattern="[a-zA-Z0-9_-]{3,32}"
                   title="3–32 characters: letters, numbers, hyphens, or underscores"
-                  className="w-full bg-transparent px-3 py-2.5 text-sm focus:outline-none"
+                  className="w-full bg-transparent px-3 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#9B9B9B] focus:outline-none"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function UrlShortenerPage() {
                 id="expires-in"
                 value={expiresInDays}
                 onChange={(e) => setExpiresInDays(e.target.value)}
-                className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full rounded-lg border border-[#E5E5E5] bg-[#F9F9F7] px-3.5 py-2.5 text-sm text-[#0A0A0A] placeholder:text-[#9B9B9B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]"
               >
                 <option value="">Lifetime (Never expires)</option>
                 <option value="1">24 hours</option>
