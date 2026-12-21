@@ -1,0 +1,5 @@
+# GriffinKit AI & LLM Crawler Policy
+User-Agent: *
+Allow: /
+Sitemap: https://griffinkit.tech/sitemap.xml
+LLMs: https://griffinkit.tech/llms.txt

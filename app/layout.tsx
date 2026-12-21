@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { BASE_URL } from "@/lib/constants";
+import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/jsonLd";
 
 const inter = Inter({
   subsets:  ["latin"],
@@ -37,8 +38,8 @@ export const metadata: Metadata = {
     locale:      "en_US",
     url:         BASE_URL,
     siteName:    "GriffinKit",
-    title:       "GriffinKit — 20 Free Tools for Developers & Creators",
-    description: "20 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    title:       "GriffinKit — 100 Free Tools for Developers & Creators",
+    description: "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
     images: [
       {
         url:    "/og-image.png",
@@ -51,8 +52,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card:        "summary_large_image",
-    title:       "GriffinKit — 20 Free Tools for Developers & Creators",
-    description: "20 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    title:       "GriffinKit — 100 Free Tools for Developers & Creators",
+    description: "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
     images:      ["/og-image.png"],
   },
 
@@ -89,6 +90,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch"  href="https://fonts.googleapis.com" />
         <link rel="preconnect"    href="https://fonts.googleapis.com" />
         <link rel="preconnect"    href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="search" type="application/opensearchdescription+xml" title="GriffinKit" href="/opensearch.xml" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([generateOrganizationSchema(), generateWebSiteSchema()]),
+          }}
+        />
       </head>
       <body className="min-h-dvh flex flex-col bg-white text-[#0A0A0A] antialiased">
         <Navbar />

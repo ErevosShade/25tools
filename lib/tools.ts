@@ -281,6 +281,17 @@ export const TOOLS: Tool[] = [
 
   // ── PDF (10) ──────────────────────────────────────────────
   {
+    name: "PDF Compressor", slug: "pdf-compressor", category: "PDF",
+    desc: "Compress PDF files online without losing quality", free: true,
+    metaTitle: "Compress PDF Online Free — Reduce PDF Size | GriffinKit",
+    metaDescription: "Compress PDF files online for free with Low, Medium, or High presets, grayscale mode, and instant size preview. 100% private, runs in your browser.",
+    keywords: ["compress pdf online free", "reduce pdf size", "pdf compressor", "GriffinKit pdf compressor"],
+    faqs: [
+      { question: "Are my PDF files uploaded to a server?", answer: "No. Compression runs 100% locally in your browser using Canvas and pdf-lib." },
+      { question: "Which compression preset should I choose?", answer: "Use Medium (110 DPI, 65% quality) for email and web uploads, Low for printing, and High for maximum size reduction." },
+    ],
+  },
+  {
     name: "PDF Merger", slug: "pdf-merger", category: "PDF",
     desc: "Merge multiple PDFs into one file", free: true,
     metaTitle: "PDF Merger Online Free — Combine PDF Files | GriffinKit",
