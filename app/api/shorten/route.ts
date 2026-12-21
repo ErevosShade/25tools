@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
-import { ensureShortUrlsTable, getSql } from "@/lib/db";
+import { checkRateLimit, ensureShortUrlsTable, getSql } from "@/lib/db";
 
 const BASE62 = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const ALIAS_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
@@ -26,6 +26,16 @@ function isPgUniqueViolation(err: unknown): boolean {
 
 export async function POST(request: NextRequest) {
   try {
+    const forwardedFor = request.headers.get("x-forwarded-for");
+    const ip = forwardedFor?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+    const allowed = await checkRateLimit(ip, 20, 60);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. You can create up to 20 short links per hour." },
+        { status: 429 }
+      );
+    }
+
     const body = (await request.json()) as { url?: unknown; customAlias?: unknown };
     const rawUrl = typeof body.url === "string" ? body.url.trim() : "";
     const rawAlias = typeof body.customAlias === "string" ? body.customAlias.trim() : "";
