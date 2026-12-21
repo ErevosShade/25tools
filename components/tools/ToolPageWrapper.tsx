@@ -2,7 +2,6 @@
 
 import { useState }  from "react";
 import Link          from "next/link";
-import Script        from "next/script";
 import { Badge }     from "@/components/ui/Badge";
 import { cn }        from "@/lib/utils";
 import { jsonLd }    from "@/lib/jsonLd";
@@ -90,18 +89,6 @@ export function ToolPageWrapper({
 
   return (
     <>
-      {softwareSchema && (
-        <Script id={`json-ld-tool-${toolData?.slug}`} type="application/ld+json" strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
-      )}
-      {breadcrumbSchema && (
-        <Script id={`json-ld-breadcrumb-${toolData?.slug}`} type="application/ld+json" strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      )}
-      {faqSchema && (
-        <Script id={`json-ld-faq-${toolData?.slug}`} type="application/ld+json" strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      )}
 
       <div className="mx-auto max-w-3xl px-5 py-10 flex flex-col gap-8">
 
