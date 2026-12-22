@@ -5,3 +5,8 @@ compatibility_date = "2026-01-01"
 [assets]
 directory = "./out"
 binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "griffinkit-db"
+database_id = "af355662-fdd2-46b1-9642-44cc0188b75e"
