@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Script from "next/script";
 import { Badge } from "@/components/ui/Badge";
 import { type Tool } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -41,10 +40,9 @@ export function CategoryPageShell({
 
   return (
     <>
-      <Script
+      <script
         id={`json-ld-breadcrumb-${schemaId}`}
         type="application/ld+json"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 

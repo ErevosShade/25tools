@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { TOOLS, TOOL_CATEGORIES, CATEGORY_COUNTS, filterTools, type ToolCategory } from "@/lib/tools";
@@ -79,6 +79,19 @@ function ToolCard({ tool, large = false }: { tool: typeof TOOLS[0]; large?: bool
 export default function HomePage() {
   const [query,     setQuery]     = useState("");
   const [activeTab, setActiveTab] = useState<Category>("All");
+  const [openFaq,   setOpenFaq]   = useState<number | null>(0);
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const filtered = useMemo(
     () => filterTools(TOOLS, activeTab, query),
@@ -120,18 +133,24 @@ export default function HomePage() {
               <SearchIcon />
             </div>
             <input
+              ref={searchRef}
               type="search"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setActiveTab("All"); }}
               placeholder="Search tools — try 'JWT', 'PDF', 'compress'..."
               aria-label="Search all tools"
               className={cn(
-                "w-full h-11 pl-10 pr-9 rounded-[10px]",
+                "w-full h-11 pl-10 pr-12 rounded-[10px]",
                 "border border-[#E5E5E5] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
                 "text-[14px] font-[400] text-[#0A0A0A] placeholder:text-[#6B6B6B]",
                 "outline-none focus:border-[#0A0A0A] focus:ring-2 focus:ring-[#0A0A0A]/10 transition-all duration-150"
               )}
             />
+            {!query && (
+              <kbd className="pointer-events-none hidden sm:inline-flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 h-5 px-1.5 rounded border border-[#D8D3C8] bg-[#F7F5F0] text-[11px] font-mono text-[#6B6B6B]">
+                /
+              </kbd>
+            )}
             {query && (
               <button
                 type="button"
@@ -145,6 +164,30 @@ export default function HomePage() {
               </button>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* ══ Bento Trust Strip ═════════════════════════════════ */}
+      <section className="border-b border-[#D8D3C8] dark:border-[#262626] bg-[#F7F5F0] dark:bg-[#111111]" aria-label="Privacy guarantees">
+        <div className="mx-auto max-w-6xl px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { title: "100% Client-Side", desc: "Runs in browser memory via Web APIs" },
+            { title: "Zero Server Uploads", desc: "Files & tokens never leave your device" },
+            { title: "Works Offline", desc: "Instant execution with no backend latency" },
+            { title: "Free & Open Source", desc: "MIT licensed, no sign-up or ads" },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="flex flex-col gap-0.5 rounded-[10px] border border-[#D8D3C8] dark:border-[#262626] bg-white/80 dark:bg-[#161616] px-3.5 py-2.5"
+            >
+              <span className="text-[13px] font-[600] text-[#0A0A0A] dark:text-[#FAFAFA] leading-snug">
+                {item.title}
+              </span>
+              <span className="text-[12px] text-[#6B6B6B] leading-snug">
+                {item.desc}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -380,13 +423,105 @@ export default function HomePage() {
           </>
         )}
 
-        {/* ── SEO paragraph ── */}
+        {/* ── How It Works + FAQ Bento (hidden when filtering) ── */}
         {!isFiltering && (
-          <p className="mt-10 text-[14px] font-[400] text-[#9B9B9B] leading-relaxed text-center max-w-2xl mx-auto m-0">
-            GriffinKit is a free collection of {TOOLS.length} online tools for developers, designers and creators.
-            Every tool runs in your browser — your files and data never leave your device.
-            No sign-up, no paywalls, no limits. New tools added regularly.
-          </p>
+          <div className="mt-14 pt-12 border-t border-[#D8D3C8] dark:border-[#262626] flex flex-col gap-12">
+            {/* 3-Step Privacy Bento */}
+            <div>
+              <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none mb-4">
+                How It Works
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  {
+                    step: "01",
+                    title: "Drop or Paste Locally",
+                    desc: "Select a file or paste a JWT, JSON payload, or regex directly into the browser.",
+                  },
+                  {
+                    step: "02",
+                    title: "Processed On-Device",
+                    desc: "All computation happens in your browser tab using Web APIs and client-side libraries.",
+                  },
+                  {
+                    step: "03",
+                    title: "Zero Server Logs",
+                    desc: "Nothing is ever uploaded, stored, or tracked. Close the tab and your data is gone.",
+                  },
+                ].map((card) => (
+                  <div
+                    key={card.step}
+                    className="flex flex-col gap-2 rounded-[14px] border border-[#D8D3C8] dark:border-[#262626] bg-[#F7F5F0] dark:bg-[#141414] p-5"
+                  >
+                    <span className="text-[11px] font-mono font-[600] text-[#6B6B6B]">
+                      STEP {card.step}
+                    </span>
+                    <h3 className="text-[15px] font-[600] text-[#0A0A0A] dark:text-[#FAFAFA] m-0">
+                      {card.title}
+                    </h3>
+                    <p className="text-[13px] text-[#6B6B6B] leading-relaxed m-0">
+                      {card.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* FAQ Accordion */}
+            <div className="max-w-3xl mx-auto w-full">
+              <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none mb-4 text-center">
+                Frequently Asked Questions
+              </p>
+              <div className="flex flex-col gap-2">
+                {[
+                  {
+                    q: "Are my files or JWT tokens uploaded to a server?",
+                    a: "No. Every tool on GriffinKit runs 100% client-side in your browser. Your files, secrets, and payloads never leave your device.",
+                  },
+                  {
+                    q: "Is GriffinKit really free with no sign-up?",
+                    a: "Yes. All tools are completely free, ad-free, and require no account or registration.",
+                  },
+                  {
+                    q: "Is GriffinKit open source?",
+                    a: "Yes, GriffinKit is open-source under the MIT License on GitHub (ErevosShade/25tools).",
+                  },
+                ].map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={item.q}
+                      className="rounded-[12px] border border-[#D8D3C8] dark:border-[#262626] bg-white dark:bg-[#141414] overflow-hidden"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="w-full flex items-center justify-between gap-4 px-4 py-3.5 text-left text-[14px] font-[500] text-[#0A0A0A] dark:text-[#FAFAFA] hover:bg-[#F7F5F0]/60 dark:hover:bg-[#1A1A1A] transition-colors"
+                      >
+                        <span>{item.q}</span>
+                        <span className="text-[#6B6B6B] text-[16px] leading-none shrink-0">
+                          {isOpen ? "−" : "+"}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="px-4 pb-3.5 text-[13px] text-[#6B6B6B] leading-relaxed">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* SEO paragraph */}
+            <p className="text-[14px] font-[400] text-[#9B9B9B] leading-relaxed text-center max-w-2xl mx-auto m-0">
+              GriffinKit is a free collection of {TOOLS.length} online tools for developers, designers and creators.
+              Every tool runs in your browser — your files and data never leave your device.
+              No sign-up, no paywalls, no limits. New tools added regularly.
+            </p>
+          </div>
         )}
 
       </section>

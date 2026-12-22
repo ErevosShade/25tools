@@ -28,6 +28,32 @@
   --radius-xl:         1rem;
 }
 
+.dark {
+  --color-white:         #0A0A0A;
+  --color-black:         #FAFAFA;
+  --color-surface:       #141414;
+  --color-surface-hover: #1C1C1C;
+  --color-border:        #262626;
+  --color-border-strong: #3A3A3A;
+  --color-muted:         #A1A1AA;
+  --color-muted-light:   #71717A;
+  --background:          #0A0A0A;
+  --foreground:          #FAFAFA;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.dark textarea,
+html.dark select {
+  background-color: #141414 !important;
+  color: #FAFAFA !important;
+  border-color: #2E2E2E !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #71717A !important;
+}
+
 /* ─── Base Reset & Defaults ─────────────────────────────────── */
 @layer base {
   *,
