@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { TOOLS }    from "@/lib/tools";
 import { BASE_URL } from "@/lib/constants";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
     url:             `${BASE_URL}/tools/${tool.slug}`,
