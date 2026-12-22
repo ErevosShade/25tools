@@ -96,14 +96,14 @@ export function ToolPageWrapper({
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-1.5 list-none p-0 m-0 flex-wrap">
             <li>
-              <Link href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
+              <Link prefetch={false} href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
                 Tools
               </Link>
             </li>
             <li aria-hidden="true"><span className="text-[13px] text-[#D0D0D0] leading-none select-none">›</span></li>
             <li>
               {/* Category now links to category landing page */}
-              <Link
+              <Link prefetch={false}
                 href={categoryHref}
                 className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none"
               >
@@ -235,7 +235,7 @@ export function ToolPageWrapper({
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {relatedTools.slice(0, 3).map((tool) => (
-                <Link
+                <Link prefetch={false}
                   key={tool.slug}
                   href={`/tools/${tool.slug}`}
                   // Descriptive keyword-rich anchor text for SEO
@@ -266,7 +266,7 @@ export function ToolPageWrapper({
 
         {/* ══ 7. Bottom "More tools" link ═══════════════════════ */}
         <div className="flex items-center justify-center pt-2 border-t border-[#E5E5E5]">
-          <Link
+          <Link prefetch={false}
             href="/tools"
             className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none"
           >

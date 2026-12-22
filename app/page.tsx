@@ -36,7 +36,7 @@ function ToolIcon({ category }: { category: string }) {
 
 function ToolCard({ tool, large = false }: { tool: typeof TOOLS[0]; large?: boolean }) {
   return (
-    <Link
+    <Link prefetch={false}
       href={`/tools/${tool.slug}`}
       aria-label={`Open ${tool.name} — free online tool to ${tool.desc.toLowerCase()}`}
       className={cn(
@@ -201,7 +201,7 @@ export default function HomePage() {
               <p className="text-[11px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none m-0">
                 Popular
               </p>
-              <Link
+              <Link prefetch={false}
                 href="/tools"
                 className="text-[12px] font-[500] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-150 leading-none"
               >
@@ -300,7 +300,7 @@ export default function HomePage() {
                       <ul className="flex flex-col gap-1 list-none p-0 m-0 flex-1">
                         {topFour.map((tool) => (
                           <li key={tool.slug}>
-                            <Link
+                            <Link prefetch={false}
                               href={`/tools/${tool.slug}`}
                               className="group/row flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-[13px] text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
                             >
@@ -358,7 +358,7 @@ export default function HomePage() {
                       <ul className="flex flex-col gap-1 list-none p-0 m-0 flex-1">
                         {topFour.map((tool) => (
                           <li key={tool.slug}>
-                            <Link
+                            <Link prefetch={false}
                               href={`/tools/${tool.slug}`}
                               className="group/row flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 md:px-2 md:py-1.5 text-[13px] md:text-[12.5px] text-[#0A0A0A] hover:bg-neutral-500/10 transition-colors"
                             >
@@ -533,7 +533,7 @@ export default function HomePage() {
             <p className="text-[15px] font-[500] text-[#0A0A0A] m-0 tracking-[-0.01em]">Have a tool suggestion?</p>
             <p className="text-[13px] font-[400] text-[#6B6B6B] m-0">Always looking to add tools people actually need.</p>
           </div>
-          <Link
+          <Link prefetch={false}
             href="/about"
             className={cn(
               "inline-flex items-center justify-center shrink-0 h-9 px-5 rounded-full",

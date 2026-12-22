@@ -33,7 +33,7 @@ export function Navbar() {
         <div className="mx-auto max-w-6xl px-5 h-14 flex items-center justify-between gap-6">
 
           {/* ── Logo ── */}
-          <Link
+          <Link prefetch={false}
             href="/"
             className="flex items-center gap-2 shrink-0 group"
             aria-label="GriffinKit — home"
@@ -49,7 +49,7 @@ export function Navbar() {
             {NAV_LINKS.map(({ label, href }) => {
               const isActive = pathname === href || pathname.startsWith(href + "/");
               return (
-                <Link
+                <Link prefetch={false}
                   key={href}
                   href={href}
                   className={cn(
@@ -116,7 +116,7 @@ export function Navbar() {
       >
         <nav className="flex flex-col px-5 py-3" aria-label="Mobile navigation">
           {NAV_LINKS.map(({ label, href }) => (
-            <Link
+            <Link prefetch={false}
               key={href}
               href={href}
               className={cn(

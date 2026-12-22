@@ -164,7 +164,7 @@ export function ToolsClient() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 list-none p-0 m-0" aria-label="Tools list">
               {filtered.map((tool) => (
                 <li key={tool.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`/tools/${tool.slug}`}
                     aria-label={`Open ${tool.name} — free online tool to ${tool.desc.toLowerCase()}`}
                     className={cn(

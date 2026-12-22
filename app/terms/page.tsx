@@ -171,13 +171,13 @@ export default function TermsPage() {
 
       {/* ── Footer nav ── */}
       <div className="mt-12 pt-8 border-t border-[#E5E5E5] flex items-center gap-4">
-        <Link
+        <Link prefetch={false}
           href="/privacy"
           className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 underline underline-offset-3 hover:no-underline"
         >
           Privacy Policy →
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/tools"
           className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 underline underline-offset-3 hover:no-underline"
         >

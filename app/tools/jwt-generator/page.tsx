@@ -153,7 +153,7 @@ export default function JwtGeneratorPage() {
               <option value="HS384">HS384</option>
               <option value="HS512">HS512</option>
             </select>
-            <Link
+            <Link prefetch={false}
               href="/tools/jwt-reader"
               className="h-8 px-3 rounded-[7px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] inline-flex items-center transition-colors"
             >

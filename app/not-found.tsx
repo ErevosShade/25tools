@@ -26,14 +26,14 @@ export default function NotFound() {
       </p>
 
       {/* CTA */}
-      <Link
+      <Link prefetch={false}
         href="/tools"
         className="inline-flex items-center justify-center mt-8 h-9 px-5 rounded-full bg-[#0A0A0A] text-white text-[13px] font-[500] leading-none transition-colors duration-100 hover:bg-[#1a1a1a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
       >
         Browse all tools
       </Link>
     
-      <Link
+      <Link prefetch={false}
         href="/"
         className="mt-4 text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 underline underline-offset-2 hover:no-underline"
       >

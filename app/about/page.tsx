@@ -109,7 +109,7 @@ export default function AboutPage() {
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0">
           {TOOLS.map((tool) => (
             <li key={tool.slug}>
-              <Link
+              <Link prefetch={false}
                 href={`/tools/${tool.slug}`}
                 aria-label={`Use ${tool.name} — ${tool.desc}`}
                 className={cn(

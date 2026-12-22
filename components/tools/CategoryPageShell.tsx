@@ -52,7 +52,7 @@ export function CategoryPageShell({
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-1.5 list-none p-0 m-0 flex-wrap">
             <li>
-              <Link href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
+              <Link prefetch={false} href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
                 Tools
               </Link>
             </li>
@@ -77,7 +77,7 @@ export function CategoryPageShell({
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 list-none p-0 m-0" aria-label={`${breadcrumbLabel} tools`}>
           {tools.map((tool) => (
             <li key={tool.slug}>
-              <Link
+              <Link prefetch={false}
                 href={`/tools/${tool.slug}`}
                 aria-label={`Open ${tool.name} — free online tool to ${tool.desc.toLowerCase()}`}
                 className={cn(
@@ -107,7 +107,7 @@ export function CategoryPageShell({
 
         {/* ── Bottom link ── */}
         <div className="flex items-center justify-center pt-4 border-t border-[#E5E5E5]">
-          <Link href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
+          <Link prefetch={false} href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
             View all {`${tools.length}`} free tools →
           </Link>
         </div>

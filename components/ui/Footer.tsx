@@ -61,7 +61,7 @@ export function Footer() {
                         <span className="sr-only">(opens in new tab)</span>
                       </a>
                     ) : (
-                      <Link href={link.href} className={linkClass}>
+                      <Link prefetch={false} href={link.href} className={linkClass}>
                         {link.label}
                       </Link>
                     )}
@@ -76,7 +76,7 @@ export function Footer() {
       <div className="border-t border-[#E5E5E5]">
         <div className="mx-auto max-w-6xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex flex-col items-center sm:items-start gap-1">
-            <Link href="/" className="flex items-center gap-1.5 group">
+            <Link prefetch={false} href="/" className="flex items-center gap-1.5 group">
               <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] group-hover:scale-125 transition-transform duration-150" />
               <span className="text-[13px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.01em]">GriffinKit</span>
             </Link>
