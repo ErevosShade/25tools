@@ -2,6 +2,9 @@ name = "25tools"
 main = "worker/index.ts"
 compatibility_date = "2026-01-01"
 
+[build]
+command = "npm run build"
+
 [assets]
 directory = "./out"
 binding = "ASSETS"
