@@ -216,43 +216,49 @@ export default function JwtReaderPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* LEFT COLUMN: Encoded Token */}
           <div className="min-w-0 flex flex-col border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-col gap-1.5 px-4 py-3 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="flex items-center justify-between gap-2">
                 <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em] whitespace-nowrap">
                   Encoded Token
                 </span>
-                {tokenParts.length === 3 && (
-                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#6B6B6B]">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <CopyIconButton text={input} />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInput("");
+                      setDecoded(null);
+                      setError("");
+                    }}
+                    disabled={!input}
+                    title="Clear token"
+                    className={cn(
+                      "inline-flex items-center gap-1 h-7 px-2 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B]",
+                      "hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer",
+                      "disabled:opacity-40 disabled:cursor-not-allowed"
+                    )}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Clear</span>
+                  </button>
+                </div>
+              </div>
+              {tokenParts.length === 3 && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6B6B6B]">
+                  <span className="inline-flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-rose-500" />
                     Header
-                    <span className="w-2 h-2 rounded-full bg-violet-500 ml-1" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-violet-500" />
                     Payload
-                    <span className="w-2 h-2 rounded-full bg-cyan-600 ml-1" />
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-cyan-600" />
                     Signature
                   </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <CopyIconButton text={input} />
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInput("");
-                    setDecoded(null);
-                    setError("");
-                  }}
-                  disabled={!input}
-                  title="Clear token"
-                  className={cn(
-                    "inline-flex items-center gap-1 h-7 px-2 rounded-[6px] border border-[#E5E5E5] bg-white text-[11px] font-[500] text-[#6B6B6B]",
-                    "hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors cursor-pointer",
-                    "disabled:opacity-40 disabled:cursor-not-allowed"
-                  )}
-                >
-                  <Trash2 className="w-3 h-3" />
-                  <span>Clear</span>
-                </button>
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="flex-1 flex flex-col p-4 gap-3">
