@@ -2,7 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Fuse from "fuse.js";
 import { TOOLS } from "@/lib/tools";
+
+const fuse = new Fuse(TOOLS, {
+  keys: [
+    { name: "name", weight: 0.45 },
+    { name: "slug", weight: 0.25 },
+    { name: "desc", weight: 0.2 },
+    { name: "category", weight: 0.1 },
+  ],
+  threshold: 0.35,
+  ignoreLocation: true,
+});
 
 export function CommandSearch() {
   const [open, setOpen] = useState(false);
@@ -12,14 +24,21 @@ export function CommandSearch() {
   const router = useRouter();
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     if (!q) return TOOLS.slice(0, 10);
+    try {
+      const fuzzy = fuse.search(q).slice(0, 12).map((r) => r.item);
+      if (fuzzy.length > 0) return fuzzy;
+    } catch {
+      // Fall back to substring search below
+    }
+    const lower = q.toLowerCase();
     return TOOLS.filter(
       (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.desc.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q) ||
-        t.slug.toLowerCase().includes(q)
+        t.name.toLowerCase().includes(lower) ||
+        t.desc.toLowerCase().includes(lower) ||
+        t.category.toLowerCase().includes(lower) ||
+        t.slug.toLowerCase().includes(lower)
     ).slice(0, 12);
   }, [query]);
 

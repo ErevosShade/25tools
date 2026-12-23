@@ -43,9 +43,10 @@ function CopyIconButton({ text, label = "Copy" }: { text: string; label?: string
       type="button"
       onClick={handleCopy}
       disabled={!text}
-      title={label}
+      title={copied ? "Copied" : label}
+      aria-label={copied ? "Copied" : label}
       className={cn(
-        "inline-flex items-center gap-1 h-7 px-2 rounded-[6px] border text-[11px] font-[500] leading-none transition-colors duration-100 cursor-pointer",
+        "inline-flex items-center justify-center w-7 h-7 rounded-[6px] border transition-colors duration-100 cursor-pointer",
         "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]",
         "disabled:opacity-40 disabled:cursor-not-allowed",
         copied
@@ -53,14 +54,13 @@ function CopyIconButton({ text, label = "Copy" }: { text: string; label?: string
           : "bg-white border-[#E5E5E5] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
       )}
     >
-      {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-      <span>{copied ? "Copied" : label}</span>
+      {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
     </button>
   );
 }
 
 const SAMPLE_JWT =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.AjE9WUsrgMiXmP7qTwD2ZbklKXRUI5MGB_w9cH2nA-s";
 
 export default function JwtReaderPage() {
   const [input, setInput] = useState(SAMPLE_JWT);
@@ -195,17 +195,17 @@ export default function JwtReaderPage() {
           <p className="text-[13px] text-[#6B6B6B] m-0">
             Paste a JWT below that you&apos;d like to decode, validate, and verify.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => handleChange(SAMPLE_JWT)}
-              className="h-8 px-3 rounded-[7px] border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] font-[500] text-[#0A0A0A] hover:bg-[#F0F0F0] transition-colors cursor-pointer"
+              className="h-8 px-3 rounded-[7px] border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-200 dark:hover:bg-sky-900/60 text-[12px] font-[500] transition-colors cursor-pointer whitespace-nowrap"
             >
               Generate example
             </button>
             <Link prefetch={false}
               href="/tools/jwt-generator"
-              className="h-8 px-3 rounded-[7px] border border-[#E5E5E5] bg-white text-[12px] font-[500] text-[#6B6B6B] hover:border-[#0A0A0A] hover:text-[#0A0A0A] inline-flex items-center transition-colors"
+              className="h-8 px-3 rounded-[7px] border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/50 dark:text-emerald-200 dark:hover:bg-emerald-900/60 text-[12px] font-[500] inline-flex items-center transition-colors whitespace-nowrap"
             >
               JWT Encoder →
             </Link>
@@ -215,14 +215,14 @@ export default function JwtReaderPage() {
         {/* Main 2-Column Split Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* LEFT COLUMN: Encoded Token */}
-          <div className="flex flex-col border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5] bg-[#FAFAFA]">
-              <div className="flex items-center gap-2">
-                <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em]">
+          <div className="min-w-0 flex flex-col border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[#E5E5E5] bg-[#FAFAFA]">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-[12px] font-[600] text-[#0A0A0A] uppercase tracking-[0.04em] whitespace-nowrap">
                   Encoded Token
                 </span>
                 {tokenParts.length === 3 && (
-                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#6B6B6B] ml-2">
+                  <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-[#6B6B6B]">
                     <span className="w-2 h-2 rounded-full bg-rose-500" />
                     Header
                     <span className="w-2 h-2 rounded-full bg-violet-500 ml-1" />
@@ -232,7 +232,7 @@ export default function JwtReaderPage() {
                   </span>
                 )}
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <CopyIconButton text={input} />
                 <button
                   type="button"
@@ -333,7 +333,7 @@ export default function JwtReaderPage() {
           </div>
 
           {/* RIGHT COLUMN: Decoded Header, Payload & Signature Verification */}
-          <div className="flex flex-col gap-4">
+          <div className="min-w-0 flex flex-col gap-4">
             {/* Decoded Header */}
             <div className="border border-[#E5E5E5] rounded-[12px] bg-white overflow-hidden">
               <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E5E5E5] bg-[#FAFAFA]">
@@ -346,8 +346,10 @@ export default function JwtReaderPage() {
                       type="button"
                       onClick={() => setHeaderTab("json")}
                       className={cn(
-                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
-                        headerTab === "json" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap",
+                        headerTab === "json"
+                          ? "bg-violet-100 text-violet-900 dark:bg-violet-900/70 dark:text-violet-100"
+                          : "text-[#6B6B6B] hover:text-[#0A0A0A]"
                       )}
                     >
                       JSON
@@ -356,23 +358,29 @@ export default function JwtReaderPage() {
                       type="button"
                       onClick={() => setHeaderTab("claims")}
                       className={cn(
-                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
-                        headerTab === "claims" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap",
+                        headerTab === "claims"
+                          ? "bg-violet-100 text-violet-900 dark:bg-violet-900/70 dark:text-violet-100"
+                          : "text-[#6B6B6B] hover:text-[#0A0A0A]"
                       )}
                     >
                       Claims
                     </button>
                   </div>
                 </div>
-                <CopyIconButton text={decoded ? JSON.stringify(decoded.header, null, 2) : ""} />
               </div>
               <div className="p-4">
                 {!decoded ? (
                   <p className="text-[12px] text-[#9B9B9B] m-0 font-mono">No valid header decoded.</p>
                 ) : headerTab === "json" ? (
-                  <pre className="text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
-                    {JSON.stringify(decoded.header, null, 2)}
-                  </pre>
+                  <div className="relative">
+                    <div className="absolute top-1 right-1">
+                      <CopyIconButton text={JSON.stringify(decoded.header, null, 2)} label="Copy header JSON" />
+                    </div>
+                    <pre className="pr-10 text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
+                      {JSON.stringify(decoded.header, null, 2)}
+                    </pre>
+                  </div>
                 ) : (
                   <div className="flex flex-col divide-y divide-[#F0F0F0]">
                     {Object.entries(decoded.header).map(([k, v]) => (
@@ -398,8 +406,10 @@ export default function JwtReaderPage() {
                       type="button"
                       onClick={() => setPayloadTab("json")}
                       className={cn(
-                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
-                        payloadTab === "json" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap",
+                        payloadTab === "json"
+                          ? "bg-violet-100 text-violet-900 dark:bg-violet-900/70 dark:text-violet-100"
+                          : "text-[#6B6B6B] hover:text-[#0A0A0A]"
                       )}
                     >
                       JSON
@@ -408,23 +418,29 @@ export default function JwtReaderPage() {
                       type="button"
                       onClick={() => setPayloadTab("claims")}
                       className={cn(
-                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer",
-                        payloadTab === "claims" ? "bg-[#0A0A0A] text-white" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                        "px-2 py-0.5 text-[11px] font-[500] rounded-[4px] transition-colors cursor-pointer whitespace-nowrap",
+                        payloadTab === "claims"
+                          ? "bg-violet-100 text-violet-900 dark:bg-violet-900/70 dark:text-violet-100"
+                          : "text-[#6B6B6B] hover:text-[#0A0A0A]"
                       )}
                     >
                       Claims Breakdown
                     </button>
                   </div>
                 </div>
-                <CopyIconButton text={decoded ? JSON.stringify(decoded.payload, null, 2) : ""} />
               </div>
               <div className="p-4">
                 {!decoded ? (
                   <p className="text-[12px] text-[#9B9B9B] m-0 font-mono">No valid payload decoded.</p>
                 ) : payloadTab === "json" ? (
-                  <pre className="text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
-                    {JSON.stringify(decoded.payload, null, 2)}
-                  </pre>
+                  <div className="relative">
+                    <div className="absolute top-1 right-1">
+                      <CopyIconButton text={JSON.stringify(decoded.payload, null, 2)} label="Copy payload JSON" />
+                    </div>
+                    <pre className="pr-10 text-[12px] font-mono text-[#0A0A0A] leading-relaxed overflow-x-auto whitespace-pre-wrap break-all m-0">
+                      {JSON.stringify(decoded.payload, null, 2)}
+                    </pre>
+                  </div>
                 ) : (
                   <div className="flex flex-col divide-y divide-[#F0F0F0]">
                     {Object.entries(decoded.payload).map(([key, val]) => {
