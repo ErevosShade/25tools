@@ -243,22 +243,6 @@ export default function JwtReaderPage() {
                   </button>
                 </div>
               </div>
-              {tokenParts.length === 3 && (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6B6B6B]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-rose-500" />
-                    Header
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-violet-500" />
-                    Payload
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-cyan-600" />
-                    Signature
-                  </span>
-                </div>
-              )}
             </div>
 
             <div className="flex-1 flex flex-col p-4 gap-3">
@@ -278,13 +262,29 @@ export default function JwtReaderPage() {
 
               {/* Color-coded segment preview when valid */}
               {decoded && tokenParts.length === 3 && (
-                <div className="p-3 rounded-[8px] bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11.5px] break-all leading-relaxed">
-                  <span className="text-rose-600">{tokenParts[0]}</span>
-                  <span className="text-[#9B9B9B]">.</span>
-                  <span className="text-violet-600">{tokenParts[1]}</span>
-                  <span className="text-[#9B9B9B]">.</span>
-                  <span className="text-cyan-700">{tokenParts[2]}</span>
-                </div>
+                <>
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[#6B6B6B] pt-1">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-rose-500" />
+                      Header
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-violet-500" />
+                      Payload
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-cyan-600" />
+                      Signature
+                    </span>
+                  </div>
+                  <div className="p-3 rounded-[8px] bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11.5px] break-all leading-relaxed">
+                    <span className="text-rose-600">{tokenParts[0]}</span>
+                    <span className="text-[#9B9B9B]">.</span>
+                    <span className="text-violet-600">{tokenParts[1]}</span>
+                    <span className="text-[#9B9B9B]">.</span>
+                    <span className="text-cyan-700">{tokenParts[2]}</span>
+                  </div>
+                </>
               )}
 
               {error && (
