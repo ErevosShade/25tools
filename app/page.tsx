@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from "react";
+import Fuse from "fuse.js";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { TOOLS, TOOL_CATEGORIES, CATEGORY_COUNTS, filterTools, type ToolCategory } from "@/lib/tools";
@@ -93,10 +94,27 @@ export default function HomePage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const filtered = useMemo(
-    () => filterTools(TOOLS, activeTab, query),
-    [activeTab, query]
-  );
+  const filtered = useMemo(() => {
+    const q = query.trim();
+    if (!q) return filterTools(TOOLS, activeTab, "");
+    try {
+      const fuse = new Fuse(filterTools(TOOLS, activeTab, ""), {
+        keys: [
+          { name: "name", weight: 0.45 },
+          { name: "slug", weight: 0.25 },
+          { name: "desc", weight: 0.2 },
+          { name: "category", weight: 0.1 },
+        ],
+        threshold: 0.35,
+        ignoreLocation: true,
+      });
+      const fuzzy = fuse.search(q).map((r) => r.item);
+      if (fuzzy.length > 0) return fuzzy;
+    } catch {
+      // Fall back to substring search below
+    }
+    return filterTools(TOOLS, activeTab, query);
+  }, [activeTab, query]);
 
   const popularTools = POPULAR_SLUGS
     .map((slug) => TOOLS.find((t) => t.slug === slug))
