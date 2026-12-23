@@ -145,7 +145,7 @@ export function ToolPageWrapper({
               aria-controls="how-it-works-body"
               className={cn(
                 "w-full flex items-center justify-between gap-3 px-5 py-4 text-left",
-                "transition-colors duration-100 hover:bg-[#F5F5F5]",
+                "transition-colors duration-100 hover:bg-[#F5F5F5] dark:hover:bg-[#1A1A1A]",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]",
                 howItWorksOpen && "border-b border-[#E5E5E5]"
               )}
@@ -201,7 +201,7 @@ export function ToolPageWrapper({
                       aria-controls={`faq-answer-${index}`}
                       className={cn(
                         "w-full flex items-center justify-between gap-4 px-5 py-4 text-left",
-                        "transition-colors duration-100 hover:bg-[#F5F5F5]",
+                        "transition-colors duration-100 hover:bg-[#F5F5F5] dark:hover:bg-[#1A1A1A]",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0A0A0A]"
                       )}
                     >
