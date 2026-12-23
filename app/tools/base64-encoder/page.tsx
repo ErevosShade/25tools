@@ -6,21 +6,70 @@ import { cn } from "@/lib/utils";
 
 
 type Tab = "encode" | "decode";
+type Charset = "utf-8" | "iso-8859-1" | "windows-1252" | "ascii";
+
+const CHARSETS: { value: Charset; label: string }[] = [
+  { value: "utf-8", label: "UTF-8 (Default)" },
+  { value: "iso-8859-1", label: "ISO-8859-1 (Latin-1)" },
+  { value: "windows-1252", label: "Windows-1252" },
+  { value: "ascii", label: "ASCII" },
+];
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  return btoa(binary);
+}
+
+function base64ToBytes(b64: string): Uint8Array {
+  const binary = atob(b64.trim());
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
 
 export default function Base64EncoderPage() {
-  const [tab,    setTab]    = useState<Tab>("encode");
-  const [input,  setInput]  = useState("");
-  const [copied, setCopied] = useState(false);
+  const [tab,     setTab]     = useState<Tab>("encode");
+  const [charset, setCharset] = useState<Charset>("utf-8");
+  const [input,   setInput]   = useState("");
+  const [copied,  setCopied]  = useState(false);
 
   const output = useCallback((): { value: string; error: string } => {
     if (!input.trim()) return { value: "", error: "" };
     try {
-      if (tab === "encode") return { value: btoa(unescape(encodeURIComponent(input))), error: "" };
-      return { value: decodeURIComponent(escape(atob(input))), error: "" };
+      if (tab === "encode") {
+        if (charset === "utf-8") {
+          return { value: bytesToBase64(new TextEncoder().encode(input)), error: "" };
+        }
+        const maxCode = charset === "ascii" ? 127 : 255;
+        const bytes = new Uint8Array(input.length);
+        for (let i = 0; i < input.length; i++) {
+          const code = input.charCodeAt(i);
+          if (code > maxCode) {
+            return { value: "", error: `Character "${input[i]}" is not valid in ${charset.toUpperCase()}.` };
+          }
+          bytes[i] = code;
+        }
+        return { value: bytesToBase64(bytes), error: "" };
+      }
+
+      const bytes = base64ToBytes(input);
+      const decoded = new TextDecoder(charset, { fatal: true }).decode(bytes);
+      return { value: decoded, error: "" };
     } catch {
-      return { value: "", error: tab === "decode" ? "Invalid Base64 string." : "Encoding failed." };
+      return {
+        value: "",
+        error:
+          tab === "decode"
+            ? `Invalid Base64 string or incompatible with ${charset.toUpperCase()}.`
+            : "Encoding failed.",
+      };
     }
-  }, [input, tab]);
+  }, [input, tab, charset]);
 
   const { value: outputValue, error } = output();
 
@@ -70,24 +119,44 @@ export default function Base64EncoderPage() {
     >
       <div className="flex flex-col gap-5">
 
-        {/* Tabs */}
-        <div className="flex gap-1 p-1 bg-[#F5F5F5] rounded-[8px] w-fit">
-          {(["encode","decode"] as Tab[]).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => handleTabChange(t)}
-              className={cn(
-                "px-4 h-7 rounded-[6px] text-[13px] font-[500] leading-none capitalize transition-colors duration-100",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-1",
-                tab === t
-                  ? "bg-white text-[#0A0A0A] shadow-sm"
-                  : "text-[#6B6B6B] hover:text-[#0A0A0A]"
-              )}
+        {/* Tabs + Charset */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex gap-1 p-1 bg-[#F5F5F5] rounded-[8px] w-fit">
+            {(["encode","decode"] as Tab[]).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => handleTabChange(t)}
+                className={cn(
+                  "px-4 h-7 rounded-[6px] text-[13px] font-[500] leading-none capitalize transition-colors duration-100",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-1",
+                  tab === t
+                    ? "bg-white text-[#0A0A0A] shadow-sm"
+                    : "text-[#6B6B6B] hover:text-[#0A0A0A]"
+                )}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label htmlFor="base64-charset" className="text-[12px] font-[500] text-[#6B6B6B]">
+              Charset:
+            </label>
+            <select
+              id="base64-charset"
+              value={charset}
+              onChange={(e) => setCharset(e.target.value as Charset)}
+              className="h-8 px-2.5 text-[12px] font-[500] bg-white text-[#0A0A0A] border border-[#E5E5E5] rounded-[6px] focus:outline-none focus:border-[#0A0A0A]"
             >
-              {t}
-            </button>
-          ))}
+              {CHARSETS.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         {/* Input */}

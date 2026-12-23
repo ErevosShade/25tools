@@ -33,7 +33,7 @@ export function CategoryPageShell({
     "@type":    "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home",  item: BASE_URL },
-      { "@type": "ListItem", position: 2, name: "Tools", item: `${BASE_URL}/tools` },
+      { "@type": "ListItem", position: 2, name: "Free Tools", item: `${BASE_URL}/tools` },
       { "@type": "ListItem", position: 3, name: breadcrumbLabel, item: `${BASE_URL}/tools/${breadcrumbSlug}` },
     ],
   };
@@ -53,7 +53,7 @@ export function CategoryPageShell({
           <ol className="flex items-center gap-1.5 list-none p-0 m-0 flex-wrap">
             <li>
               <Link prefetch={false} href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
-                Tools
+                Free Tools
               </Link>
             </li>
             <li aria-hidden="true"><span className="text-[13px] text-[#D0D0D0] select-none">›</span></li>

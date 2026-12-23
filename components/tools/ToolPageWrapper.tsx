@@ -64,13 +64,17 @@ export function ToolPageWrapper({
 
   const softwareSchema  = toolData ? jsonLd(toolData) : null;
 
+  const categoryHref = CATEGORY_ROUTES[category] ?? "/tools";
+  const categoryLabel = `${category} Tools`;
+
   const breadcrumbSchema = toolData ? {
     "@context": "https://schema.org",
     "@type":    "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home",  item: BASE_URL },
-      { "@type": "ListItem", position: 2, name: "Tools", item: `${BASE_URL}/tools` },
-      { "@type": "ListItem", position: 3, name: toolData.name, item: `${BASE_URL}/tools/${toolData.slug}` },
+      { "@type": "ListItem", position: 1, name: "Home",       item: BASE_URL },
+      { "@type": "ListItem", position: 2, name: "Free Tools", item: `${BASE_URL}/tools` },
+      { "@type": "ListItem", position: 3, name: categoryLabel, item: `${BASE_URL}${categoryHref}` },
+      { "@type": "ListItem", position: 4, name: toolData.name, item: `${BASE_URL}/tools/${toolData.slug}` },
     ],
   } : null;
 
@@ -84,11 +88,15 @@ export function ToolPageWrapper({
     })),
   } : null;
 
-  const categoryHref = CATEGORY_ROUTES[category] ?? "/tools";
-  const categoryLabel = `${category} Tools`;
-
   return (
     <>
+      {breadcrumbSchema && toolData && (
+        <script
+          id={`json-ld-breadcrumb-${toolData.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+      )}
 
       <div className="mx-auto max-w-3xl px-5 py-10 flex flex-col gap-8">
 
@@ -97,7 +105,7 @@ export function ToolPageWrapper({
           <ol className="flex items-center gap-1.5 list-none p-0 m-0 flex-wrap">
             <li>
               <Link prefetch={false} href="/tools" className="text-[13px] font-[400] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors duration-100 leading-none">
-                Tools
+                Free Tools
               </Link>
             </li>
             <li aria-hidden="true"><span className="text-[13px] text-[#D0D0D0] leading-none select-none">›</span></li>
