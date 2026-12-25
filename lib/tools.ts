@@ -559,9 +559,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Slug Generator", slug: "slug-generator", category: "Text & Writing",
     desc: "Convert titles into clean URL-friendly slugs", free: true,
-    metaTitle: "URL Slug Generator Online Free | GriffinKit",
-    metaDescription: "Convert any title or phrase into a clean, SEO-friendly URL slug with custom separators. — GriffinKit",
-    keywords: ["slug generator","url slug","seo slug maker"],
+    metaTitle: "URL Slug Generator Online — Clean SEO Slugs",
+    metaDescription: "Convert any title, heading, or phrase into a clean, SEO-friendly URL slug with custom separators. 100% free, instant, and runs in your browser.",
+    keywords: ["slug generator","url slug generator","seo slug maker","url slug online","clean url converter"],
     faqs: [
       { question: "Does it handle accents and special characters?", answer: "Yes, accents are normalized and special characters stripped." },
     ],
@@ -714,9 +714,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Timestamp Converter", slug: "timestamp-converter", category: "Date, Time & Math",
     desc: "Convert Unix timestamps to human readable dates", free: true,
-    metaTitle: "Timestamp Converter Online Free — Unix to Date | GriffinKit",
-    metaDescription: "Convert Unix timestamps to dates and back instantly. Free epoch time converter — no sign-up, runs in your browser. — GriffinKit",
-    keywords: ["GriffinKit timestamp converter","unix timestamp converter","epoch time converter"],
+    metaTitle: "Unix Timestamp & Milliseconds to Date Converter",
+    metaDescription: "Convert Unix timestamps and milliseconds to human-readable dates (UTC & local) and back instantly. Free epoch time converter in your browser.",
+    keywords: ["unix timestamp converter","milliseconds to date online","epoch time converter","timestamp to date"],
     faqs: [
       { question: "Does this support milliseconds?", answer: "Yes, seconds and milliseconds are both supported." },
     ],
@@ -754,9 +754,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Aspect Ratio Calculator", slug: "aspect-ratio-calculator", category: "Date, Time & Math",
     desc: "Calculate and scale 16:9, 4:3 & custom ratios", free: true,
-    metaTitle: "Aspect Ratio Calculator Online Free | GriffinKit",
-    metaDescription: "Simplify aspect ratios and calculate proportional width or height for images and video. — GriffinKit",
-    keywords: ["aspect ratio calculator","16:9 calculator","image ratio"],
+    metaTitle: "Aspect Ratio Calculator — Resize & Scale 16:9",
+    metaDescription: "Simplify aspect ratios and calculate proportional width or height (like 1080x608, 1920x1080, 16:9, 4:3) for images and video in your browser.",
+    keywords: ["aspect ratio calculator","16:9 calculator","image ratio calculator","video resolution scaler","1080x608 aspect ratio"],
     faqs: [
       { question: "Are common presets included?", answer: "Yes: 16:9, 4:3, 1:1, 9:16, 21:9, and 3:2." },
     ],
@@ -804,9 +804,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Chmod Calculator", slug: "chmod-calculator", category: "Developer",
     desc: "Calculate Linux file permissions (octal & symbolic)", free: true,
-    metaTitle: "Linux Chmod Calculator — Instant Octal & Symbolic Permissions | GriffinKit",
-    metaDescription: "Calculate chmod 755, 644, and symbolic permissions visually in seconds. Free, 100% client-side. — GriffinKit",
-    keywords: ["chmod calculator","linux permissions","chmod 755"],
+    metaTitle: "Linux Chmod & Permissions Calculator Online",
+    metaDescription: "Calculate Linux file permissions and rights (chmod 755, 644, octal & symbolic) visually in seconds. Free, private, and 100% client-side.",
+    keywords: ["chmod calculator","linux permissions calculator","linux rights calculator","chmod 755","octal permissions"],
     faqs: [{ question: "Does it show both octal and symbolic?", answer: "Yes, both update live as you toggle checkboxes." }],
   },
   {
@@ -964,9 +964,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Word Frequency Counter", slug: "word-frequency-counter", category: "Text & Writing",
     desc: "Analyze word & keyword density in any text", free: true,
-    metaTitle: "Word Frequency & Keyword Density Counter | GriffinKit",
-    metaDescription: "Find the most used words and keyword density percentages in your text locally. — GriffinKit",
-    keywords: ["word frequency counter","keyword density","most used words"],
+    metaTitle: "Keyword & Word Frequency Counter Online",
+    metaDescription: "Count word and keyword frequency and check keyword density percentages in any text instantly. Free, private, and runs 100% in your browser.",
+    keywords: ["keyword frequency counter","word frequency counter","keyword density checker","most used words"],
     faqs: [{ question: "Can I ignore common stop words?", answer: "Yes, toggle stop-word filtering on or off." }],
   },
   {
@@ -988,9 +988,9 @@ export const TOOLS: Tool[] = [
   {
     name: "Speed Converter", slug: "speed-converter", category: "Converter & Data",
     desc: "Convert MPH, KPH, m/s, Knots & Mach", free: true,
-    metaTitle: "Speed Converter — MPH, KPH, m/s, Knots & Mach | GriffinKit",
-    metaDescription: "Convert speeds between miles per hour, kilometers per hour, meters per second, knots, and Mach. — GriffinKit",
-    keywords: ["speed converter","mph to kph","knots to mph"],
+    metaTitle: "Speed Converter — MPH, KPH, Knots & Mach",
+    metaDescription: "Convert speeds between MPH, KPH (km/h), m/s, knots, and Mach instantly. Free online speed unit converter — accurate and 100% client-side.",
+    keywords: ["speed converter","mph to kph","knots to mph","kph to mph","mach converter"],
     faqs: [{ question: "Which speed units are supported?", answer: "MPH, KPH, m/s, Knots, ft/s, and Mach." }],
   },
   {
@@ -1048,6 +1048,38 @@ export const TOOLS: Tool[] = [
     metaDescription: "Free online integral calculator — compute symbolic antiderivatives and definite integrals with step-by-step rules locally in your browser. — GriffinKit",
     keywords: ["integral calculator","integration calculator","definite integral"],
     faqs: [{ question: "Does it compute definite integrals?", answer: "Yes, enter lower and upper bounds to compute the definite integral numerically." }],
+  },
+  {
+    name: "Coin Flip", slug: "coin-flip", category: "Date, Time & Math",
+    desc: "Flip a virtual 3D coin online for Heads or Tails", free: true,
+    metaTitle: "Coin Flip Online — Virtual Heads or Tails",
+    metaDescription: "Flip a virtual 3D coin online for instant Heads or Tails decisions with live session stats. 100% free, fair, and runs in your browser.",
+    keywords: ["coin flip online","flip a coin","virtual coin toss","heads or tails"],
+    faqs: [{ question: "Is the virtual coin flip fair?", answer: "Yes, each flip uses a uniform 50/50 random generator in your browser." }],
+  },
+  {
+    name: "Dice Roller", slug: "dice-roller", category: "Date, Time & Math",
+    desc: "Roll virtual D4, D6, D8, D10, D12 & D20 dice", free: true,
+    metaTitle: "Online Dice Roller — Roll D4 to D20 Dice",
+    metaDescription: "Roll virtual D4, D6, D8, D10, D12, and D20 dice online with instant totals and multi-dice support. Free, fast, and runs in your browser.",
+    keywords: ["dice roller online","roll dice","d20 roller","virtual dice"],
+    faqs: [{ question: "Which dice types are supported?", answer: "You can roll D4, D6, D8, D10, D12, and D20 dice, singly or in multiples." }],
+  },
+  {
+    name: "List Randomizer", slug: "list-randomizer", category: "Date, Time & Math",
+    desc: "Shuffle a list or pick a random winner online", free: true,
+    metaTitle: "List Randomizer & Random Name Picker",
+    metaDescription: "Shuffle any list or pick a random winner online with duplicate removal and custom formatting. Free, instant, and runs 100% in your browser.",
+    keywords: ["list randomizer","random name picker","shuffle list online","random winner generator"],
+    faqs: [{ question: "Can I remove duplicate entries before picking?", answer: "Yes, toggle duplicate removal to ensure every entry has an equal chance." }],
+  },
+  {
+    name: "Random Number Generator", slug: "random-number-generator", category: "Date, Time & Math",
+    desc: "Generate random numbers within any range", free: true,
+    metaTitle: "Random Number Generator — Custom Min & Max",
+    metaDescription: "Generate random numbers within any custom min/max range with roll history. Free online RNG tool — instant, private, and runs in your browser.",
+    keywords: ["random number generator","rng online","random integer generator","number picker"],
+    faqs: [{ question: "Can I set negative or custom ranges?", answer: "Yes, enter any integer minimum and maximum values to generate a number in that range." }],
   },
 ];
 
