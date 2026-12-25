@@ -2,6 +2,7 @@
 
 import { useState }  from "react";
 import Link          from "next/link";
+import { usePathname } from "next/navigation";
 import { Badge }     from "@/components/ui/Badge";
 import { cn }        from "@/lib/utils";
 import { jsonLd }    from "@/lib/jsonLd";
@@ -66,7 +67,11 @@ export function ToolPageWrapper({
   const [howItWorksOpen, setHowItWorksOpen] = useState(false);
   const [openFaqIndex,   setOpenFaqIndex]   = useState<number | null>(null);
 
-  const toolData = TOOLS.find((t) => t.name.toLowerCase() === toolName.toLowerCase());
+  const pathname = usePathname();
+  const slugFromPath = pathname?.split("/").filter(Boolean).pop();
+  const toolData =
+    TOOLS.find((t) => t.slug === slugFromPath) ??
+    TOOLS.find((t) => t.name.toLowerCase() === toolName.toLowerCase());
 
   const softwareSchema  = toolData ? jsonLd(toolData) : null;
 
