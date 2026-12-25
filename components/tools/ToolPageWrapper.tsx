@@ -10,11 +10,17 @@ import { BASE_URL } from "@/lib/constants";
 
 // ─── Category → landing page map ─────────────────────────────
 const CATEGORY_ROUTES: Record<string, string> = {
-  Developer: "/tools/developer",
-  PDF:       "/tools/pdf",
-  Image:     "/tools/image",
-  Text:      "/tools/text",
-  Converter: "/tools/text", // fallback
+  Developer:           "/tools/developer",
+  "Security & Crypto": "/tools/developer",
+  PDF:                 "/tools/pdf",
+  Image:               "/tools/image",
+  "Image & Design":    "/tools/image",
+  Text:                "/tools/text",
+  "Text & Writing":    "/tools/text",
+  Converter:           "/tools/text",
+  "Converter & Data":  "/tools",
+  "Date, Time & Math": "/tools",
+  "Math & Numbers":    "/tools",
 };
 
 interface RelatedTool {
@@ -95,6 +101,20 @@ export function ToolPageWrapper({
           id={`json-ld-breadcrumb-${toolData.slug}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+      )}
+      {softwareSchema && toolData && (
+        <script
+          id={`json-ld-software-${toolData.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+      )}
+      {faqSchema && toolData && (
+        <script
+          id={`json-ld-faq-${toolData.slug}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
 
