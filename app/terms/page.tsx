@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:       "Terms of Use | GriffinKit",
-  description: "Terms of use for griffinkit.tech — free tools provided as-is, no warranty.",
+  title:       "Terms of Use",
+  description: "Terms of use for griffinkit.tech — 100+ free online developer and creator tools provided as-is with no sign-up or warranty.",
+  alternates: { canonical: "https://griffinkit.tech/terms" },
 };
 
 export default function TermsPage() {

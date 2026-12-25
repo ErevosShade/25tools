@@ -6,13 +6,13 @@ import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title:       "About | GriffinKit",
-  description: "GriffinKit is a free collection of developer and productivity tools. No sign-up, no paywalls, no ads. Just tools that work.",
+  title:       "About",
+  description: "GriffinKit is a free collection of 100+ developer and productivity tools. No sign-up, no paywalls, no ads — just fast, client-side tools that work.",
   alternates: { canonical: `${BASE_URL}/about` },
 };
 
 const FEATURES = [
-  { title: "70 free tools",        desc: "Developer and productivity tools all in one place." },
+  { title: "100+ free tools",      desc: "Developer and productivity tools all in one place." },
   { title: "No sign-up ever",      desc: "Just open a tool and use it immediately."           },
   { title: "Runs in your browser", desc: "Most tools process your data client-side only."     },
   { title: "No file size limits",  desc: "Image and PDF tools run locally with no restrictions." },

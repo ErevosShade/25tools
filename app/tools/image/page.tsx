@@ -4,15 +4,16 @@ import { BASE_URL } from "@/lib/constants";
 import { CategoryPageShell } from "@/components/tools/CategoryPageShell";
 
 export const metadata: Metadata = {
-  title:       "Free Online Image Tools — GriffinKit | No Sign-up",
-  description: "Free image tools online. Compress images, convert to Base64, generate QR codes and more. No sign-up, no file size limit, runs directly in your browser.",
+  title:       "Free Online Image & Design Tools",
+  description: "Free online image and design tools: compress images, resize aspect ratios, convert to Base64, generate QR codes & more. Private, client-side, no sign-up.",
   keywords:    ["free online image tools","image tools online free","image compressor online free","online image editor free","GriffinKit image tools"],
   alternates:  { canonical: `${BASE_URL}/tools/image` },
   openGraph: {
-    title:       "Free Online Image Tools — GriffinKit",
+    title:       "Free Online Image & Design Tools | GriffinKit",
     description: "Free image tools online. No sign-up, no file size limit, runs in your browser.",
     url:         `${BASE_URL}/tools/image`,
     siteName:    "GriffinKit",
+    images:      [{ url: "/og-image.png", width: 1200, height: 630, alt: "Free Online Image Tools — GriffinKit" }],
   },
 };
 

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title:       "Privacy Policy | GriffinKit",
-  description: "Privacy policy for griffinkit.tech — we collect no personal data and require no accounts.",
+  title:       "Privacy Policy",
+  description: "Privacy policy for griffinkit.tech — we collect no personal data, require no accounts, and process your files directly in your browser.",
+  alternates: { canonical: "https://griffinkit.tech/privacy" },
 };
 
 export default function PrivacyPage() {

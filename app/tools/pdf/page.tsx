@@ -4,15 +4,16 @@ import { CategoryPageShell } from "@/components/tools/CategoryPageShell";
 import { BASE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title:       "Free Online PDF Tools — GriffinKit | No Sign-up",
-  description: "4 free PDF tools online. Merge PDFs, remove pages with PageTrim, convert images to PDF and Word to PDF. No sign-up, no file size limit, runs in browser.",
+  title:       "Free Online PDF Tools",
+  description: "Free online PDF tools with no file size limits. Merge PDFs, remove pages, convert images to PDF, and turn Word docs into PDFs right in your browser.",
   keywords:    ["free online pdf tools","pdf tools online free","pdf editor online free","online pdf tools no sign up","GriffinKit pdf tools"],
   alternates:  { canonical: `${BASE_URL}/tools/pdf` },
   openGraph: {
-    title:       "Free Online PDF Tools — GriffinKit",
-    description: "4 free PDF tools online. No sign-up, no file size limit, runs in browser.",
+    title:       "Free Online PDF Tools | GriffinKit",
+    description: "Free PDF tools online. No sign-up, no file size limit, runs in your browser.",
     url:         `${BASE_URL}/tools/pdf`,
     siteName:    "GriffinKit",
+    images:      [{ url: "/og-image.png", width: 1200, height: 630, alt: "Free Online PDF Tools — GriffinKit" }],
   },
 };
 
