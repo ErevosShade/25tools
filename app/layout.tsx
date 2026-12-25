@@ -16,11 +16,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default:  "GriffinKit — 100 Free Tools for Developers & Creators",
+    default:  "GriffinKit — 100+ Free Online Tools for Developers",
     template: "%s | GriffinKit",
   },
   description:
-    "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
   keywords: [
     "free developer tools", "online tools", "json formatter",
     "image compressor", "pdf merger", "regex tester",
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     locale:      "en_US",
     url:         BASE_URL,
     siteName:    "GriffinKit",
-    title:       "GriffinKit — 100 Free Tools for Developers & Creators",
-    description: "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    title:       "GriffinKit — 100+ Free Online Tools for Developers",
+    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
     images: [
       {
         url:    "/og-image.png",
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card:        "summary_large_image",
-    title:       "GriffinKit — 100 Free Tools for Developers & Creators",
-    description: "100 free tools for developers and creators. No sign-up, no limits, runs in your browser.",
+    title:       "GriffinKit — 100+ Free Online Tools for Developers",
+    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
     images:      ["/og-image.png"],
   },
 
