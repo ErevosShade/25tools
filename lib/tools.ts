@@ -42,11 +42,14 @@ export const TOOLS: Tool[] = [
   {
     name: "QR Generator", slug: "qr-generator", category: "Developer",
     desc: "Generate QR codes for any URL or text", free: true,
-    metaTitle: "QR Code Generator Online Free — Create QR Codes | GriffinKit",
-    metaDescription: "Generate QR codes for any URL or text instantly. Free online QR code generator — no sign-up, download as PNG. — GriffinKit",
-    keywords: ["GriffinKit qr generator","qr code generator online free"],
+    metaTitle: "QR Code Generator Online — Free PNG Download",
+    metaDescription: "Generate custom-size QR codes for any URL, text, or link instantly in your browser. 100% free online QR code generator with crisp PNG download.",
+    keywords: ["qr code generator","qr generator online free","create qr code","qr code png"],
     faqs: [
-      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser." },
+      { question: "Is the QR code generated on a server?", answer: "No. QR codes are generated entirely in your browser using JavaScript, so your URLs or text never leave your device." },
+      { question: "What sizes can I download?", answer: "You can generate and download crisp PNG QR codes at 128px, 256px, or 512px for web, print, or presentations." },
+      { question: "Do the QR codes expire or have scan limits?", answer: "No. Because this tool generates static QR codes encoding your exact URL or text directly, they never expire and have unlimited scans." },
+      { question: "Can I use these QR codes commercially?", answer: "Yes. All QR codes generated on GriffinKit are completely free for personal and commercial use with no attribution required." },
     ],
   },
   {
@@ -407,11 +410,14 @@ export const TOOLS: Tool[] = [
   {
     name: "Image Compressor", slug: "image-compressor", category: "Image & Design",
     desc: "Compress JPG, PNG and WebP files", free: true,
-    metaTitle: "Image Compressor Online Free — Reduce Image Size | GriffinKit",
-    metaDescription: "Compress images instantly in your browser. Free image compressor for JPG, PNG and WebP — no sign-up, no file size limit. — GriffinKit",
-    keywords: ["GriffinKit image compressor","image compressor online free","compress image online"],
+    metaTitle: "Image Compressor Online — Shrink JPG, PNG & WebP",
+    metaDescription: "Compress JPG, PNG, and WebP images up to 80% smaller right in your browser. Batch compress up to 20 files at once — 100% free, private, no uploads.",
+    keywords: ["image compressor","compress image online","reduce image size","jpg png webp compressor"],
     faqs: [
-      { question: "Does image compression happen on a server?",answer: "No. All compression runs in your browser." },
+      { question: "Does image compression happen on a server?", answer: "No. All compression runs locally in your browser using WebAssembly/Canvas, so your photos and assets are never uploaded." },
+      { question: "Which image formats and file sizes are supported?", answer: "You can compress JPG, PNG, and WebP images up to 50MB per file and up to 20 images in a single batch." },
+      { question: "Will compressing reduce visual quality?", answer: "You control the quality slider (e.g., 70–85% typically cuts file size by 50–80% with virtually no visible difference) and can preview before downloading." },
+      { question: "Is there any daily limit or watermark?", answer: "No. GriffinKit's image compressor is completely free with no watermarks, no sign-up, and no daily limits." },
     ],
   },
   {
@@ -900,10 +906,15 @@ export const TOOLS: Tool[] = [
   {
     name: "PX to REM Converter", slug: "px-to-rem-converter", category: "Image & Design",
     desc: "Convert CSS px, rem, and em units instantly", free: true,
-    metaTitle: "CSS PX to REM Converter — Instant & Bidirectional | GriffinKit",
-    metaDescription: "Convert pixels to rem and em (and back) with custom root font size and quick reference table. — GriffinKit",
-    keywords: ["px to rem","rem to px","css unit converter"],
-    faqs: [{ question: "Can I change the base font size?", answer: "Yes, default is 16px and fully customizable." }],
+    metaTitle: "CSS PX to REM Converter — Instant Unit Tool",
+    metaDescription: "Convert CSS pixels (px) to rem and em (and back) with a customizable root font size, live text preview, and quick reference table. Free and instant.",
+    keywords: ["px to rem","rem to px","css unit converter","px to em converter"],
+    faqs: [
+      { question: "How do you convert px to rem?", answer: "Divide the pixel value by the root html font-size (default 16px). For example, 24px / 16 = 1.5rem, and 32px / 16 = 2rem." },
+      { question: "Can I change the base font size?", answer: "Yes. The default root font size is 16px, and you can customize it to 10px, 14px, 18px, or any value to match your CSS setup." },
+      { question: "What is the difference between rem and em?", answer: "rem (root em) is always relative to the root html font-size, while em is relative to the parent element's font-size." },
+      { question: "Why use rem instead of px in CSS?", answer: "Using rem respects the user's browser font-size accessibility settings and makes responsive typography easier to scale consistently." },
+    ],
   },
   {
     name: "Social Image Size Guide", slug: "aspect-ratio-resizer", category: "Image & Design",
@@ -967,7 +978,12 @@ export const TOOLS: Tool[] = [
     metaTitle: "Keyword & Word Frequency Counter Online",
     metaDescription: "Count word and keyword frequency and check keyword density percentages in any text instantly. Free, private, and runs 100% in your browser.",
     keywords: ["keyword frequency counter","word frequency counter","keyword density checker","most used words"],
-    faqs: [{ question: "Can I ignore common stop words?", answer: "Yes, toggle stop-word filtering on or off." }],
+    faqs: [
+      { question: "Can I ignore common stop words?", answer: "Yes. Toggle stop-word filtering on or off to exclude common words like 'the', 'and', 'is', or 'of' and focus on meaningful keywords." },
+      { question: "How is keyword density calculated?", answer: "Keyword density is calculated as (word occurrences / total words) × 100, shown as a percentage alongside each word's exact count." },
+      { question: "What is a good keyword density for SEO?", answer: "Most SEO writers aim for 1%–2% for a primary keyword so content reads naturally without keyword stuffing." },
+      { question: "Is my text stored or sent to a server?", answer: "No. All word frequency and keyword density analysis runs locally in your browser." },
+    ],
   },
   {
     name: "HEX to RGB Converter", slug: "hex-to-rgb", category: "Converter & Data",
