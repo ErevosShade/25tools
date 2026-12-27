@@ -94,11 +94,11 @@ export default function HomePage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const filtered = useMemo(() => {
-    const q = query.trim();
-    if (!q) return filterTools(TOOLS, activeTab, "");
-    try {
-      const fuse = new Fuse(filterTools(TOOLS, activeTab, ""), {
+  const tabTools = useMemo(() => filterTools(TOOLS, activeTab, ""), [activeTab]);
+
+  const fuse = useMemo(
+    () =>
+      new Fuse(tabTools, {
         keys: [
           { name: "name", weight: 0.45 },
           { name: "slug", weight: 0.25 },
@@ -107,14 +107,17 @@ export default function HomePage() {
         ],
         threshold: 0.35,
         ignoreLocation: true,
-      });
-      const fuzzy = fuse.search(q).map((r) => r.item);
-      if (fuzzy.length > 0) return fuzzy;
-    } catch {
-      // Fall back to substring search below
-    }
-    return filterTools(TOOLS, activeTab, query);
-  }, [activeTab, query]);
+      }),
+    [tabTools]
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim();
+    if (!q) return tabTools;
+    const fuzzy = fuse.search(q).map((r) => r.item);
+    if (fuzzy.length > 0) return fuzzy;
+    return filterTools(TOOLS, activeTab, q);
+  }, [activeTab, fuse, query, tabTools]);
 
   const popularTools = POPULAR_SLUGS
     .map((slug) => TOOLS.find((t) => t.slug === slug))

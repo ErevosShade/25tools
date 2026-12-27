@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { PDFDocument } from "pdf-lib";
+import {
+  countPdfPagesInWorker,
+  extractPdfPagesInWorker,
+  splitAllPdfPagesInWorker,
+} from "@/lib/pdfWorkerClient";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -52,8 +56,7 @@ export default function PdfSplitterPage() {
     setSuccessMsg("");
     try {
       const buf = await incoming.arrayBuffer();
-      const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
-      const count = doc.getPageCount();
+      const count = await countPdfPagesInWorker(buf);
       setFile(incoming);
       setPageCount(count);
       setRangeInput(count > 1 ? `1-${Math.min(2, count)}` : "1");
@@ -79,7 +82,6 @@ export default function PdfSplitterPage() {
     setSuccessMsg("");
     try {
       const buf = await file.arrayBuffer();
-      const srcDoc = await PDFDocument.load(buf);
       const baseName = file.name.replace(/\.pdf$/i, "");
 
       if (mode === "extract") {
@@ -89,13 +91,10 @@ export default function PdfSplitterPage() {
           setLoading(false);
           return;
         }
-        const outDoc = await PDFDocument.create();
-        const copied = await outDoc.copyPages(
-          srcDoc,
+        const { bytes } = await extractPdfPagesInWorker(
+          buf,
           selected.map((p) => p - 1)
         );
-        copied.forEach((p) => outDoc.addPage(p));
-        const bytes = await outDoc.save();
         const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -105,11 +104,9 @@ export default function PdfSplitterPage() {
         URL.revokeObjectURL(url);
         setSuccessMsg(`Extracted ${selected.length} page${selected.length !== 1 ? "s" : ""} into a new PDF.`);
       } else {
-        for (let i = 0; i < pageCount; i++) {
-          const outDoc = await PDFDocument.create();
-          const [copied] = await outDoc.copyPages(srcDoc, [i]);
-          outDoc.addPage(copied);
-          const bytes = await outDoc.save();
+        const pages = await splitAllPdfPagesInWorker(buf);
+        for (let i = 0; i < pages.length; i++) {
+          const bytes = pages[i];
           const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
@@ -118,7 +115,7 @@ export default function PdfSplitterPage() {
           a.click();
           URL.revokeObjectURL(url);
         }
-        setSuccessMsg(`Split into ${pageCount} individual PDF files.`);
+        setSuccessMsg(`Split into ${pages.length} individual PDF files.`);
       }
     } catch {
       setError("Failed to split PDF. Please ensure the file is not password-protected.");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -52,9 +52,16 @@ function formatInTimezone(date: Date, tz: string) {
   }
 }
 
+const emptySubscribe = () => () => {};
+
 export default function TimezoneConverterPage() {
-  const [localTz, setLocalTz] = useState("UTC");
-  const [sourceTz, setSourceTz] = useState("UTC");
+  const localTz = useSyncExternalStore(
+    emptySubscribe,
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    () => "UTC"
+  );
+  const [sourceTzOverride, setSourceTzOverride] = useState<string | null>(null);
+  const sourceTz = sourceTzOverride ?? localTz;
   const [dateInput, setDateInput] = useState("");
   const [timeInput, setTimeInput] = useState("");
   const [useLiveNow, setUseLiveNow] = useState(true);
@@ -67,18 +74,6 @@ export default function TimezoneConverterPage() {
     "Asia/Tokyo",
   ]);
   const [copiedTz, setCopiedTz] = useState<string | null>(null);
-
-  useEffect(() => {
-    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-    setLocalTz(detected);
-    setSourceTz(detected);
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    setDateInput(`${yyyy}-${mm}-${dd}`);
-    setTimeInput(d.toTimeString().slice(0, 5));
-  }, []);
 
   useEffect(() => {
     if (!useLiveNow) return;
@@ -150,7 +145,17 @@ export default function TimezoneConverterPage() {
             </button>
             <button
               type="button"
-              onClick={() => setUseLiveNow(false)}
+              onClick={() => {
+                if (!dateInput) {
+                  const d = new Date();
+                  const yyyy = d.getFullYear();
+                  const mm = String(d.getMonth() + 1).padStart(2, "0");
+                  const dd = String(d.getDate()).padStart(2, "0");
+                  setDateInput(`${yyyy}-${mm}-${dd}`);
+                  setTimeInput(d.toTimeString().slice(0, 5));
+                }
+                setUseLiveNow(false);
+              }}
               className={cn(
                 "h-8 px-3.5 rounded-[8px] text-[12px] font-[500] transition-colors",
                 !useLiveNow
@@ -166,7 +171,7 @@ export default function TimezoneConverterPage() {
             <div className="flex flex-wrap items-center gap-2">
               <select
                 value={sourceTz}
-                onChange={(e) => setSourceTz(e.target.value)}
+                onChange={(e) => setSourceTzOverride(e.target.value)}
                 className="h-8 px-2.5 rounded-[8px] border border-[#E5E5E5] bg-white text-[12px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
               >
                 {!POPULAR_TIMEZONES.some((t) => t.id === localTz) && (

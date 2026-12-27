@@ -39,8 +39,18 @@ export default function UuidGeneratorPage() {
     setBulk(Array.from({ length: bulkCount }, () => generateUUID(format)));
   }, [format, bulkCount]);
 
-  useEffect(() => { regen(); }, [format]);
-  useEffect(() => { setUuid(generateUUID(format)); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) {
+        setUuid(generateUUID(format));
+        setBulk([]);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [format]);
 
   return (
     <ToolPageWrapper

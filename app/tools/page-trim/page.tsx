@@ -48,10 +48,9 @@ export default function PdfCutterPage() {
         const canvas   = document.createElement("canvas");
         canvas.width   = viewport.width;
         canvas.height  = viewport.height;
-        // FIX 1: Assert ctx as non-null to satisfy TypeScript
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const ctx      = canvas.getContext("2d") as any;
-        await page.render({ canvasContext: ctx, viewport } as any).promise;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas context unavailable");
+        await page.render({ canvasContext: ctx, canvas, viewport }).promise;
         result.push({ pageIndex: i - 1, dataUrl: canvas.toDataURL() });
       }
       setThumbs(result);
@@ -79,7 +78,11 @@ export default function PdfCutterPage() {
   const togglePage = (idx: number) => {
     setSelected((prev) => {
       const next = new Set(prev);
-      next.has(idx) ? next.delete(idx) : next.add(idx);
+      if (next.has(idx)) {
+        next.delete(idx);
+      } else {
+        next.add(idx);
+      }
       return next;
     });
     setResultUrl(null);

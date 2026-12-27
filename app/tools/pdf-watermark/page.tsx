@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { PDFDocument, StandardFonts, rgb, degrees } from "pdf-lib";
+import { watermarkPdfInWorker } from "@/lib/pdfWorkerClient";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const COLORS = [
-  { id: "gray", label: "Gray", rgb: rgb(0.45, 0.45, 0.45) },
-  { id: "black", label: "Black", rgb: rgb(0.05, 0.05, 0.05) },
-  { id: "red", label: "Red", rgb: rgb(0.8, 0.15, 0.15) },
-  { id: "blue", label: "Blue", rgb: rgb(0.12, 0.35, 0.8) },
+  { id: "gray", label: "Gray", rgb: [0.45, 0.45, 0.45] as [number, number, number] },
+  { id: "black", label: "Black", rgb: [0.05, 0.05, 0.05] as [number, number, number] },
+  { id: "red", label: "Red", rgb: [0.8, 0.15, 0.15] as [number, number, number] },
+  { id: "blue", label: "Blue", rgb: [0.12, 0.35, 0.8] as [number, number, number] },
 ] as const;
 
 export default function PdfWatermarkPage() {
@@ -54,26 +54,14 @@ export default function PdfWatermarkPage() {
     setSuccessMsg("");
     try {
       const buf = await file.arrayBuffer();
-      const doc = await PDFDocument.load(buf);
-      const font = await doc.embedFont(StandardFonts.HelveticaBold);
-      const pages = doc.getPages();
       const selectedColor = COLORS.find((c) => c.id === colorId)?.rgb ?? COLORS[0].rgb;
-
-      for (const page of pages) {
-        const { width, height } = page.getSize();
-        const textWidth = font.widthOfTextAtSize(text, fontSize);
-        page.drawText(text, {
-          x: width / 2 - textWidth / 2,
-          y: height / 2 - fontSize / 2,
-          size: fontSize,
-          font,
-          color: selectedColor,
-          opacity,
-          rotate: degrees(rotation),
-        });
-      }
-
-      const bytes = await doc.save();
+      const { bytes, pageCount: totalPages } = await watermarkPdfInWorker(buf, {
+        text,
+        fontSize,
+        opacity,
+        rotation,
+        color: selectedColor,
+      });
       const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -81,7 +69,7 @@ export default function PdfWatermarkPage() {
       a.download = `${file.name.replace(/\.pdf$/i, "")}-watermarked.pdf`;
       a.click();
       URL.revokeObjectURL(url);
-      setSuccessMsg(`Added watermark to ${pages.length} page${pages.length !== 1 ? "s" : ""}.`);
+      setSuccessMsg(`Added watermark to ${totalPages} page${totalPages !== 1 ? "s" : ""}.`);
     } catch {
       setError("Failed to watermark PDF. Ensure the file is not password-protected.");
     } finally {

@@ -72,8 +72,16 @@ export default function TokenGeneratorPage() {
   }, [count, length, format, prefix]);
 
   useEffect(() => {
-    generate();
-  }, [generate]);
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) {
+        setTokens(Array.from({ length: count }, () => generateToken(length, format, prefix)));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [count, length, format, prefix]);
 
   return (
     <ToolPageWrapper

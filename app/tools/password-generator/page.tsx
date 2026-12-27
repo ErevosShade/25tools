@@ -55,18 +55,28 @@ export default function PasswordGeneratorPage() {
   const [password, setPassword] = useState("");
   const [bulk,     setBulk]     = useState<string[]>([]);
 
-  const opts = { upper, lower, numbers, symbols };
-
   const generate = useCallback(() => {
-    setPassword(generateOne(length, opts));
+    setPassword(generateOne(length, { upper, lower, numbers, symbols }));
     setBulk([]);
   }, [length, upper, lower, numbers, symbols]);
 
   const generateBulk = useCallback(() => {
-    setBulk(Array.from({ length: 10 }, () => generateOne(length, opts)));
+    setBulk(Array.from({ length: 10 }, () => generateOne(length, { upper, lower, numbers, symbols })));
   }, [length, upper, lower, numbers, symbols]);
 
-  useEffect(() => { generate(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) {
+        setPassword(generateOne(length, { upper, lower, numbers, symbols }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+    // Initial mount generation only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const strength = password ? getStrength(password) : null;
   const strengthColors = ["", "bg-red-400", "bg-yellow-400", "bg-blue-400", "bg-green-500"];

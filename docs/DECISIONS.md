@@ -1,5 +1,44 @@
 # Architectural & SEO Decisions
 
+## 2026-12-28 — PDF Web Worker Offloading, ESLint/Vitest Hardening & GitHub CI/CD
+
+### 1. What Decision Was Taken
+1. **Extracted Pure PDF Engine & Offloaded Heavy Operations to a Dedicated Web Worker**:
+   - Created `lib/pdfOps.ts` (pure `ArrayBuffer` / `Uint8Array` operations using `pdf-lib`), `workers/pdf.worker.ts` (dedicated Web Worker using Transferable `ArrayBuffer`s via `postMessage(res, transferables)`), and `lib/pdfWorkerClient.ts` (Promise-based singleton worker client with automatic main-thread fallback if `Worker` is unavailable).
+   - Migrated `pdf-merger`, `pdf-splitter`, `pdf-rotator`, and `pdf-watermark` to `lib/pdfWorkerClient.ts`.
+2. **Resolved All 22 ESLint Errors Across the Codebase**:
+   - Fixed React 19 Compiler/hook violations (`react-hooks/set-state-in-effect`, `react-hooks/preserve-manual-memoization`, `react-hooks/purity`), replaced `any` in `app/tools/page-trim/page.tsx`, and replaced empty interfaces in `components/ui/Card.tsx` (`npm run lint` now passes with 0 errors).
+3. **Added Automated Testing & GitHub Actions CI/CD (`.github/workflows/ci.yml`)**:
+   - Added `vitest` (`vitest.config.ts`) with unit/integration suites covering `worker/index.ts` (edge cache hits/misses, `ctx.waitUntil` click counting, `expires_at` invalidation, 20 req/hr IP rate limiting, bot OG preview XSS escaping, malformed URIs) and `lib/pdfOps.ts`.
+   - Configured `.github/workflows/ci.yml` with a `verify` CI job (`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`) and a gated `deploy` CD job (`cloudflare/wrangler-action@v3`) triggered on `main` pushes when `vars.ENABLE_CF_DEPLOY == 'true'`.
+
+### 2. Why It Was Taken
+- **UI Responsiveness**: Running `pdf-lib` (`load`, `copyPages`, `save`) in a background Web Worker with zero-copy `ArrayBuffer` transfers keeps the UI main thread unblocked during multi-MB PDF processing.
+- **Reliability & Regression Prevention**: Automated Vitest coverage caught a real bug in `extractMetaContent()` in `worker/index.ts` (single-quoted OG meta attributes containing double quotes were truncated). Enforcing `typecheck`, `lint`, `test`, and static `build` in CI blocks broken builds before deploying to Cloudflare.
+- **Cost & Simplicity**: Reusing a single shared Worker module bundled by Next.js/Turbopack and running free GitHub Actions minutes with Cloudflare Workers CD avoids external build servers and keeps infrastructure cost at $0.
+
+### 3. Alternatives Rejected & Why
+- **Server-Side PDF Processing API**: Rejected because uploading user PDFs breaks GriffinKit's 100% client-side privacy guarantee, adds bandwidth/compute cost, and violates the zero-backend tool architecture.
+- **Per-Tool Inline Blob Workers**: Rejected in favor of one typed `workers/pdf.worker.ts` + `lib/pdfOps.ts` shared across all 4 PDF tools, eliminating duplicated `pdf-lib` logic and enabling direct Node/Vitest unit testing.
+- **Unconditional CD on Every Push**: Rejected because deploying without `CLOUDFLARE_API_TOKEN` configured would fail CI for forks/unconfigured repos; gating the `deploy` job behind `vars.ENABLE_CF_DEPLOY == 'true'` keeps CI green immediately while enabling one-toggle CD.
+
+## 2026-12-28 — Edge-Cached URL Redirects (`caches.default`) & Non-Blocking Click Tracking (`ctx.waitUntil`)
+
+### 1. What Decision Was Taken
+Updated `handleRedirect()` in `worker/index.ts` (along with shared helpers `lookupActiveShortUrl`, `getCacheTtlSeconds`, `incrementClickCount`, and `runInBackground` used by both `handleRedirect` and `handleBotPreview`):
+1. **Edge Cache on Redirect Hot Path (`caches.default`)**: Checks `https://redirect-cache.internal/s/${code}` in Cloudflare's `caches.default` before querying D1. On a cache miss, resolves `original_url` and `expires_at` via a read-only D1 `SELECT`, computes a bounded TTL (`min(86400s, secondsUntilExpiry)`), and stores the `307` entry in `caches.default`.
+2. **Non-Blocking Click Tracking (`ctx.waitUntil`)**: Moved `UPDATE short_urls SET clicks = clicks + 1` off the critical redirect path into `ctx.waitUntil(...)`, returning the `307` response (`Cache-Control: no-store` for browsers so every click is still counted) immediately without waiting on a cross-region primary D1 write.
+3. **Expiration Enforcement Across Both Redirects & Bot Previews**: Both `handleRedirect` and `handleBotPreview` cap cache TTL by `expires_at`, and `handleRedirect` validates `X-Expires-At` on cached entries before redirecting.
+
+### 2. Why It Was Taken
+- **Latency**: Eliminating the synchronous D1 write on `/s/[code]` and serving repeat hits from `caches.default` cuts redirect time on cache hits from a single-region D1 write round-trip (~30–200+ ms globally) to local PoP edge cache latency (~5–20 ms), and removes the blocking write from cache misses.
+- **Cost & Free Tier Safety**: `caches.default` has $0 cost and no separate daily read/write quota (unlike Workers KV's 1,000 writes/day free cap), while reducing D1 row reads (5M/day free limit) and staying within the 100k req/day and 10 ms CPU/invocation Workers Free tier.
+
+### 3. Alternatives Rejected & Why
+- **Workers KV Write-Through Cache**: Rejected because Cloudflare Workers KV's free plan caps writes at 1,000/day (and adds an extra binding), whereas `caches.default` provides unlimited PoP cache writes for $0 and zero extra infrastructure.
+- **Synchronous `UPDATE ... RETURNING` in D1**: Rejected because it forced every redirect globally to wait for a single-region primary SQLite write before issuing the `307`.
+- **Browser-Side `Cache-Control: max-age` on `307`**: Rejected because browser caching would bypass the Worker on repeat visits, breaking `clicks` analytics and early expiration checks.
+
 ## 2026-12-26 — Metadata, Canonical, Structured Data & Static OG Image Overhaul
 
 ### 1. What Decision Was Taken

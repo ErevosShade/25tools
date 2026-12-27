@@ -95,8 +95,16 @@ export default function PassphraseGeneratorPage() {
   }, [wordCount, separator, capitalize, addNumber]);
 
   useEffect(() => {
-    generate();
-  }, [generate]);
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (!cancelled) {
+        setPassphrase(generatePassphrase(wordCount, separator, capitalize, addNumber));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [wordCount, separator, capitalize, addNumber]);
 
   const entropyBits = Math.round(wordCount * Math.log2(WORDS.length) + (addNumber ? Math.log2(100) : 0));
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -50,28 +50,31 @@ export default function HmacGeneratorPage() {
   const [secret, setSecret] = useState("");
   const [algorithm, setAlgorithm] = useState<Algorithm>("SHA-256");
   const [format, setFormat] = useState<OutputFormat>("hex");
-  const [signature, setSignature] = useState("");
-
-  const computeHmac = useCallback(async () => {
-    if (!message || !secret) {
-      setSignature("");
-      return;
-    }
-    const enc = new TextEncoder();
-    const key = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(secret),
-      { name: "HMAC", hash: algorithm },
-      false,
-      ["sign"]
-    );
-    const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
-    setSignature(formatSignature(sig, format));
-  }, [message, secret, algorithm, format]);
+  const [computedSignature, setComputedSignature] = useState("");
 
   useEffect(() => {
-    computeHmac();
-  }, [computeHmac]);
+    if (!message || !secret) return;
+    let cancelled = false;
+    (async () => {
+      const enc = new TextEncoder();
+      const key = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(secret),
+        { name: "HMAC", hash: algorithm },
+        false,
+        ["sign"]
+      );
+      const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
+      if (!cancelled) {
+        setComputedSignature(formatSignature(sig, format));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [message, secret, algorithm, format]);
+
+  const signature = message && secret ? computedSignature : "";
 
   return (
     <ToolPageWrapper

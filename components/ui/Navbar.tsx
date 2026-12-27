@@ -17,10 +17,9 @@ const NAV_LINKS = [
 ] as const;
 
 export function Navbar() {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerPathname, setDrawerPathname] = useState<string | null>(null);
   const pathname = usePathname();
-
-  useEffect(() => { setDrawerOpen(false); }, [pathname]);
+  const drawerOpen = drawerPathname === pathname;
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -75,7 +74,7 @@ export function Navbar() {
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
               aria-expanded={drawerOpen}
               aria-controls="mobile-drawer"
-              onClick={() => setDrawerOpen((v) => !v)}
+              onClick={() => setDrawerPathname((prev) => (prev === pathname ? null : pathname))}
               className={cn(
                 "md:hidden flex flex-col justify-center items-center",
                 "w-8 h-8 gap-[5px] rounded-md text-[#0A0A0A]",
@@ -95,7 +94,7 @@ export function Navbar() {
       {/* ── Overlay ── */}
       <div
         aria-hidden={!drawerOpen}
-        onClick={() => setDrawerOpen(false)}
+        onClick={() => setDrawerPathname(null)}
         className={cn(
           "fixed inset-0 z-40 bg-black/20 transition-opacity duration-200",
           drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
@@ -119,6 +118,7 @@ export function Navbar() {
             <Link prefetch={false}
               key={href}
               href={href}
+              onClick={() => setDrawerPathname(null)}
               className={cn(
                 "py-3 border-b border-[#E5E5E5] last:border-none text-[14px] font-[400] leading-none transition-colors duration-100",
                 pathname === href ? "text-[#0A0A0A]" : "text-[#6B6B6B] hover:text-[#0A0A0A]"
