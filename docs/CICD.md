@@ -121,3 +121,20 @@ npm run build
 | **2026-12-28** | Sequential `verify` job running all 4 checks in one `~2m 10s` VM | Split `verify` into 4 parallel named jobs: `Typecheck (tsc)`, `Lint (ESLint)`, `Unit Tests (Vitest)`, `Build Static Export (Next.js)` | Parallel runs cut CI wall time nearly in half (`~1m 06s`) and show exact per-check pass/fail status directly in GitHub PR checks. |
 | **2026-12-28** | Unconditional `deploy` step | Gated `preview` and `deploy` with `needs: [typecheck, lint, test, build]` and `vars.ENABLE_CF_DEPLOY == 'true'` | Prevents failed builds from deploying and stops CI from failing when Cloudflare secrets aren't configured (e.g., forks or pre-setup). |
 | **2026-12-28** | `wrangler.toml` only declared `[[d1_databases]]` | Added `[[previews.d1_databases]]` in [`wrangler.toml`](../wrangler.toml) | `npx wrangler preview` on PR #1 failed because Cloudflare Workers Previews require an explicit `previews.d1_databases` binding. |
+
+---
+
+## 7. Pending Setup TODO (Switch Completely to Option B)
+
+Right now all **4 GitHub Actions CI checks** run on every PR, while `Workers Builds: 25tools` (Cloudflare's built-in Git integration) still builds/deploys on Cloudflare's side and GitHub's `Deploy PR Preview` / `Deploy Production` jobs remain skipped until configured:
+
+- [ ] **Disable Cloudflare's auto-builder (`Workers Builds: 25tools`):**
+  - Open **Cloudflare Dashboard → Workers & Pages → `25tools` → Settings → Build** (or **Builds & Deployments**) and **Disconnect** the Git repository (or disable branch/PR builds). This does *not* affect your live Worker, `griffinkit.tech`, or `griffinkit-db`.
+- [ ] **Add GitHub Secrets (`Settings → Secrets and variables → Actions → Secrets`):**
+  - `CLOUDFLARE_API_TOKEN` (Workers Scripts Edit + D1 permissions)
+  - `CLOUDFLARE_ACCOUNT_ID`
+- [ ] **Enable GitHub Actions CD (`Settings → Secrets and variables → Actions → Variables`):**
+  - Set `ENABLE_CF_DEPLOY` = `true` so `Deploy PR Preview (Cloudflare)` and `Deploy Production (Cloudflare)` run automatically after all 4 CI checks pass.
+- [ ] **Enable `main` Branch Protection (`Settings → Branches`):**
+  - Require a PR and require `Typecheck (tsc)`, `Lint (ESLint)`, `Unit Tests (Vitest)`, and `Build Static Export (Next.js)` to pass before merging.
+- [ ] *(Optional)* Disconnect extra Vercel Git deployments (`Vercel – 25tools` / `Vercel – dev-kit25`) if `griffinkit.tech` on Cloudflare Workers is your sole production target.
