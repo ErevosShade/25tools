@@ -164,12 +164,14 @@ export default function JwtReaderPage() {
     }
   }, []);
 
+  const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
+
   const handleChange = (val: string) => {
+    setNow(Math.floor(Date.now() / 1000));
     setInput(val);
     decode(val);
   };
 
-  const now = Math.floor(Date.now() / 1000);
   const tokenParts = input.trim().split(".");
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { PDFDocument, degrees } from "pdf-lib";
+import { countPdfPagesInWorker, rotatePdfPagesInWorker } from "@/lib/pdfWorkerClient";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -53,8 +53,7 @@ export default function PdfRotatorPage() {
     setSuccessMsg("");
     try {
       const buf = await incoming.arrayBuffer();
-      const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
-      const count = doc.getPageCount();
+      const count = await countPdfPagesInWorker(buf);
       setFile(incoming);
       setPageCount(count);
       setRangeInput(`1-${count}`);
@@ -79,12 +78,9 @@ export default function PdfRotatorPage() {
     setSuccessMsg("");
     try {
       const buf = await file.arrayBuffer();
-      const doc = await PDFDocument.load(buf);
-      const pages = doc.getPages();
-
       const targetIndices =
         scope === "all"
-          ? pages.map((_, i) => i)
+          ? Array.from({ length: pageCount }, (_, i) => i)
           : parsePageRanges(rangeInput, pageCount).map((p) => p - 1);
 
       if (targetIndices.length === 0) {
@@ -93,13 +89,7 @@ export default function PdfRotatorPage() {
         return;
       }
 
-      for (const idx of targetIndices) {
-        const page = pages[idx];
-        const current = page.getRotation().angle;
-        page.setRotation(degrees((current + angle) % 360));
-      }
-
-      const bytes = await doc.save();
+      const { bytes } = await rotatePdfPagesInWorker(buf, targetIndices, angle);
       const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");

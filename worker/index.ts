@@ -174,18 +174,20 @@ function escapeHtml(str: string): string {
 
 function extractMetaContent(html: string, attr: "property" | "name", key: string): string | null {
   const re1 = new RegExp(
-    `<meta[^>]+${attr}=["']${key}["'][^>]+content=["']([^"']*)["']`,
+    `<meta[^>]+${attr}=["']${key}["'][^>]+content=(?:"([^"]*)"|'([^']*)')`,
     "i"
   );
   const m1 = html.match(re1);
-  if (m1?.[1]) return m1[1].trim();
+  const val1 = m1?.[1] ?? m1?.[2];
+  if (val1) return val1.trim();
 
   const re2 = new RegExp(
-    `<meta[^>]+content=["']([^"']*)["'][^>]+${attr}=["']${key}["']`,
+    `<meta[^>]+content=(?:"([^"]*)"|'([^']*)')[^>]+${attr}=["']${key}["']`,
     "i"
   );
   const m2 = html.match(re2);
-  return m2?.[1]?.trim() || null;
+  const val2 = m2?.[1] ?? m2?.[2];
+  return val2?.trim() || null;
 }
 
 async function fetchOgMetadata(targetUrl: string): Promise<{
@@ -241,17 +243,70 @@ async function fetchOgMetadata(targetUrl: string): Promise<{
   }
 }
 
+type WorkerCtx = { waitUntil(promise: Promise<unknown>): void };
+
+const MAX_EDGE_CACHE_TTL_SEC = 86400;
+
+function getDefaultCache(): Cache {
+  return (caches as unknown as { default: Cache }).default;
+}
+
+async function runInBackground(ctx: WorkerCtx | undefined, promise: Promise<unknown>): Promise<void> {
+  const safe = promise.catch((err) => {
+    console.error("Background task error:", err);
+  });
+  if (ctx) {
+    ctx.waitUntil(safe);
+  } else {
+    await safe;
+  }
+}
+
+async function lookupActiveShortUrl(
+  code: string,
+  env: Env
+): Promise<{ original_url: string; expires_at: string | null } | null> {
+  const nowIso = new Date().toISOString();
+  return env.DB.prepare(
+    `SELECT original_url, expires_at FROM short_urls
+     WHERE code = ? AND (expires_at IS NULL OR expires_at > ?)`
+  )
+    .bind(code, nowIso)
+    .first<{ original_url: string; expires_at: string | null }>();
+}
+
+function getCacheTtlSeconds(expiresAt: string | null): number {
+  if (!expiresAt) return MAX_EDGE_CACHE_TTL_SEC;
+  const remainingSec = Math.floor((Date.parse(expiresAt) - Date.now()) / 1000);
+  if (!Number.isFinite(remainingSec) || remainingSec <= 0) return 0;
+  return Math.min(MAX_EDGE_CACHE_TTL_SEC, remainingSec);
+}
+
+async function incrementClickCount(code: string, env: Env): Promise<void> {
+  await env.DB.prepare("UPDATE short_urls SET clicks = clicks + 1 WHERE code = ?").bind(code).run();
+}
+
+function buildRedirectResponse(targetUrl: string): Response {
+  return new Response(null, {
+    status: 307,
+    headers: {
+      Location: targetUrl,
+      "Cache-Control": "no-store",
+    },
+  });
+}
+
 async function handleBotPreview(
   code: string,
   shortUrl: string,
   env: Env,
-  ctx?: { waitUntil(promise: Promise<unknown>): void }
+  ctx?: WorkerCtx
 ): Promise<Response> {
   if (!code || code.length > 64) {
     return new Response("Short link not found.", { status: 404 });
   }
 
-  const cache = (caches as unknown as { default: Cache }).default;
+  const cache = getDefaultCache();
   const cacheKey = new Request(`https://og-cache.internal/s/${encodeURIComponent(code)}`);
   const cached = await cache.match(cacheKey);
   if (cached) {
@@ -259,15 +314,13 @@ async function handleBotPreview(
   }
 
   try {
-    const nowIso = new Date().toISOString();
-    const row = await env.DB.prepare(
-      `SELECT original_url FROM short_urls
-       WHERE code = ? AND (expires_at IS NULL OR expires_at > ?)`
-    )
-      .bind(code, nowIso)
-      .first<{ original_url: string }>();
-
+    const row = await lookupActiveShortUrl(code, env);
     if (!row?.original_url) {
+      return new Response("Short link not found.", { status: 404 });
+    }
+
+    const ttlSeconds = getCacheTtlSeconds(row.expires_at);
+    if (ttlSeconds <= 0) {
       return new Response("Short link not found.", { status: 404 });
     }
 
@@ -304,17 +357,11 @@ async function handleBotPreview(
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400",
+        "Cache-Control": `public, max-age=${Math.min(3600, ttlSeconds)}, s-maxage=${ttlSeconds}`,
       },
     });
 
-    const putPromise = cache.put(cacheKey, response.clone());
-    if (ctx) {
-      ctx.waitUntil(putPromise);
-    } else {
-      await putPromise;
-    }
-
+    await runInBackground(ctx, cache.put(cacheKey, response.clone()));
     return response;
   } catch (err) {
     console.error("Bot OG preview error:", err);
@@ -322,27 +369,51 @@ async function handleBotPreview(
   }
 }
 
-async function handleRedirect(code: string, env: Env): Promise<Response> {
+async function handleRedirect(code: string, env: Env, ctx?: WorkerCtx): Promise<Response> {
   if (!code || code.length > 64) {
     return new Response("Short link not found.", { status: 404 });
   }
 
-  try {
-    const nowIso = new Date().toISOString();
-    const row = await env.DB.prepare(
-      `UPDATE short_urls
-       SET clicks = clicks + 1
-       WHERE code = ? AND (expires_at IS NULL OR expires_at > ?)
-       RETURNING original_url`
-    )
-      .bind(code, nowIso)
-      .first<{ original_url: string }>();
+  const cache = getDefaultCache();
+  const cacheKey = new Request(`https://redirect-cache.internal/s/${encodeURIComponent(code)}`);
 
+  try {
+    const cached = await cache.match(cacheKey);
+    const cachedTarget = cached?.headers.get("Location");
+    if (cached && cachedTarget) {
+      const cachedExpiresAt = cached.headers.get("X-Expires-At");
+      if (!cachedExpiresAt || Date.parse(cachedExpiresAt) > Date.now()) {
+        await runInBackground(ctx, incrementClickCount(code, env));
+        return buildRedirectResponse(cachedTarget);
+      }
+      await runInBackground(ctx, cache.delete(cacheKey));
+    }
+
+    const row = await lookupActiveShortUrl(code, env);
     if (!row?.original_url) {
       return new Response("Short link not found.", { status: 404 });
     }
 
-    return Response.redirect(row.original_url, 307);
+    const ttlSeconds = getCacheTtlSeconds(row.expires_at);
+    if (ttlSeconds <= 0) {
+      return new Response("Short link not found.", { status: 404 });
+    }
+
+    const cacheEntry = new Response(null, {
+      status: 307,
+      headers: {
+        Location: row.original_url,
+        "Cache-Control": `public, max-age=${ttlSeconds}`,
+        ...(row.expires_at ? { "X-Expires-At": row.expires_at } : {}),
+      },
+    });
+
+    await runInBackground(
+      ctx,
+      Promise.all([cache.put(cacheKey, cacheEntry), incrementClickCount(code, env)])
+    );
+
+    return buildRedirectResponse(row.original_url);
   } catch (err) {
     console.error("GET /s/[code] error:", err);
     return new Response("Internal server error.", { status: 500 });
@@ -350,11 +421,7 @@ async function handleRedirect(code: string, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(
-    request: Request,
-    env: Env,
-    ctx?: { waitUntil(promise: Promise<unknown>): void }
-  ): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: WorkerCtx): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/shorten" && request.method === "POST") {
@@ -362,12 +429,17 @@ export default {
     }
 
     if (url.pathname.startsWith("/s/") && request.method === "GET") {
-      const code = decodeURIComponent(url.pathname.slice(3));
+      let code: string;
+      try {
+        code = decodeURIComponent(url.pathname.slice(3));
+      } catch {
+        return new Response("Short link not found.", { status: 404 });
+      }
       const ua = request.headers.get("user-agent") || "";
       if (BOT_UA_REGEX.test(ua)) {
         return handleBotPreview(code, url.toString(), env, ctx);
       }
-      return handleRedirect(code, env);
+      return handleRedirect(code, env, ctx);
     }
 
     return env.ASSETS.fetch(request);

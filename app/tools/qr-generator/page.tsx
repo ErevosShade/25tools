@@ -11,24 +11,36 @@ type QRSize = typeof SIZES[number];
 export default function QrGeneratorPage() {
   const [text,     setText]     = useState("");
   const [size,     setSize]     = useState<QRSize>(256);
-  const [dataUrl,  setDataUrl]  = useState("");
-  const [error,    setError]    = useState("");
+  const [generatedDataUrl, setGeneratedDataUrl] = useState("");
+  const [generatedError, setGeneratedError] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (!text.trim()) { setDataUrl(""); setError(""); return; }
-    if (!canvasRef.current) return; // ✅ FIX
+    if (!text.trim()) return;
+    if (!canvasRef.current) return;
+    let cancelled = false;
     QRCode.toCanvas(
-      canvasRef.current!,
+      canvasRef.current,
       text,
       { width: size, margin: 2, color: { dark: "#0A0A0A", light: "#FFFFFF" } },
       (err) => {
-        if (err) { setError("Failed to generate QR code."); setDataUrl(""); return; }
-        setError("");
-        setDataUrl(canvasRef.current!.toDataURL("image/png"));
+        if (cancelled) return;
+        if (err) {
+          setGeneratedError("Failed to generate QR code.");
+          setGeneratedDataUrl("");
+          return;
+        }
+        setGeneratedError("");
+        setGeneratedDataUrl(canvasRef.current?.toDataURL("image/png") ?? "");
       }
     );
+    return () => {
+      cancelled = true;
+    };
   }, [text, size]);
+
+  const dataUrl = text.trim() ? generatedDataUrl : "";
+  const error = text.trim() ? generatedError : "";
 
   const handleDownload = () => {
     if (!dataUrl) return;

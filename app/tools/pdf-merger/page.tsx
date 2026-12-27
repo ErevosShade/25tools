@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { PDFDocument } from "pdf-lib";
+import { mergePdfsInWorker } from "@/lib/pdfWorkerClient";
 import {
   DndContext,
   closestCenter,
@@ -194,24 +194,13 @@ export default function PdfMergerPage() {
     setResultUrl(null);
 
     try {
-      const merged = await PDFDocument.create();
-
-      for (const { file } of files) {
-        const arrayBuffer = await readAsArrayBuffer(file);
-        const doc         = await PDFDocument.load(arrayBuffer, {
-          ignoreEncryption: true,
-        });
-        const indices = doc.getPageIndices();
-        const pages   = await merged.copyPages(doc, indices);
-        pages.forEach((page) => merged.addPage(page));
-      }
-
-      const uint8Array  = await merged.save();
-      const blob        = new Blob([uint8Array.buffer as ArrayBuffer], { type: "application/pdf" });
-      const url         = URL.createObjectURL(blob);
+      const buffers = await Promise.all(files.map(({ file }) => readAsArrayBuffer(file)));
+      const { bytes, pageCount: mergedPageCount } = await mergePdfsInWorker(buffers);
+      const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
 
       setResultUrl(url);
-      setPageCount(merged.getPageCount());
+      setPageCount(mergedPageCount);
     } catch (e) {
       setError(
         e instanceof Error

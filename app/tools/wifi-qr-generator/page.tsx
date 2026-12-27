@@ -17,7 +17,7 @@ export default function WifiQrGeneratorPage() {
   const [encryption, setEncryption] = useState<Encryption>("WPA");
   const [hidden, setHidden] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [qrDataUrl, setQrDataUrl] = useState("");
+  const [generatedQrDataUrl, setGeneratedQrDataUrl] = useState("");
 
   const wifiPayload = useMemo(() => {
     const t = encryption;
@@ -27,22 +27,21 @@ export default function WifiQrGeneratorPage() {
   }, [ssid, password, encryption, hidden]);
 
   useEffect(() => {
+    if (!ssid.trim()) return;
     let cancelled = false;
-    if (!ssid.trim()) {
-      setQrDataUrl("");
-      return;
-    }
     QRCode.toDataURL(wifiPayload, { width: 320, margin: 2 })
       .then((url) => {
-        if (!cancelled) setQrDataUrl(url);
+        if (!cancelled) setGeneratedQrDataUrl(url);
       })
       .catch(() => {
-        if (!cancelled) setQrDataUrl("");
+        if (!cancelled) setGeneratedQrDataUrl("");
       });
     return () => {
       cancelled = true;
     };
   }, [wifiPayload, ssid]);
+
+  const qrDataUrl = ssid.trim() ? generatedQrDataUrl : "";
 
   return (
     <ToolPageWrapper

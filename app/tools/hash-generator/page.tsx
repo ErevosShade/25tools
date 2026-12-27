@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -38,37 +38,39 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const EMPTY_HASHES: Record<Algorithm, string> = {
+  "SHA-1": "",
+  "SHA-256": "",
+  "SHA-384": "",
+  "SHA-512": "",
+};
+
 export default function HashGeneratorPage() {
   const [input, setInput] = useState("");
   const [uppercase, setUppercase] = useState(false);
-  const [hashes, setHashes] = useState<Record<Algorithm, string>>({
-    "SHA-1": "",
-    "SHA-256": "",
-    "SHA-384": "",
-    "SHA-512": "",
-  });
+  const [computedHashes, setComputedHashes] = useState<Record<Algorithm, string>>(EMPTY_HASHES);
 
-  const computeHashes = useCallback(
-    async (text: string, isUpper: boolean) => {
-      if (!text) {
-        setHashes({ "SHA-1": "", "SHA-256": "", "SHA-384": "", "SHA-512": "" });
-        return;
-      }
-      const data = new TextEncoder().encode(text);
+  useEffect(() => {
+    if (!input) return;
+    let cancelled = false;
+    (async () => {
+      const data = new TextEncoder().encode(input);
       const results = await Promise.all(
         ALGORITHMS.map(async (alg) => {
           const digest = await crypto.subtle.digest(alg, data);
-          return [alg, bufferToHex(digest, isUpper)] as const;
+          return [alg, bufferToHex(digest, uppercase)] as const;
         })
       );
-      setHashes(Object.fromEntries(results) as Record<Algorithm, string>);
-    },
-    []
-  );
+      if (!cancelled) {
+        setComputedHashes(Object.fromEntries(results) as Record<Algorithm, string>);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [input, uppercase]);
 
-  useEffect(() => {
-    computeHashes(input, uppercase);
-  }, [input, uppercase, computeHashes]);
+  const hashes = input ? computedHashes : EMPTY_HASHES;
 
   return (
     <ToolPageWrapper

@@ -46,7 +46,13 @@ export function CommandSearch() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        setOpen((prev) => {
+          if (!prev) {
+            setQuery("");
+            setActiveIndex(0);
+          }
+          return !prev;
+        });
       } else if (e.key === "Escape") {
         setOpen(false);
       }
@@ -56,12 +62,16 @@ export function CommandSearch() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 10);
-    }
+    if (!open) return;
+    const id = setTimeout(() => inputRef.current?.focus(), 10);
+    return () => clearTimeout(id);
   }, [open]);
+
+  const openModal = () => {
+    setQuery("");
+    setActiveIndex(0);
+    setOpen(true);
+  };
 
   const navigateTo = (slug: string) => {
     setOpen(false);
@@ -85,7 +95,7 @@ export function CommandSearch() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openModal}
         className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#6B6B6B] hover:border-[#D4D4D4] hover:text-[#0A0A0A] transition-colors"
         aria-label="Search tools (Ctrl+K)"
       >

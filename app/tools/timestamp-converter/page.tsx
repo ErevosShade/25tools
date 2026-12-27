@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useMemo, useSyncExternalStore } from "react";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -35,34 +35,31 @@ function OutputRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+const emptySubscribe = () => () => {};
+
 export default function TimestampConverterPage() {
   const [unixInput,  setUnixInput]  = useState("");
   const [dateInput,  setDateInput]  = useState("");
   const [timeInput,  setTimeInput]  = useState("");
-  const [unixResult, setUnixResult] = useState<{ date: Date } | null>(null);
-  const [dateResult, setDateResult] = useState<{ sec: number; ms: number } | null>(null);
-  const [tz,         setTz]         = useState("");
+  const tz = useSyncExternalStore(
+    emptySubscribe,
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    () => ""
+  );
 
-  useEffect(() => {
-    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone);
-  }, []);
-
-  const convertUnix = useCallback((val: string) => {
-    const n = Number(val.trim());
-    if (!val.trim() || isNaN(n)) { setUnixResult(null); return; }
+  const unixResult = useMemo(() => {
+    const n = Number(unixInput.trim());
+    if (!unixInput.trim() || isNaN(n)) return null;
     const ms = n > 1e10 ? n : n * 1000;
-    setUnixResult({ date: new Date(ms) });
-  }, []);
+    return { date: new Date(ms) };
+  }, [unixInput]);
 
-  const convertDate = useCallback(() => {
-    if (!dateInput) { setDateResult(null); return; }
-    const dt  = new Date(`${dateInput}T${timeInput || "00:00"}:00`);
-    if (isNaN(dt.getTime())) { setDateResult(null); return; }
-    setDateResult({ sec: Math.floor(dt.getTime() / 1000), ms: dt.getTime() });
+  const dateResult = useMemo(() => {
+    if (!dateInput) return null;
+    const dt = new Date(`${dateInput}T${timeInput || "00:00"}:00`);
+    if (isNaN(dt.getTime())) return null;
+    return { sec: Math.floor(dt.getTime() / 1000), ms: dt.getTime() };
   }, [dateInput, timeInput]);
-
-  useEffect(() => { convertUnix(unixInput); }, [unixInput, convertUnix]);
-  useEffect(() => { convertDate(); }, [dateInput, timeInput, convertDate]);
 
   const useNow = () => {
     const now  = Date.now();
