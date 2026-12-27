@@ -1,61 +1,103 @@
-# GriffinKit (`25tools`) — GitHub Actions CI/CD Guide
+# GriffinKit (`25tools`) — CI/CD Engineering Guide
 
-**Workflow File:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)  
-**Target Platform:** Cloudflare Workers + D1 (`griffinkit-db`) + Static Assets (`./out`)
+[![CI/CD](https://github.com/ErevosShade/25tools/actions/workflows/ci.yml/badge.svg)](https://github.com/ErevosShade/25tools/actions/workflows/ci.yml)
+
+**Workflow:** [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)  
+**Target Platform:** Cloudflare Workers (`worker/index.ts`) + D1 (`griffinkit-db`) + Static Assets (`./out`)  
+**Current Mode:** Option B-ready (`verify` CI active on GitHub Actions; `preview` / `deploy` CD gated behind `vars.ENABLE_CF_DEPLOY == 'true'`)
 
 ---
 
-## 1. Pipeline Overview
+## 1. Overview & Branching Strategy
 
-Every Pull Request and `main` push runs **4 parallel CI checks** followed by gated **CD**:
+All changes follow a strict **branch-and-PR** workflow defined in [`AGENTS.md`](../AGENTS.md):
+
+1. Create a feature branch (`dev` or `feat/<name>`) — never commit directly to `main`.
+2. Open a Pull Request targeting `main`.
+3. **4 parallel CI checks** validate types, lint, unit/edge-cache tests, and the Next.js static export (`123` routes).
+4. Once all checks pass and the PR is merged to `main`, production deployment ships to `griffinkit.tech`.
 
 ```text
-  PR opened / updated (`pull_request` -> main)  OR  PR merged (`push` -> main)
-        │
-        ├──▶ [Typecheck (tsc)]                 (npm run typecheck)
-        ├──▶ [Lint (ESLint)]                   (npm run lint)
-        ├──▶ [Unit Tests (Vitest)]             (npm test)
-        └──▶ [Build Static Export (Next.js)]   (npm run build -> upload ./out)
-                    │
-                    ▼ (all 4 pass AND ENABLE_CF_DEPLOY == 'true')
-        ├── PR:   [Deploy PR Preview (Cloudflare)]   (wrangler versions upload --preview-alias pr-<number>)
-        └── main: [Deploy Production (Cloudflare)]   (wrangler deploy -> griffinkit.tech)
+  feat/* branch ──▶ PR opened/updated (`pull_request` -> main)
+                          │
+        ┌─────────────────┼─────────────────┬──────────────────────┐
+        ▼                 ▼                 ▼                      ▼
+  [Typecheck (tsc)]  [Lint (ESLint)]  [Unit Tests (Vitest)]  [Build Static Export (Next.js)]
+        │                 │                 │                      │
+        └─────────────────┴─────────────────┴──────────────────────┘
+                                            │
+                          (All 4 pass + ENABLE_CF_DEPLOY == 'true')
+                                            │
+                ┌───────────────────────────┴───────────────────────────┐
+                ▼                                                       ▼
+      PR (`pull_request`):                                     Merge (`push` -> main):
+      [Deploy PR Preview (Cloudflare)]                         [Deploy Production (Cloudflare)]
+      wrangler versions upload --preview-alias pr-<num>        wrangler deploy -> griffinkit.tech
 ```
 
----
-
-## 2. Jobs Breakdown
-
-### Parallel CI Checks (Run on every PR & `main` push)
-1. **`Typecheck (tsc)`**: Runs `tsc --noEmit` across Next.js app, PDF Web Worker, and Cloudflare Worker.
-2. **`Lint (ESLint)`**: Runs `eslint` across all routes and components.
-3. **`Unit Tests (Vitest)`**: Runs `vitest run` (`tests/worker.test.ts` and `tests/pdf-ops.test.ts`).
-4. **`Build Static Export (Next.js)`**: Runs `next build` (`./out`) and uploads the `nextjs-static-out` artifact (retained 3 days).
-
-### Gated CD Jobs (`needs: [typecheck, lint, test, build]`)
-- **`Deploy PR Preview (Cloudflare)`** (`pull_request` only, when `vars.ENABLE_CF_DEPLOY == 'true'`): Downloads `nextjs-static-out` and publishes a PR preview via `wrangler versions upload --preview-alias pr-<number>`.
-- **`Deploy Production (Cloudflare)`** (`push` to `main` only, when `vars.ENABLE_CF_DEPLOY == 'true'`): Downloads `nextjs-static-out` and ships `./out` + `worker/index.ts` to `griffinkit.tech` via `wrangler deploy`.
+**Runtime & Tooling Baseline:**
+- **Runner:** `ubuntu-latest` with `Node.js 22` (`actions/setup-node@v4` + `npm` cache)
+- **Framework & Compiler:** Next.js `16.2.4` (`output: "export"`), TypeScript `^5`
+- **Testing & Linting:** Vitest `^3.2.7`, ESLint `^9` (`eslint-config-next`)
+- **Edge Deployment:** `cloudflare/wrangler-action@v3` + `wrangler.toml`
 
 ---
 
-## 3. One-Time Setup Checklist
+## 2. Workflow & Triggers Reference
 
-1. **Create a Cloudflare API Token:**
-   - **Cloudflare Dashboard → My Profile → API Tokens → Create Token** using **Edit Cloudflare Workers** (include Workers Scripts + D1 permissions). Copy the **API Token** and **Account ID**.
-2. **Add GitHub Repository Secrets:**
-   - **GitHub Repo → Settings → Secrets and variables → Actions → Secrets:** add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-3. **Enable Automated Deployments via Repository Variable:**
-   - **GitHub Repo → Settings → Secrets and variables → Actions → Variables:** add `ENABLE_CF_DEPLOY` = `true`.
-4. **Enable Branch Protection on `main`:**
-   - **GitHub Repo → Settings → Branches → Add branch protection rule** (`main`):
-     - Require a pull request before merging
-     - Require status checks to pass: `Typecheck (tsc)`, `Lint (ESLint)`, `Unit Tests (Vitest)`, `Build Static Export (Next.js)`
-5. **Prevent Duplicate Builds in Cloudflare:**
-   - Disable Cloudflare Dashboard's automatic Git builds once `ENABLE_CF_DEPLOY=true` is active so GitHub Actions owns the full test → build → deploy pipeline.
+| Job ID | Display Name in GitHub PRs | Trigger / Condition | Command(s) | Purpose |
+| :--- | :--- | :--- | :--- | :--- |
+| `typecheck` | `Typecheck (tsc)` | `pull_request` & `push` (`main`) | `npm run typecheck` | Strict TS check across app, Web Worker, and Cloudflare Worker |
+| `lint` | `Lint (ESLint)` | `pull_request` & `push` (`main`) | `npm run lint` | Enforces React 19 / Next.js / TS ESLint rules (`0` errors) |
+| `test` | `Unit Tests (Vitest)` | `pull_request` & `push` (`main`) | `npm test` | Runs `tests/worker.test.ts` & `tests/pdf-ops.test.ts` |
+| `build` | `Build Static Export (Next.js)` | `pull_request` & `push` (`main`) | `npm run build` | Exports static site to `./out` & uploads `nextjs-static-out` artifact |
+| `preview` | `Deploy PR Preview (Cloudflare)` | `needs: [4 CI jobs]` + `pull_request` + `ENABLE_CF_DEPLOY == 'true'` | `wrangler versions upload --preview-alias pr-<num>` | Publishes isolated PR preview URL |
+| `deploy` | `Deploy Production (Cloudflare)` | `needs: [4 CI jobs]` + `push` (`main`) + `ENABLE_CF_DEPLOY == 'true'` | `wrangler deploy` | Deploys `./out` + `worker/index.ts` to `griffinkit.tech` |
+
+**Security / Permissions:**
+- Workflow-level least privilege: `permissions: contents: read`.
 
 ---
 
-## 4. Local Pre-Push Verification
+## 3. Secrets, Variables & Branch Protection
+
+Never store credentials in code or docs. Configure these in **GitHub Repo → Settings → Secrets and variables → Actions**:
+
+| Type | Name | Required Value / Purpose |
+| :--- | :--- | :--- |
+| **Secret** | `CLOUDFLARE_API_TOKEN` | Cloudflare API token with **Edit Cloudflare Workers** + D1 permissions |
+| **Secret** | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account identifier |
+| **Variable** | `ENABLE_CF_DEPLOY` | Set to `true` to activate `preview` and `deploy` jobs (Option B) |
+
+**Recommended Branch Protection (`main`):**
+- Enable **Require a pull request before merging**.
+- Enable **Require status checks to pass before merging** and mark all 4 CI checks required:
+  - `Typecheck (tsc)`
+  - `Lint (ESLint)`
+  - `Unit Tests (Vitest)`
+  - `Build Static Export (Next.js)`
+- Disable Cloudflare Dashboard's automatic Git builds once `ENABLE_CF_DEPLOY=true` so Cloudflare does not run duplicate un-gated builds.
+
+---
+
+## 4. Environments, Artifacts & Rollback Runbook
+
+### Environments
+- **PR Preview (`pr-<number>`):** Built once in `build`, uploaded via `wrangler versions upload --preview-alias pr-<number>`. Shares the `griffinkit-db` D1 binding in `wrangler.toml` — avoid load-testing `/api/shorten` against preview URLs.
+- **Production (`griffinkit.tech`):** Deployed only on `push` to `main` after all 4 CI checks succeed.
+- **Artifacts:** `nextjs-static-out` (`out/`) is retained for `3` days so `preview` and `deploy` reuse the verified build without recompiling.
+
+### Rollback Runbook
+1. **Preferred (Git-tracked rollback):**
+   - Revert the offending PR in GitHub (`git revert <merge-sha>` on a new branch → open PR → merge to `main`). CI re-verifies and redeploys cleanly.
+2. **Emergency Worker Rollback (under 30 seconds):**
+   - In Cloudflare Dashboard → **Workers & Pages → `25tools` → Deployments**, select the previous known-good version and click **Rollback** (or run `npx wrangler rollback` locally).
+
+---
+
+## 5. Local Pre-Push Verification & Troubleshooting
+
+Run the exact CI commands locally before pushing:
 
 ```bash
 npm run typecheck
@@ -63,3 +105,19 @@ npm run lint
 npm test
 npm run build
 ```
+
+### Known Failure Modes & Fixes
+- **`wrangler preview` fails with missing `previews` D1 binding:** Ensure `[[previews.d1_databases]]` (`binding = "DB"`, `database_id`) exists in [`wrangler.toml`](../wrangler.toml).
+- **`vitest` install fails with `ERESOLVE` on `@types/node@^20`:** Pin `vitest@^3.2.4` (Vitest 5 requires `@types/node >= 22`).
+- **PR `preview` / `deploy` jobs show `skipped` in GitHub:** Confirm `ENABLE_CF_DEPLOY` is set to `true` under Actions **Variables** (not Secrets) and both Cloudflare secrets are populated.
+
+---
+
+## 6. CI/CD Decision Log (Before → After & Why)
+
+| Date | What Was Before | What Changed | Why We Changed It |
+| :--- | :--- | :--- | :--- |
+| **2026-12-28** | Direct Cloudflare Git auto-builds (`npm run build` → `wrangler deploy`) with no automated test/lint gates | Introduced GitHub Actions CI/CD in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) + branch-PR workflow in [`AGENTS.md`](../AGENTS.md) | Direct Cloudflare builds skipped `tsc`, `eslint` (`22` errors existed), and `vitest` tests, and couldn't block broken PRs before merge. |
+| **2026-12-28** | Sequential `verify` job running all 4 checks in one `~2m 10s` VM | Split `verify` into 4 parallel named jobs: `Typecheck (tsc)`, `Lint (ESLint)`, `Unit Tests (Vitest)`, `Build Static Export (Next.js)` | Parallel runs cut CI wall time nearly in half (`~1m 06s`) and show exact per-check pass/fail status directly in GitHub PR checks. |
+| **2026-12-28** | Unconditional `deploy` step | Gated `preview` and `deploy` with `needs: [typecheck, lint, test, build]` and `vars.ENABLE_CF_DEPLOY == 'true'` | Prevents failed builds from deploying and stops CI from failing when Cloudflare secrets aren't configured (e.g., forks or pre-setup). |
+| **2026-12-28** | `wrangler.toml` only declared `[[d1_databases]]` | Added `[[previews.d1_databases]]` in [`wrangler.toml`](../wrangler.toml) | `npx wrangler preview` on PR #1 failed because Cloudflare Workers Previews require an explicit `previews.d1_databases` binding. |
