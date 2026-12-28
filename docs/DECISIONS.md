@@ -1,5 +1,22 @@
 # Architectural & SEO Decisions
 
+## 2026-12-28 — Singleflight Request Coalescing on URL Shortener Cache Misses
+
+### 1. What Decision Was Taken
+Added an in-isolate `singleflight()` helper in `worker/index.ts` (`inFlightRedirects` and `inFlightBotPreviews` `Map`s) to coalesce concurrent cache-miss lookups on `/s/[code]`:
+1. Concurrent redirect misses for the same short code share a D1 read and a cache write. Each successful redirect schedules its own click update via `ctx.waitUntil()`.
+2. Concurrent crawler misses for the same short code and short URL also share the Open Graph fetch.
+3. The shared result can serve requests as soon as the lookup or preview generation finishes. The map retains that result until the background cache write succeeds or fails. Each request checks the link expiry before using a shared result.
+
+### 2. Why It Was Taken
+- Keeping the result available through the cache write prevents another miss in the same isolate from repeating the D1 read or Open Graph fetch while that write is pending. Cleaning up after a failed write lets the next miss retry.
+- Sharing plain data lets each request construct its own response and track each redirect independently. The maps live in Worker memory, so different isolates may each perform their own lookup.
+
+### 3. Alternatives Rejected & Why
+- Clearing the map when the lookup finishes leaves a window before the cache write completes. Waiting for the cache write before responding closes that window but adds write latency to the first redirect or preview.
+- Durable Objects could coordinate across isolates. That adds a service dependency and a network hop for a workload that currently needs only per-isolate coalescing.
+- Sharing the click update would undercount simultaneous redirects.
+
 ## 2026-12-28 — PDF Web Worker Offloading, ESLint/Vitest Hardening & GitHub CI/CD
 
 ### 1. What Decision Was Taken

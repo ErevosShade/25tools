@@ -247,8 +247,32 @@ type WorkerCtx = { waitUntil(promise: Promise<unknown>): void };
 
 const MAX_EDGE_CACHE_TTL_SEC = 86400;
 
+const inFlightRedirects = new Map<string, Promise<{ originalUrl: string; expiresAt: string | null } | null>>();
+const inFlightBotPreviews = new Map<string, Promise<{ html: string; expiresAt: string | null } | null>>();
+
 function getDefaultCache(): Cache {
   return (caches as unknown as { default: Cache }).default;
+}
+
+async function singleflight<T>(
+  inFlight: Map<string, Promise<T>>,
+  key: string,
+  ctx: WorkerCtx | undefined,
+  fill: () => Promise<{ value: T; cacheWrite?: Promise<void> }>
+): Promise<T> {
+  const existing = inFlight.get(key);
+  if (existing) {
+    return existing;
+  }
+
+  const pendingFill = Promise.resolve().then(fill);
+  const result = pendingFill.then(({ value }) => value);
+  inFlight.set(key, result);
+
+  // Keep the shared result available until the background cache write settles.
+  const cacheWrite = pendingFill.then(({ cacheWrite }) => cacheWrite, () => undefined);
+  await runInBackground(ctx, cacheWrite.finally(() => inFlight.delete(key)));
+  return result;
 }
 
 async function runInBackground(ctx: WorkerCtx | undefined, promise: Promise<unknown>): Promise<void> {
@@ -296,6 +320,16 @@ function buildRedirectResponse(targetUrl: string): Response {
   });
 }
 
+function buildBotPreviewResponse(html: string, ttlSeconds: number): Response {
+  return new Response(html, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": `public, max-age=${Math.min(3600, ttlSeconds)}, s-maxage=${ttlSeconds}`,
+    },
+  });
+}
+
 async function handleBotPreview(
   code: string,
   shortUrl: string,
@@ -314,24 +348,25 @@ async function handleBotPreview(
   }
 
   try {
-    const row = await lookupActiveShortUrl(code, env);
-    if (!row?.original_url) {
-      return new Response("Short link not found.", { status: 404 });
-    }
+    // Coalesce concurrent cache-miss lookups and external OG fetches per isolate.
+    const resolved = await singleflight(inFlightBotPreviews, `${code}\0${shortUrl}`, ctx, async () => {
+      const row = await lookupActiveShortUrl(code, env);
+      if (!row?.original_url) {
+        return { value: null };
+      }
 
-    const ttlSeconds = getCacheTtlSeconds(row.expires_at);
-    if (ttlSeconds <= 0) {
-      return new Response("Short link not found.", { status: 404 });
-    }
+      const og = await fetchOgMetadata(row.original_url);
+      const ttlSeconds = getCacheTtlSeconds(row.expires_at);
+      if (ttlSeconds <= 0) {
+        return { value: null };
+      }
+      const safeTitle = escapeHtml(og.title);
+      const safeDesc = escapeHtml(og.description);
+      const safeTarget = escapeHtml(row.original_url);
+      const safeShort = escapeHtml(shortUrl);
+      const safeImage = og.image ? escapeHtml(og.image) : null;
 
-    const og = await fetchOgMetadata(row.original_url);
-    const safeTitle = escapeHtml(og.title);
-    const safeDesc = escapeHtml(og.description);
-    const safeTarget = escapeHtml(row.original_url);
-    const safeShort = escapeHtml(shortUrl);
-    const safeImage = og.image ? escapeHtml(og.image) : null;
-
-    const html = `<!doctype html>
+      const html = `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
@@ -353,16 +388,21 @@ async function handleBotPreview(
 </body>
 </html>`;
 
-    const response = new Response(html, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": `public, max-age=${Math.min(3600, ttlSeconds)}, s-maxage=${ttlSeconds}`,
-      },
+      return {
+        value: { html, expiresAt: row.expires_at },
+        cacheWrite: cache.put(cacheKey, buildBotPreviewResponse(html, ttlSeconds)),
+      };
     });
 
-    await runInBackground(ctx, cache.put(cacheKey, response.clone()));
-    return response;
+    if (!resolved) {
+      return new Response("Short link not found.", { status: 404 });
+    }
+
+    const ttlSeconds = getCacheTtlSeconds(resolved.expiresAt);
+    if (ttlSeconds <= 0) {
+      return new Response("Short link not found.", { status: 404 });
+    }
+    return buildBotPreviewResponse(resolved.html, ttlSeconds);
   } catch (err) {
     console.error("Bot OG preview error:", err);
     return new Response("Internal server error.", { status: 500 });
@@ -389,31 +429,39 @@ async function handleRedirect(code: string, env: Env, ctx?: WorkerCtx): Promise<
       await runInBackground(ctx, cache.delete(cacheKey));
     }
 
-    const row = await lookupActiveShortUrl(code, env);
-    if (!row?.original_url) {
-      return new Response("Short link not found.", { status: 404 });
-    }
+    // Coalesce concurrent cache-miss D1 reads while keeping click counting per request.
+    const resolved = await singleflight(inFlightRedirects, code, ctx, async () => {
+      const row = await lookupActiveShortUrl(code, env);
+      if (!row?.original_url) {
+        return { value: null };
+      }
 
-    const ttlSeconds = getCacheTtlSeconds(row.expires_at);
-    if (ttlSeconds <= 0) {
-      return new Response("Short link not found.", { status: 404 });
-    }
+      const ttlSeconds = getCacheTtlSeconds(row.expires_at);
+      if (ttlSeconds <= 0) {
+        return { value: null };
+      }
 
-    const cacheEntry = new Response(null, {
-      status: 307,
-      headers: {
-        Location: row.original_url,
-        "Cache-Control": `public, max-age=${ttlSeconds}`,
-        ...(row.expires_at ? { "X-Expires-At": row.expires_at } : {}),
-      },
+      const cacheEntry = new Response(null, {
+        status: 307,
+        headers: {
+          Location: row.original_url,
+          "Cache-Control": `public, max-age=${ttlSeconds}`,
+          ...(row.expires_at ? { "X-Expires-At": row.expires_at } : {}),
+        },
+      });
+
+      return {
+        value: { originalUrl: row.original_url, expiresAt: row.expires_at },
+        cacheWrite: cache.put(cacheKey, cacheEntry),
+      };
     });
 
-    await runInBackground(
-      ctx,
-      Promise.all([cache.put(cacheKey, cacheEntry), incrementClickCount(code, env)])
-    );
+    if (!resolved || getCacheTtlSeconds(resolved.expiresAt) <= 0) {
+      return new Response("Short link not found.", { status: 404 });
+    }
 
-    return buildRedirectResponse(row.original_url);
+    await runInBackground(ctx, incrementClickCount(code, env));
+    return buildRedirectResponse(resolved.originalUrl);
   } catch (err) {
     console.error("GET /s/[code] error:", err);
     return new Response("Internal server error.", { status: 500 });
