@@ -1,5 +1,25 @@
 # Architectural & SEO Decisions
 
+## 2026-12-30 — Client-Side PSD to JPG/PNG Converter with Layer Preview & Export (`ag-psd` + Web Worker)
+
+### 1. What Decision Was Taken
+Added a 100% browser-based **PSD to JPG & PNG Converter** (`/tools/psd-converter`) using `ag-psd` with `useImageData: true` inside a dedicated Web Worker (`workers/psd.worker.ts`, `lib/psdOps.ts`, `lib/psdWorkerClient.ts`, `lib/psdCanvas.ts`):
+1. **Pure `ImageData` Decoding in Web Worker**: Configures `ag-psd` via `initializeCanvas` so RLE/ZIP decompression and color-mode conversion (RGB, CMYK, Grayscale, 16-bit, 32-bit float) run off the main thread and transfer raw RGBA buffers back with zero-copy `Transferable` `ArrayBuffer`s. Sending the `File` handle directly to `workers/psd.worker.ts` avoids main-thread `arrayBuffer()` + `slice(0)` RAM duplication.
+2. **Automatic Device- & Size-Aware Heavy Mode with On-Demand Layer Decoding**: Automatically selects **Standard Mode** or **Heavy Mode** based on device capability and file size, surfaced via a read-only status badge (`Standard Mode`, `Heavy Mode · Low-RAM / Mobile` above `40 MB` on mobile/touch or `deviceMemory <= 4`, and `Heavy Mode · Large File` above `200 MB` on desktop). Heavy Mode passes `useRawData: true`, `skipLinkedFilesData: true`, and `imageResourcesWhitelist: []` to `readPsd`, decodes only the flattened composite via `getCompositeImageData`, and decodes individual layers one at a time on demand via `getLayerImageData` (`decodePsdLayerInWorker`) when the user previews or downloads a specific layer.
+3. **Mobile-Safe Canvas Downscaling & Chunked Thumbnails**: Uses `createImageBitmap(..., { resizeWidth, resizeHeight })` in `lib/psdCanvas.ts` to scale oversized previews and `Max 2048px` / `Max 1280px` exports without allocating full-resolution GPU `<canvas>` surfaces first, and generates Standard Mode thumbnails in small batches of 3.
+4. **Composite & Custom Layer Stack Rendering**: Uses the PSD's embedded composite when present, falls back automatically to painter's-order layer compositing when a PSD lacks an embedded composite, and lets users toggle individual layer visibility to customize the flattened export.
+5. **Individual Layer Preview & Export**: Displays the full layer hierarchy (top-most first) with thumbnails, an interactive inspector preview, search filtering, batch download, and a choice between **Trimmed** (layer bounds) or **Full Canvas** (document-aligned) export in PNG, JPG, or WebP.
+
+### 2. Why It Was Taken
+- **Zero-Backend & Privacy**: Browsers cannot natively decode `.psd`/`.psb` files via `<img>`/`<canvas>`. Parsing locally in a Web Worker preserves GriffinKit's static-export (`output: "export"`), zero-server-upload architecture and avoids server bandwidth/compute costs for large Photoshop files.
+- **UI Responsiveness**: Offloading PSD channel decompression to `workers/psd.worker.ts` prevents main-thread freezes on multi-layer, multi-megabyte `.psd` documents, matching the existing `workers/pdf.worker.ts` pattern.
+- **Color Mode Coverage**: `ag-psd` handles RGB, CMYK, Grayscale, Indexed, Lab, and 16/32-bit PSDs out of the box with a small dependency footprint (`pako` + `base64-js`, MIT license).
+
+### 3. Alternatives Rejected & Why
+- **Server-Side Conversion (ImageMagick / `sharp` API route)**: Rejected because GriffinKit builds as a static export (`output: "export"`) with no file-processing backend, and uploading large PSDs would add server cost and violate client-side privacy.
+- **`@webtoon/psd`**: Rejected because it has narrower support for older/non-8-bit/CMYK PSD variants and lacks active maintenance compared to `ag-psd`.
+- **Main-Thread-Only PSD Parsing**: Rejected because decoding large multi-layer PSDs synchronously blocks UI interactions and animations.
+
 ## 2026-12-28 — Singleflight Request Coalescing on URL Shortener Cache Misses
 
 ### 1. What Decision Was Taken
