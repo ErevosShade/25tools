@@ -731,18 +731,63 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .workspace-footer { margin-top: auto; border-top: 1px solid var(--line); background: var(--rail); }
 
-.workspace-footer > div {
+.workspace-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: 22px 18px;
+}
+
+.workspace-footer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 20px;
-  padding-block: 18px;
+  gap: 12px 20px;
 }
 
-.footer-brand { color: var(--ink); font-weight: 740; letter-spacing: -.045em; }
-.workspace-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 16px; color: var(--muted); font-size: .82rem; }
-.workspace-footer nav a { display: inline-flex; gap: 3px; align-items: center; }
+.footer-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.footer-identity .workspace-brand { font-size: 1.12rem; gap: 7px; }
+.footer-identity .brand-mark { width: 24px; height: 24px; }
+.footer-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.4;
+  max-width: none;
+}
+.footer-tagline span { width: 7px; height: 7px; border-radius: 50%; background: #8fc7a8; flex-shrink: 0; }
+
+.footer-cta { min-height: 36px; padding: 6px 13px; font-size: .82rem; font-weight: 660; }
+
+.workspace-footer-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.workspace-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.footer-copy { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; max-width: none; }
+.workspace-footer-bottom nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: .8rem; }
+.workspace-footer nav a { display: inline-flex; align-items: center; gap: 3px; }
 .workspace-footer nav a:hover { color: var(--accent); }
 
 @media (max-width: 1210px) {
