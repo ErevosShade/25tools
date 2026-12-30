@@ -251,8 +251,8 @@ export default function PdfMergerPage() {
 
   return (
     <ToolPageWrapper
-      toolName="PDF Merger"
-      description="Combine two or more PDFs in the order you choose. Your files stay on this device."
+      toolName="Merge PDF Files Online"
+      description="Add two or more PDFs, drag them into order and download one combined file. Your documents stay on this device."
       guide={guide}
     >
       <div className="flex flex-col gap-5">

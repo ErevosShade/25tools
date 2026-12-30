@@ -526,6 +526,34 @@ body:has(dialog[open]) { overflow: hidden; }
 .favorite-button:hover { background: var(--hover); }
 .favorite-button:hover, .favorite-button svg[data-active="true"] { color: var(--accent); }
 
+/* Individual transforms preserve positioning and avoid layout shifts. */
+.workspace-site :is(button, [role="button"], .workspace-button, .workspace-icon-button, .directory-card):where(:not(:disabled, [aria-disabled="true"], [aria-roledescription="sortable"], [draggable="true"])) {
+  transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms,
+    translate 160ms ease-out, scale 130ms ease-out;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      translate: 0 -1px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 10%);
+    }
+  }
+
+  &:active {
+    translate: 0 1px;
+    scale: .975;
+    box-shadow: inset 0 0 0 2px var(--accent);
+    transition-duration: 65ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &:hover, &:active {
+      transition: none;
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
 .category-card { padding: 14px; }
 .category-card-heading { display: flex; align-items: center; gap: 10px; padding-block: 2px 12px; }
 .category-card-heading > div { flex: 1; min-width: 0; }
