@@ -4,6 +4,8 @@ import { useState }  from "react";
 import Link          from "next/link";
 import { usePathname } from "next/navigation";
 import { Badge }     from "@/components/ui/Badge";
+import { CategoryIcon } from "./ToolDirectory";
+import { FavoriteButton } from "./Favorites";
 import { cn }        from "@/lib/utils";
 import { jsonLd }    from "@/lib/jsonLd";
 import { TOOLS} from "@/lib/tools";
@@ -152,11 +154,13 @@ export function ToolPageWrapper({
 
         {/* ══ 2. Header ════════════════════════════════════════ */}
         <div className="flex flex-col gap-3">
-          <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div className="tool-title">
+            {toolData && <CategoryIcon category={toolData.category} slug={toolData.slug} />}
             <h1 className="workspace-page-title">
               {toolName}
             </h1>
             <Badge variant={isFree ? "free" : "pro"} />
+            {toolData && <FavoriteButton slug={toolData.slug} name={toolData.name} />}
           </div>
           <p className="text-[16px] font-[400] text-[#6B6B6B] leading-relaxed m-0 max-w-none">
             {description}

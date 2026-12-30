@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -70,6 +71,8 @@ export default function JsonFormatterPage() {
       setError(e instanceof Error ? e.message : "Invalid JSON");
     }
   }, []);
+
+  useHomeFile((_, text) => handleInputChange(text));
 
   // ── Format (pretty-print) ──
   const handleFormat = useCallback(() => {

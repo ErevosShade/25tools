@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { useState } from "react";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +41,8 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
 
 export default function WordCounterPage() {
   const [text, setText] = useState("");
+  useHomeFile((_, text) => setText(text));
+
   const stats = useMemo(() => getStats(text), [text]);
 
   return (

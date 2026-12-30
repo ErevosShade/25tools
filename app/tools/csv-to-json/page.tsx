@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -95,6 +96,8 @@ const SAMPLE_CSV = `id,name,role,active
 
 export default function CsvToJsonPage() {
   const [input, setInput] = useState("");
+  useHomeFile((_, text) => setInput(text));
+
   const [delimiter, setDelimiter] = useState(",");
   const [hasHeader, setHasHeader] = useState(true);
   const [inferTypes, setInferTypes] = useState(true);

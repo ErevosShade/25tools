@@ -9,7 +9,8 @@ function subscribe(callback: () => void) {
   return () => window.removeEventListener("hashchange", callback);
 }
 
-function getCategory(): ToolCategory | "All" {
+function getCategory(): ToolCategory | "All" | "Favorites" {
+  if (window.location.hash === "#favorites") return "Favorites";
   return TOOL_CATEGORIES.find((category) => window.location.hash === `#${CATEGORY_IDS[category]}`) ?? "All";
 }
 

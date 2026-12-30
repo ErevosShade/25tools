@@ -6,6 +6,7 @@ import {
   extractPdfPagesInWorker,
   splitAllPdfPagesInWorker,
 } from "@/lib/pdfWorkerClient";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -64,6 +65,8 @@ export default function PdfSplitterPage() {
       setError("Could not read PDF file. It may be corrupted or encrypted.");
     }
   }, []);
+
+  useHomeFile(([file]) => loadFile(file));
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {

@@ -79,15 +79,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor:   "#F7F6F1",
+  themeColor:   "#161513",
   width:        "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          `try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.remove("dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#f7f5f0")}}catch{}`,
+        }} />
         <link rel="search" type="application/opensearchdescription+xml" title="GriffinKit" href="/opensearch.xml" />
         <script
           type="application/ld+json"

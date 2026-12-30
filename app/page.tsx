@@ -1,30 +1,24 @@
-"use client";
-
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, GitFork, ShieldCheck } from "lucide-react";
-import { useMemo, useState } from "react";
-import { CategoryIcon, DirectorySearch, ToolGrid } from "@/components/tools/ToolDirectory";
-import { useDirectorySearchShortcut } from "@/components/tools/useDirectorySearchShortcut";
-import { CATEGORY_IDS, searchTools } from "@/lib/tool-discovery";
+import { ArrowRight, Grid2X2, Search, Zap } from "lucide-react";
+import { CategoryIcon, ToolGrid } from "@/components/tools/ToolDirectory";
+import { FileDrop } from "@/components/tools/FileDrop";
+import { SearchTrigger } from "@/components/ui/CommandSearch";
+import { CATEGORY_IDS } from "@/lib/tool-discovery";
 import { CATEGORY_COUNTS, TOOLS, TOOL_CATEGORIES } from "@/lib/tools";
 
-const QUICK_ACTIONS = [
-  { slug: "pdf-splitter", label: "Split a PDF" },
-  { slug: "image-resizer", label: "Resize an image" },
-  { slug: "qr-generator", label: "Generate a QR code" },
-];
-
-const POPULAR_SLUGS = ["image-compressor", "pdf-merger", "json-formatter", "jwt-reader"];
-const popularTools = POPULAR_SLUGS.flatMap((slug) => TOOLS.filter((tool) => tool.slug === slug));
+const quickTools = [
+  "image-compressor", "pdf-merger", "json-formatter", "qr-generator",
+  "word-counter", "password-generator", "image-resizer", "pdf-splitter",
+].flatMap((slug) => TOOLS.filter((tool) => tool.slug === slug));
 
 const FAQS = [
   {
     question: "Where are my files processed?",
-    answer: "Image and PDF tools process your files directly in your browser. The URL shortener sends the destination URL to create a shareable link.",
+    answer: "The file picker, image tools and PDF tools work in your browser. The URL shortener sends the destination URL to create a shareable link.",
   },
   {
     question: "Do I need an account?",
-    answer: "No. You can open any tool and start using it for free, without an account.",
+    answer: "No. Every tool is free to use without an account. Your favorite tools are saved in this browser.",
   },
   {
     question: "Is GriffinKit open source?",
@@ -33,115 +27,84 @@ const FAQS = [
 ];
 
 export default function HomePage() {
-  const [query, setQuery] = useState("");
-  const searchRef = useDirectorySearchShortcut();
-  const results = useMemo(() => searchTools(query), [query]);
-  const searching = Boolean(query.trim());
-
   return (
     <div className="workspace-container home-layout">
       <section className="home-hero" aria-labelledby="home-heading">
         <div className="home-intro">
-          <p className="home-note"><ShieldCheck size={16} aria-hidden="true" /> {TOOLS.length} free tools · No sign-up</p>
-          <h1 id="home-heading">Good tools.<br /><span>Less busywork.</span></h1>
+          <p className="home-note"><span /> Runs in your browser</p>
+          <h1 id="home-heading">
+            One tab.<br />
+            <span className="hero-highlight">
+              <mark>{TOOLS.length} tools.</mark>
+              <svg aria-hidden="true" viewBox="0 0 52 55" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+                <path d="M4 23 13 4M17 33 40 16M24 46l22-1" />
+              </svg>
+            </span>
+          </h1>
           <p className="home-description">
-            Compress an image, merge a PDF, clean up code, and get back to what you were doing.
+            Compress images, merge PDFs, format code, and more. <strong>All free. No sign-up.</strong>
           </p>
-          <DirectorySearch query={query} onChange={setQuery} inputRef={searchRef} shortcut />
-          <Link className="workspace-link" prefetch={false} href="/tools">
-            Browse all tools <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-
-        <section className="quick-panel" aria-labelledby="quick-heading">
-          <div className="quick-sheet">
-            <h2 id="quick-heading">Quick actions</h2>
-            <ul>
-              {QUICK_ACTIONS.map(({ slug, label }) => {
-                const tool = TOOLS.find((entry) => entry.slug === slug);
-                if (!tool) return null;
-
-                return (
-                  <li key={slug}>
-                    <Link prefetch={false} href={`/tools/${slug}`}>
-                      <CategoryIcon category={tool.category} />
-                      {label}
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <div className="home-actions">
+            <Link className="workspace-button primary-button" prefetch={false} href="/tools">
+              Browse all tools <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+            <SearchTrigger className="workspace-button">
+              <Search size={16} aria-hidden="true" /> Search tools <kbd aria-hidden="true">/</kbd>
+            </SearchTrigger>
           </div>
-        </section>
+        </div>
+        <FileDrop />
       </section>
 
-      {searching ? (
-        <section className="workspace-section" aria-labelledby="home-results">
-          <div className="section-heading">
-            <h2 id="home-results">Search results</h2>
-            <span className="result-count" role="status">{results.length} {results.length === 1 ? "tool" : "tools"}</span>
-          </div>
-          {results.length ? (
-            <ToolGrid tools={results} />
-          ) : (
-            <div className="workspace-empty">
-              <p>No tools match “{query.trim()}”.</p>
-              <button type="button" className="workspace-link" onClick={() => setQuery("")}>Clear search</button>
-            </div>
-          )}
-        </section>
-      ) : (
-        <>
-          <section className="workspace-section" aria-labelledby="featured-heading">
-            <div className="section-heading">
-              <h2 id="featured-heading">Popular tools</h2>
-              <Link className="workspace-link" prefetch={false} href="/tools">View all <ArrowRight size={16} aria-hidden="true" /></Link>
-            </div>
-            <ToolGrid tools={popularTools} featured />
-          </section>
+      <section className="workspace-section" aria-labelledby="quick-heading">
+        <div className="section-heading">
+          <h2 id="quick-heading"><Zap size={22} aria-hidden="true" /> Quick actions</h2>
+          <Link className="workspace-link" prefetch={false} href="/tools">View all tools <ArrowRight size={15} aria-hidden="true" /></Link>
+        </div>
+        <ToolGrid tools={quickTools} featured />
+      </section>
 
-          <section className="workspace-section" aria-labelledby="categories-heading">
-            <div className="section-heading"><h2 id="categories-heading">Browse by category</h2></div>
-            <ul className="category-grid">
-              {TOOL_CATEGORIES.map((category) => (
-                <li className="category-card" key={category}>
-                  <a className="category-card-heading" href={`/tools#${CATEGORY_IDS[category]}`}>
-                    <CategoryIcon category={category} />
-                    <div>
-                      <h3>{category}</h3>
-                      <p>{CATEGORY_COUNTS[category]} tools</p>
-                    </div>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </a>
-                  <ul className="category-tool-list">
-                    {TOOLS.filter((tool) => tool.category === category).slice(0, 3).map((tool) => (
-                      <li key={tool.slug}><Link prefetch={false} href={`/tools/${tool.slug}`}>{tool.name}</Link></li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="home-faq" aria-labelledby="faq-heading">
-            <div>
-              <h2 id="faq-heading">A few common questions</h2>
-              <a className="workspace-link" href="https://github.com/ErevosShade/25tools">
-                <GitFork size={16} aria-hidden="true" /> View on GitHub
+      <section className="workspace-section" aria-labelledby="categories-heading">
+        <div className="section-heading">
+          <h2 id="categories-heading"><Grid2X2 size={21} aria-hidden="true" /> Browse by category</h2>
+        </div>
+        <ul className="category-grid">
+          {TOOL_CATEGORIES.map((category) => (
+            <li className="category-card" key={category}>
+              <a className="category-card-heading" href={`/tools#${CATEGORY_IDS[category]}`}>
+                <CategoryIcon category={category} />
+                <div>
+                  <h3>{category}</h3>
+                  <p>{CATEGORY_COUNTS[category]} tools</p>
+                </div>
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-            </div>
-            <div className="faq-list">
-              {FAQS.map(({ question, answer }) => (
-                <details key={question}>
-                  <summary>{question}</summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
+              <ul className="category-tool-list">
+                {TOOLS.filter((tool) => tool.category === category).slice(0, 3).map((tool) => (
+                  <li key={tool.slug}><Link prefetch={false} href={`/tools/${tool.slug}`}>{tool.name}</Link></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          <li>
+            <Link prefetch={false} href="/tools" className="all-categories-link">
+              All {TOOLS.length} tools <ArrowRight size={20} aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="home-faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Common questions</h2>
+        <div className="faq-list">
+          {FAQS.map(({ question, answer }) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

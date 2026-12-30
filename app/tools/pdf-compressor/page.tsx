@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,8 @@ export default function PdfCompressorPage() {
     setError(null);
     setProgress(0);
   }, []);
+
+  useHomeFile(([file]) => handleFile(file));
 
   const selectPreset = (p: Exclude<Preset, "custom">) => {
     setPreset(p);

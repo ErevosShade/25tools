@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import imageCompression from "browser-image-compression";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,13 @@ interface CompressedItem {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────
+const ALLOWED         = ["image/jpeg", "image/png", "image/webp"];
+const MAX_MB          = 50;
+const MAX_BATCH_MB    = 500;
+const MAX_FILES       = 20;
+const MAX_BYTES       = MAX_MB * 1024 * 1024;
+const MAX_BATCH_BYTES = MAX_BATCH_MB * 1024 * 1024;
+
 function uid() { return Math.random().toString(36).slice(2, 9); }
 
 function formatBytes(b: number) {
@@ -97,14 +105,6 @@ export default function ImageCompressorPage() {
   const [progress,   setProgress]   = useState({ current: 0, total: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // 🆕 ADDED: limits
-  const ALLOWED         = ["image/jpeg", "image/png", "image/webp"];
-  const MAX_MB          = 50;
-  const MAX_BATCH_MB    = 500;
-  const MAX_FILES       = 20;
-  const MAX_BYTES       = MAX_MB * 1024 * 1024;
-  const MAX_BATCH_BYTES = MAX_BATCH_MB * 1024 * 1024;
-
   // ── Add files ──
   // 🆕 UPDATED: added per-file, batch, and file count validation
   const addFiles = useCallback(async (incoming: FileList | File[]) => {
@@ -133,21 +133,21 @@ export default function ImageCompressorPage() {
     }
 
     setResults([]);
-    const newItems: ImageItem[] = await Promise.all(
-      valid.map(async (file) => {
-        const { width, height } = await getDimensions(file);
-        return {
-          id:         uid(),
-          file,
-          previewUrl: URL.createObjectURL(file),
-          width,
-          height,
-        };
-      })
-    );
-    // 🆕 UPDATED: cap uses MAX_FILES constant
-    setImages((prev) => [...prev, ...newItems].slice(0, MAX_FILES));
+    try {
+      const dimensions = await Promise.all(valid.map(getDimensions));
+      const newItems: ImageItem[] = valid.map((file, index) => ({
+        id: uid(),
+        file,
+        previewUrl: URL.createObjectURL(file),
+        ...dimensions[index],
+      }));
+      setImages((prev) => [...prev, ...newItems].slice(0, MAX_FILES));
+    } catch {
+      setError("Could not read one of the images. Choose valid JPG, PNG or WebP files.");
+    }
   }, []);
+
+  useHomeFile(addFiles);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -228,7 +228,7 @@ export default function ImageCompressorPage() {
   return (
     <ToolPageWrapper
       toolName="Image Compressor"
-      description="Compress JPG, PNG and WebP images instantly in your browser. No upload limits, no server — your files never leave your device."
+      description="Compress JPG, PNG and WebP images in your browser. Your files stay on this device."
       category="Image"
       isFree={true}
       howItWorks={[

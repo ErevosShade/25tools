@@ -19,6 +19,7 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -159,6 +160,8 @@ export default function PdfMergerPage() {
       ...valid.map((file) => ({ id: uid(), file })),
     ]);
   }, []);
+
+  useHomeFile(addFiles);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();

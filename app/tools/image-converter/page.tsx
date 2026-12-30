@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +29,8 @@ export default function ImageConverterPage() {
     setFileName(file.name.replace(/\.[^/.]+$/, ""));
     setSrcUrl(URL.createObjectURL(file));
   }, []);
+
+  useHomeFile(([file]) => loadFile(file));
 
   const handleConvert = () => {
     if (!srcUrl) return;

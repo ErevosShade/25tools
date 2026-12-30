@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { Loader2 } from "lucide-react";
+import { useHomeFile } from "@/components/tools/useHomeFile";
 import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +53,8 @@ export default function ImageResizerPage() {
     img.onerror = () => setError("Could not read image.");
     img.src = url;
   }, []);
+
+  useHomeFile(([file]) => loadFile(file));
 
   const handleWidthChange = (val: number) => {
     const w = Math.max(1, val || 1);

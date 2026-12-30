@@ -1,6 +1,27 @@
 # Architectural & SEO Decisions
 
-## 2026-12-30 — GriffinKit workspace redesign
+## 2026-12-30 — GriffinKit homepage and tool navigation
+
+### Decision
+
+- Use Jellykit’s compact sidebar, Inter typography, warm neutrals and yellow emphasis as visual references. GriffinKit opens in dark mode and honors a saved light theme before the first paint. The headline reads the tool count from the catalog. An original inline SVG illustrates the file picker.
+- Render the homepage as a static page with interactive controls for search, file selection, navigation and favorites. A single command dialog serves the sidebar, hero and keyboard shortcuts. The library still supports inline search. The Favorites filter uses the existing fragment navigation and saves only tool identifiers in browser storage.
+- Match PDF, JPEG, PNG, WebP, CSV, JSON and TXT files locally. Pass the selection in memory to the chosen tool on client navigation. The destination consumes the selection once. Unclaimed selections expire after one minute. Multiple images route to compression and multiple PDFs to merging. Text previews accept a single file up to 1 MB to bound live parsing.
+
+### Rationale
+
+- The header, directory and tool controls use a common palette. The mobile drawer preserves space for the actual tool. Reusing Inter, the existing search index and native dialogs keeps the static export independent of a new service.
+- A file picker gives the hero a useful action. Matching a small set of formats lets each destination reuse its existing file or text handler. File contents stay out of URLs and persistent storage.
+
+### Alternatives considered
+
+- Removing light mode would discard a useful existing preference. A second palette needs only CSS variables and a small toggle.
+- A static mockup of a file drop would suggest an action that visitors could not complete. Uploading files to a service or persisting them in IndexedDB would add unnecessary data handling for a single navigation.
+- Account-based favorites would require sign-in and backend storage. Browser storage is sufficient for this device-local list.
+
+## 2026-12-30 — Initial GriffinKit workspace redesign
+
+The homepage and tool navigation entry above supersedes the original hero and file picker decisions.
 
 ### Decision
 
