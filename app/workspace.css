@@ -16,7 +16,7 @@
   --hero-paper: #fbf4f6;
   --hero-grid: #9e173a22;
   --hero-detail: #c98da0;
-  --topbar-height: 60px;
+  --topbar-height: 48px;
   background: var(--paper);
   color: var(--ink);
   font-feature-settings: normal;
@@ -203,6 +203,7 @@ html.dark body.workspace-site {
   cursor: pointer;
 }
 .workspace-icon-button { width: 35px; height: 35px; }
+.workspace-topbar .workspace-icon-button:not(.command-trigger) { width: 32px; height: 32px; }
 .workspace-button { min-height: 44px; padding: 8px 17px; font-size: .91rem; font-weight: 700; letter-spacing: -.02em; }
 .workspace-icon-button:hover, .workspace-button:hover { background: var(--hover); border-color: var(--hero-detail); }
 .primary-button { color: var(--brand-ink); background: var(--brand-gradient); border-color: transparent; box-shadow: inset 0 1px 0 #ffffff29; }
@@ -213,7 +214,7 @@ html.dark body.workspace-site {
 
 .workspace-shell:has(.workspace-location [aria-expanded="false"]) { display: block; }
 .workspace-shell:has(.workspace-location [aria-expanded="false"]) .workspace-sidebar { display: none; }
-.workspace-shell:has(.workspace-location [aria-expanded="false"]) .workspace-actions .command-trigger { display: inline-flex; margin-right: 10px; }
+.workspace-shell:has(.workspace-location [aria-expanded="false"]) .workspace-actions .command-trigger { display: inline-flex; height: 32px; margin-right: 10px; }
 
 .workspace-menu-panel {
   margin: 0 0 0 auto;
@@ -761,7 +762,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .workspace-shell { display: block; }
   .workspace-sidebar, .workspace-location { display: none; }
   .workspace-mobile-brand, .workspace-menu, .workspace-actions .command-trigger { display: inline-flex; }
-  .workspace-actions .command-trigger { height: 35px; }
+  .workspace-actions .command-trigger { height: 32px; }
   .repo-link { display: none; }
   .workspace-nav a, .nav-group summary { font-size: .91rem; padding: 10px 12px; gap: 12px; }
   .nav-group > div a { min-height: 40px; }
@@ -783,9 +784,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .library-search { flex-wrap: wrap; }
 }
 @media (max-width: 540px) {
-  .workspace-site { --topbar-height: 56px; }
+  .workspace-site { --topbar-height: 46px; }
   .workspace-container { padding-inline: 16px; }
-  .workspace-actions .command-trigger { width: 35px; padding: 0; }
+  .workspace-actions .command-trigger { width: 32px; padding: 0; }
   .command-trigger span, .command-trigger kbd { display: none; }
   .workspace-brand { font-size: 1.15rem; gap: 6px; }
   .brand-mark { width: 26px; height: 26px; }
