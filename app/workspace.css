@@ -1,4 +1,4 @@
-/* Warm neutrals, with one accent for primary actions and a color per category. */
+/* Warm neutrals, with a crimson-to-plum brand accent and a color per category. */
 .workspace-site {
   --paper: #f7f5f0;
   --rail: #f2efe8;
@@ -7,12 +7,15 @@
   --ink: #2a2723;
   --muted: #6a655d;
   --line: #dedbd3;
-  --accent: #81540a;
-  --gold: #f8d56c;
-  --accent-soft: #f8edca;
-  --hero-paper: #fcf6e4;
-  --hero-grid: #80540727;
-  --hero-detail: #b7964e;
+  --accent: #9e173a;
+  --brand: #b81b3b;
+  --brand-gradient: linear-gradient(135deg, #cc1b2d 0%, #831746 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #dd2438 0%, #991c52 100%);
+  --brand-ink: #fffefa;
+  --accent-soft: #f7e6ec;
+  --hero-paper: #fbf4f6;
+  --hero-grid: #9e173a22;
+  --hero-detail: #c98da0;
   --topbar-height: 60px;
   background: var(--paper);
   color: var(--ink);
@@ -27,12 +30,15 @@ html.dark body.workspace-site {
   --ink: #f0ede6;
   --muted: #afa99f;
   --line: #35332f;
-  --accent: #efd078;
-  --gold: #f3d170;
-  --accent-soft: #3b3422;
-  --hero-paper: #26231c;
-  --hero-grid: #edcd781f;
-  --hero-detail: #867345;
+  --accent: #f28ba6;
+  --brand: #c81d36;
+  --brand-gradient: linear-gradient(135deg, #cc1b2d 0%, #831746 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #e0253a 0%, #9c1d54 100%);
+  --brand-ink: #fffefa;
+  --accent-soft: #351d27;
+  --hero-paper: #21181c;
+  --hero-grid: #f28ba61f;
+  --hero-detail: #7d4558;
   background: var(--paper);
   color: var(--ink);
 }
@@ -199,8 +205,8 @@ html.dark body.workspace-site {
 .workspace-icon-button { width: 35px; height: 35px; }
 .workspace-button { min-height: 44px; padding: 8px 17px; font-size: .91rem; font-weight: 700; letter-spacing: -.02em; }
 .workspace-icon-button:hover, .workspace-button:hover { background: var(--hover); border-color: var(--hero-detail); }
-.primary-button { color: #211c11; background: var(--gold); border-color: #2a210c21; }
-.primary-button:hover { background: #ffdd80; border-color: #b49957; }
+.primary-button { color: var(--brand-ink); background: var(--brand-gradient); border-color: transparent; box-shadow: inset 0 1px 0 #ffffff29; }
+.primary-button:hover { background: var(--brand-gradient-hover); border-color: transparent; }
 .command-trigger { width: auto; padding-inline: 10px; font-size: .83rem; font-weight: 550; height: 40px; }
 .workspace-sidebar .command-trigger { margin: 16px 13px 10px; }
 .workspace-mobile-brand, .workspace-menu, .workspace-actions .command-trigger { display: none; }
@@ -319,9 +325,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .hero-highlight mark {
   display: block;
-  background: var(--gold);
+  background: var(--brand-gradient);
   border-radius: .105em;
-  color: #211d16;
+  color: var(--brand-ink);
   padding: 0 .135em .065em .095em;
 }
 .hero-highlight svg {
@@ -329,7 +335,7 @@ body:has(dialog[open]) { overflow: hidden; }
   width: .59em;
   right: -.7em;
   top: -.22em;
-  color: var(--gold);
+  color: var(--brand);
 }
 .home-description {
   max-width: 45ch;
@@ -371,13 +377,13 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .file-drop::after { inset: 9px; border-radius: 10px; border: 1px dashed var(--hero-detail); opacity: .8; }
 .file-drop[data-dragging="true"] { background: var(--accent-soft); outline: 2px solid var(--accent); }
-.folder-art { width: min(74%, 255px); color: var(--gold); margin-bottom: 15px; overflow: visible; filter: drop-shadow(0 5px 0 #120e041f); }
+.folder-art { width: min(74%, 255px); color: var(--accent); margin-bottom: 15px; overflow: visible; filter: drop-shadow(0 5px 0 #120e041f); }
 .folder-files { transition: transform .25s ease; }
 .file-drop:is(:hover, :focus-within, [data-dragging="true"]) .folder-files { transform: translateY(-7px); }
 .file-drop h2 { color: var(--ink); font-size: clamp(1.45rem, 2.15vw, 2.1rem); font-weight: 780; letter-spacing: -.04em; margin-bottom: 3px; }
 .file-drop p { color: var(--muted); font-size: .9rem; }
 .choose-button { margin-block: 17px 12px; min-height: 40px; color: var(--paper); background: var(--ink); border-color: transparent; }
-.choose-button:hover { background: var(--gold); color: #211c11; }
+.choose-button:hover { background: var(--brand-gradient); color: var(--brand-ink); }
 .file-drop .file-types { font-size: .74rem; font-weight: 530; letter-spacing: .015em; }
 .file-drop .file-error { color: var(--ink); font-weight: 600; font-size: .81rem; margin-top: 6px; }
 .file-drop .drop-name { max-width: 100%; overflow-wrap: anywhere; }
@@ -634,8 +640,8 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: .84rem;
   font-weight: 750;
   border-radius: 6px;
-  background: var(--gold);
-  color: #211c11;
+  background: var(--brand-gradient);
+  color: var(--brand-ink);
 }
 .guide-comparison {
   margin-block: 20px 10px;
@@ -710,12 +716,12 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .tool-workspace-panel input[type="range"] { accent-color: var(--accent); }
 .tool-workspace-panel :is(button, a):is(.bg-\[\#0A0A0A\], .bg-neutral-900).text-white {
-  background-color: var(--gold);
+  background: var(--brand-gradient);
   border-color: transparent;
-  color: #211c11;
+  color: var(--brand-ink);
   font-weight: 650;
 }
-.tool-workspace-panel button:is(.bg-\[\#0A0A0A\], .bg-neutral-900):enabled:hover { background-color: #ffdd80; }
+.tool-workspace-panel button:is(.bg-\[\#0A0A0A\], .bg-neutral-900):enabled:hover { background: var(--brand-gradient-hover); }
 .tool-workspace-panel button:is(.bg-\[\#0A0A0A\], .bg-neutral-900).text-white:disabled {
   background: var(--hover);
   color: var(--muted);
