@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -17,7 +18,7 @@ import { CATEGORY_COUNTS, TOOLS, TOOL_CATEGORIES } from "@/lib/tools";
 function Brand() {
   return (
     <Link prefetch={false} href="/" className="workspace-brand">
-      <span className="brand-mark" aria-hidden="true" />
+      <Image src="/logo.png" alt="" width={31} height={31} className="brand-mark" />
       GriffinKit
     </Link>
   );

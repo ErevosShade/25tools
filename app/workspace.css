@@ -98,8 +98,8 @@ html.dark body.workspace-site {
 .brand-mark {
   width: 31px;
   height: 31px;
-  background: var(--accent);
-  mask: url(/logo.png) center / contain no-repeat;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .workspace-sidebar .workspace-brand {
