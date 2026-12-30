@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/ui/Navbar";
+import "./workspace.css";
+import { Navbar, WorkspaceSidebar } from "@/components/ui/Navbar";
 import { Footer } from "@/components/ui/Footer";
 import { BASE_URL } from "@/lib/constants";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/jsonLd";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | GriffinKit",
   },
   description:
-    "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
+    "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more, with no sign-up.",
   keywords: [
     "free developer tools", "online tools", "json formatter",
     "image compressor", "pdf merger", "regex tester",
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     url:         BASE_URL,
     siteName:    "GriffinKit",
     title:       "GriffinKit — 100+ Free Online Tools for Developers",
-    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
+    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more, with no sign-up.",
     images: [
       {
         url:    "/og-image.png",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card:        "summary_large_image",
     title:       "GriffinKit — 100+ Free Online Tools for Developers",
-    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more — 100% client-side with no sign-up.",
+    description: "100+ free online tools for developers, designers, and writers. Format JSON, compress images, merge PDFs, and more, with no sign-up.",
     images:      ["/og-image.png"],
   },
 
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor:   "#FFFFFF",
+  themeColor:   "#F7F6F1",
   width:        "device-width",
   initialScale: 1,
 };
@@ -87,9 +88,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.variable} suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        <link rel="dns-prefetch"  href="https://fonts.googleapis.com" />
-        <link rel="preconnect"    href="https://fonts.googleapis.com" />
-        <link rel="preconnect"    href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="search" type="application/opensearchdescription+xml" title="GriffinKit" href="/opensearch.xml" />
         <script
           type="application/ld+json"
@@ -98,10 +96,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-dvh flex flex-col bg-white text-[#0A0A0A] antialiased">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body className="workspace-site antialiased">
+        <a href="#main-content" className="workspace-skip">Skip to content</a>
+        <div className="workspace-shell">
+          <WorkspaceSidebar />
+          <div className="workspace-main">
+            <Navbar />
+            <main id="main-content" tabIndex={-1}>{children}</main>
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
   );

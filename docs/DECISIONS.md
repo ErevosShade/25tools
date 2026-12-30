@@ -1,5 +1,23 @@
 # Architectural & SEO Decisions
 
+## 2026-12-30 — GriffinKit workspace redesign
+
+### Decision
+
+- Use a warm paper palette, pastel category colors, and the existing Inter font. The shared shell provides a desktop sidebar, a compact mobile menu, and a theme switch. The homepage puts search and three working quick actions above the popular tools and category lists. The tool library and category pages share cards, and individual tools share a workspace panel.
+- Use the existing catalog and one client-side Fuse index for homepage, library, and keyboard search. Use URL fragments for library categories so links and browser history work with the static export. Use native disclosure and dialog elements for the mobile navigation, FAQ, and command search.
+
+### Rationale
+
+- The sidebar exposes the full catalog from any tool page. The mobile menu frees screen space while keeping the same destinations. The quick actions link directly to existing tools, and their CSS panel requires no additional image or font download.
+- The shared catalog supplies counts, categories, and links. Search stays in the browser and requires no backend. The existing category landing pages keep their indexable routes, and native controls provide built-in disclosure, dialog focus management, and Escape behavior.
+
+### Alternatives considered
+
+- A close copy of the reference dashboard would make GriffinKit harder to distinguish and introduce sections that need new features. The redesign uses the reference's color and layout principles with GriffinKit's own content and navigation.
+- A universal drop zone would require routing files and sharing state across tools. Links to existing actions let each tool handle inputs through its established interface.
+- Query-driven server filtering would require runtime infrastructure or client rendering behind a Suspense boundary. Fragments provide shareable category filters while letting the static library export render its complete catalog.
+
 ## 2026-12-28 — PDF Web Worker Offloading, ESLint/Vitest Hardening & GitHub CI/CD
 
 ### 1. What Decision Was Taken

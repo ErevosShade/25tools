@@ -123,7 +123,7 @@ export function ToolPageWrapper({
         />
       )}
 
-      <div className="mx-auto max-w-3xl px-5 py-10 flex flex-col gap-8">
+      <div className="workspace-container tool-workspace flex flex-col gap-8">
 
         {/* ══ 1. Breadcrumb ════════════════════════════════════ */}
         <nav aria-label="Breadcrumb">
@@ -153,7 +153,7 @@ export function ToolPageWrapper({
         {/* ══ 2. Header ════════════════════════════════════════ */}
         <div className="flex flex-col gap-3">
           <div className="flex items-start justify-between gap-4 flex-wrap">
-            <h1 className="text-[32px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em] m-0">
+            <h1 className="workspace-page-title">
               {toolName}
             </h1>
             <Badge variant={isFree ? "free" : "pro"} />
@@ -164,7 +164,7 @@ export function ToolPageWrapper({
         </div>
 
         {/* ══ 3. Main content ══════════════════════════════════ */}
-        <div className="bg-white border border-[#E5E5E5] rounded-[12px] p-6">
+        <div className="tool-workspace-panel">
           {children}
         </div>
 

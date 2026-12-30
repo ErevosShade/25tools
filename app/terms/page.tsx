@@ -9,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-2xl px-5 py-14">
+    <div className="workspace-container tool-workspace">
 
       {/* ── Header ── */}
       <div className="mb-10 pb-8 border-b border-[#E5E5E5]">
         <p className="text-[12px] font-[500] text-[#6B6B6B] uppercase tracking-[0.07em] leading-none m-0 mb-3">
           Legal
         </p>
-        <h1 className="text-[32px] font-[500] text-[#0A0A0A] leading-none tracking-[-0.02em] m-0 mb-4">
+        <h1 className="workspace-page-title">
           Terms of Use
         </h1>
         <p className="text-[14px] font-[400] text-[#6B6B6B] leading-none m-0">
