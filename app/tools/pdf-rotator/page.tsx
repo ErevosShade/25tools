@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { countPdfPagesInWorker, rotatePdfPagesInWorker } from "@/lib/pdfWorkerClient";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatBytes(bytes: number): string {
@@ -31,6 +31,24 @@ function parsePageRanges(input: string, maxPages: number): number[] {
   }
   return Array.from(pages).sort((a, b) => a - b);
 }
+
+const guide = {
+  slug: "pdf-rotator",
+  steps: [
+    "Choose the PDF from your device.",
+    "Select the rotation angle (90° CW, 180°, or 270° CW) and which pages to rotate.",
+    "Click Rotate & Download to save the updated PDF.",
+  ],
+  benefit: "Fix a sideways scan without changing the orientation of correctly aligned pages. A page range makes it easy to handle several consecutive sheets.",
+  questions: [
+    ["Which angle fixes an upside-down page?", "Choose 180 degrees."],
+    ["How do I turn a page left?", "A 270-degree clockwise turn is equivalent to a quarter turn left."],
+    ["Can I rotate one page?", "Choose the page selection option and enter just that page number."],
+    ["Can I apply different angles to different pages?", "Save one set of changes, then open that copy for the next angle."],
+    ["Is this the same as rotating the viewer?", "The downloaded PDF keeps the new rotation when you open it again."],
+  ],
+  related: ["pdf-merger", "pdf-splitter", "page-trim", "pdf-compressor", "pdf-page-numbers", "pdf-watermark", "pdf-page-counter", "images-to-pdf"],
+} satisfies ToolGuide;
 
 export default function PdfRotatorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -109,18 +127,7 @@ export default function PdfRotatorPage() {
     <ToolPageWrapper
       toolName="PDF Page Rotator"
       description="Rotate all or specific pages of a PDF by 90°, 180°, or 270° directly in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload your PDF file.",
-        "Select the rotation angle (90° CW, 180°, or 270° CW) and which pages to rotate.",
-        "Click Rotate & Download to save the updated PDF.",
-      ]}
-      relatedTools={[
-        { name: "PDF Splitter", slug: "pdf-splitter", desc: "Extract or split PDF pages" },
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-        { name: "PDF Page Numberer", slug: "pdf-page-numbers", desc: "Add page numbers to PDFs" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {!file ? (

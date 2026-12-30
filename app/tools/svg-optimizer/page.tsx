@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, Download } from "lucide-react";
 
 const SAMPLE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
@@ -11,6 +11,24 @@ const SAMPLE_SVG = `<?xml version="1.0" encoding="UTF-8"?>
   <circle cx="60.0000" cy="60.0000" r="48.5000" fill="#3b82f6" />
   <path d="M 40.000 60.000 L 55.000 75.000 L 82.000 45.000" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`;
+
+const guide = {
+  slug: "svg-optimizer",
+  steps: [
+    "Replace the example with your SVG markup.",
+    "Choose whether to strip comments and metadata or round decimal coordinates.",
+    "Compare the byte counts and appearance, then copy or download the optimized SVG.",
+  ],
+  benefit: "Remove unnecessary markup from a small SVG and compare the byte counts. Individual switches let you keep comments or precision that matter to your artwork.",
+  questions: [
+    ["What do I paste into the editor?", "Provide SVG source markup, including the outer SVG element."],
+    ["Can I keep the metadata?", "Turn off metadata removal before copying the result."],
+    ["What can rounding decimals change?", "Small coordinate changes can affect fine lines and curves. Compare the rendered image before using it."],
+    ["Will the result still be a vector?", "Yes. The output is SVG markup, so paths remain editable."],
+    ["Can I use this as a security filter?", "No. Optimization reduces markup. Only render content from a source you trust."],
+  ],
+  related: ["svg-to-png", "favicon-generator", "image-to-base64", "image-converter", "image-resizer", "image-compressor", "base64-encoder"],
+} satisfies ToolGuide;
 
 export default function SvgOptimizerPage() {
   const [input, setInput] = useState(SAMPLE_SVG);
@@ -60,10 +78,9 @@ export default function SvgOptimizerPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="SVG Cleaner & Minifier"
       description="Clean, minify, and optimize SVG markup in your browser by stripping metadata, comments, and redundant whitespace."
-      category="Image"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Options & Stats */}

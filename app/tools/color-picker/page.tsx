@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 // ─── Color math ───────────────────────────────────────────────
@@ -65,6 +65,24 @@ function CopyButton({ value }: { value: string }) {
 }
 
 // ─── Page ─────────────────────────────────────────────────────
+const guide = {
+  slug: "color-picker",
+  steps: [
+    "Click the color swatch to open the browser color picker.",
+    "HEX, RGB, and HSL values update instantly — click Copy beside any format.",
+    "Explore auto-generated tints (mixed with white) and shades (mixed with black) below.",
+  ],
+  benefit: "Start with a color you like and copy it into a design file or stylesheet. Tints and shades make it easy to find a related background or border.",
+  questions: [
+    ["Which values can I copy?", "The picker provides HEX, RGB and HSL values for the same color."],
+    ["Why does the picker look different on my phone?", "The swatch opens your browser’s native color control."],
+    ["What is a tint?", "It is the chosen color mixed with white."],
+    ["What is a shade?", "It is the chosen color mixed with black."],
+    ["How do I know if text will be readable?", "Check the foreground and background together in Contrast Checker."],
+  ],
+  related: ["color-palette-generator", "contrast-checker", "hex-to-rgb", "gradient-generator", "box-shadow-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
+
 export default function ColorPickerPage() {
   const [hex, setHex] = useState("#6B6B6B");
 
@@ -87,18 +105,7 @@ export default function ColorPickerPage() {
     <ToolPageWrapper
       toolName="Color Picker"
       description="Pick any color and instantly get HEX, RGB, and HSL values. Explore tints and shades."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Click the color swatch to open the browser color picker.",
-        "HEX, RGB, and HSL values update instantly — click Copy beside any format.",
-        "Explore auto-generated tints (mixed with white) and shades (mixed with black) below.",
-      ]}
-      relatedTools={[
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files"    },
-        { name: "JSON Formatter",   slug: "json-formatter",   desc: "Format and validate JSON instantly"  },
-        { name: "Base64 Encoder",   slug: "base64-encoder",   desc: "Encode and decode Base64 strings"   },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
 

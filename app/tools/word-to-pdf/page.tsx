@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatBytes(b: number) {
@@ -9,6 +9,24 @@ function formatBytes(b: number) {
   if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
   return `${(b / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+const guide = {
+  slug: "word-to-pdf",
+  steps: [
+    "Choose a .docx file and wait for the document preview.",
+    "Review headings, tables and images. Complex layouts may differ from the source.",
+    "Select Convert to PDF and then Download PDF. Check the page breaks in the saved copy.",
+  ],
+  benefit: "Preview a text-heavy DOCX before making a PDF. This is convenient on a device without a word processor, especially for simple letters and notes.",
+  questions: [
+    ["Can I open an older .doc file?", "Save a DOCX copy in a compatible editor first. This tool accepts .docx files."],
+    ["Will the PDF match Word exactly?", "The converter rebuilds the content. Complex layouts, tables and images can change."],
+    ["Why have the page breaks moved?", "Fonts and line wrapping can differ from the original editor. Check the saved PDF before sharing."],
+    ["How do I keep a precise print layout?", "Use the original editor’s PDF export when exact pagination matters."],
+    ["Does this change my Word file?", "The PDF is a separate download. Keep the DOCX for later editing."],
+  ],
+  related: ["images-to-pdf", "markdown-to-pdf", "pdf-merger", "pdf-compressor", "pdf-watermark", "pdf-page-numbers", "markdown-to-html"],
+} satisfies ToolGuide;
 
 export default function WordToPdfPage() {
   const [file,       setFile]       = useState<File | null>(null);
@@ -72,19 +90,8 @@ export default function WordToPdfPage() {
   return (
     <ToolPageWrapper
       toolName="Word to PDF"
-      description="Convert Word .docx documents to PDF entirely in your browser. No server, no upload, no file size limit."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload a .docx Word document using the upload zone.",
-        "Preview the extracted content in the browser.",
-        "Click Convert to PDF and download the result instantly.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger",    slug: "pdf-merger",    desc: "Merge multiple PDFs into one file"         },
-        { name: "Page Trim",     slug: "page-trim",     desc: "Remove specific pages from a PDF visually" },
-        { name: "Images to PDF", slug: "images-to-pdf", desc: "Convert multiple images into a single PDF" },
-      ]}
+      description="Preview a Word document and save a PDF copy in your browser. Works best with text-heavy DOCX files."
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

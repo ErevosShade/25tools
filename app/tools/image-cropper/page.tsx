@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const RATIOS = [
@@ -12,6 +12,24 @@ const RATIOS = [
   { label: "3:2", value: 3 / 2 },
   { label: "9:16", value: 9 / 16 },
 ];
+
+const guide = {
+  slug: "image-cropper",
+  steps: [
+    "Choose any JPG, PNG, or WebP image.",
+    "Choose a preset aspect ratio or set custom X, Y, Width, and Height values.",
+    "Click Crop Image and download the cropped PNG.",
+  ],
+  benefit: "Set an exact crop in pixels when a freehand selection would be hard to repeat. Presets help frame a profile photo or banner.",
+  questions: [
+    ["What do X and Y mean?", "They locate the crop’s upper-left corner relative to the source image."],
+    ["How do I make a square crop?", "Choose the square ratio or enter equal width and height."],
+    ["Why is part of the subject missing?", "Adjust the starting coordinates and size so the desired area fits inside the image."],
+    ["What format is the result?", "The cropped image downloads as a PNG."],
+    ["How is cropping different from resizing?", "Cropping keeps a chosen region. Resizing scales an image to different dimensions."],
+  ],
+  related: ["image-compressor", "image-resizer", "image-converter", "image-filters", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
 
 export default function ImageCropperPage() {
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
@@ -93,18 +111,7 @@ export default function ImageCropperPage() {
     <ToolPageWrapper
       toolName="Image Cropper"
       description="Crop images to exact coordinates or preset aspect ratios (1:1, 16:9, 4:3, 9:16) in your browser."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Upload any JPG, PNG, or WebP image.",
-        "Choose a preset aspect ratio or set custom X, Y, Width, and Height values.",
-        "Click Crop Image and download the cropped PNG.",
-      ]}
-      relatedTools={[
-        { name: "Image Resizer", slug: "image-resizer", desc: "Resize images with aspect ratio lock" },
-        { name: "Image Converter", slug: "image-converter", desc: "Convert between PNG, JPG, WebP" },
-        { name: "Image Filters", slug: "image-filters", desc: "Apply grayscale, sepia, blur & more" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const ALGORITHMS = ["SHA-256", "SHA-512", "SHA-384", "SHA-1"] as const;
@@ -45,6 +45,24 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const guide = {
+  slug: "hmac-generator",
+  steps: [
+    "Enter a sample message, preserving its spaces and line breaks.",
+    "Use a disposable test key and choose the algorithm and output encoding for your test.",
+    "Copy the generated value and compare it with your expected result.",
+  ],
+  benefit: "Generate expected signatures for test messages without adding debugging code to a webhook handler. Match the encoding your integration uses.",
+  questions: [
+    ["What inputs do I need?", "Supply a sample message and a disposable test secret."],
+    ["Can I copy Base64 output?", "Yes. Choose Base64 or hexadecimal to match your test fixture."],
+    ["Why do two signatures look different?", "Check that the message, secret, algorithm and output encoding all agree."],
+    ["Does a final newline matter?", "Yes. A newline changes the message bytes used in the calculation."],
+    ["Does this send a webhook?", "It calculates the value only. No request is made to your endpoint."],
+  ],
+  related: ["hash-generator", "crc32-checksum", "aes-encryptor", "token-generator", "base64-encoder", "jwt-reader"],
+} satisfies ToolGuide;
+
 export default function HmacGeneratorPage() {
   const [message, setMessage] = useState("");
   const [secret, setSecret] = useState("");
@@ -80,18 +98,7 @@ export default function HmacGeneratorPage() {
     <ToolPageWrapper
       toolName="HMAC Generator"
       description="Generate keyed-hash message authentication codes (HMAC) using SHA-256, SHA-512, SHA-384, or SHA-1."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter the message you want to authenticate.",
-        "Provide your secret key and choose the hash algorithm and output format.",
-        "Your HMAC signature is computed locally using the Web Crypto API.",
-      ]}
-      relatedTools={[
-        { name: "Hash Generator", slug: "hash-generator", desc: "Compute SHA-1, SHA-256, SHA-384, and SHA-512 digests" },
-        { name: "Token Generator", slug: "token-generator", desc: "Generate cryptographically random API keys and tokens" },
-        { name: "AES-GCM Encryptor", slug: "aes-encryptor", desc: "Encrypt and decrypt text with AES-256-GCM" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

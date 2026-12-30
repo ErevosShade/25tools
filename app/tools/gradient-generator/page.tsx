@@ -1,10 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type GradientType = "linear" | "radial" | "conic";
+
+const guide = {
+  slug: "gradient-generator",
+  steps: [
+    "Choose linear, radial, or conic gradient type.",
+    "Pick two colors, adjust their stop percentages, and set the angle.",
+    "Copy the generated CSS rule directly into your stylesheet.",
+  ],
+  benefit: "Compare gradient directions and color stops visually. Copy the CSS once the transition sits where you want it.",
+  questions: [
+    ["Which gradients are available?", "Choose linear, radial or conic."],
+    ["What does a stop percentage control?", "It tells the browser where a color is reached along the gradient."],
+    ["How do I make a sharper transition?", "Move the two stop positions closer together."],
+    ["Why does changing the angle have no effect on a radial gradient?", "A radial gradient spreads outward from a center instead of following a line."],
+    ["Can I use the result without an image file?", "Yes. Copy the generated CSS into a rule for the element you want to style."],
+  ],
+  related: ["color-picker", "color-palette-generator", "contrast-checker", "hex-to-rgb", "box-shadow-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
 
 export default function GradientGeneratorPage() {
   const [type, setType] = useState<GradientType>("linear");
@@ -34,18 +52,7 @@ export default function GradientGeneratorPage() {
     <ToolPageWrapper
       toolName="CSS Gradient Generator"
       description="Create linear, radial, and conic CSS gradients with live preview and one-click CSS copy."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Choose linear, radial, or conic gradient type.",
-        "Pick two colors, adjust their stop percentages, and set the angle.",
-        "Copy the generated CSS rule directly into your stylesheet.",
-      ]}
-      relatedTools={[
-        { name: "Box Shadow Generator", slug: "box-shadow-generator", desc: "Generate CSS box-shadow rules" },
-        { name: "Contrast Checker", slug: "contrast-checker", desc: "Check WCAG AA/AAA color contrast" },
-        { name: "Color Picker", slug: "color-picker", desc: "Pick HEX, RGB, and HSL colors" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

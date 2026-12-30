@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const UPPER   = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -46,6 +46,24 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const guide = {
+  slug: "password-generator",
+  steps: [
+    "Set your desired password length and toggle character types.",
+    "Click the regenerate button to create a new password with the current settings.",
+    "Use 'Generate 10 passwords' for bulk generation.",
+  ],
+  benefit: "Match a site’s length and character requirements in one place. The batch option is useful when you need several different examples.",
+  questions: [
+    ["What lengths can I choose?", "The slider runs from 8 to 64 characters."],
+    ["Can I exclude symbols?", "Turn off Symbols and check which character groups remain enabled."],
+    ["How do I get a different result?", "Regenerate to draw a fresh value with the current settings."],
+    ["Can I make more than one?", "Generate 10 passwords creates a batch with the same settings."],
+    ["Will GriffinKit remember the result?", "It does not keep a password vault. Store any value you intend to use in your password manager."],
+  ],
+  related: ["passphrase-generator", "password-strength", "token-generator", "uuid-generator", "hash-generator", "aes-encryptor", "wifi-qr-generator"],
+} satisfies ToolGuide;
+
 export default function PasswordGeneratorPage() {
   const [length,  setLength]  = useState(16);
   const [upper,   setUpper]   = useState(true);
@@ -86,18 +104,7 @@ export default function PasswordGeneratorPage() {
     <ToolPageWrapper
       toolName="Password Generator"
       description="Generate strong, cryptographically random passwords instantly. Customize length and character types."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Set your desired password length and toggle character types.",
-        "Click the regenerate button to create a new password with the current settings.",
-        "Use 'Generate 10 passwords' for bulk generation.",
-      ]}
-      relatedTools={[
-        { name: "UUID Generator",      slug: "uuid-generator",      desc: "Generate random UUID v4 strings in bulk" },
-        { name: "Base64 Encoder",      slug: "base64-encoder",      desc: "Encode and decode Base64 strings"        },
-        { name: "Timestamp Converter", slug: "timestamp-converter", desc: "Convert Unix timestamps to human dates"   },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

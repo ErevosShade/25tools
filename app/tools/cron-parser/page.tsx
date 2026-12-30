@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const PRESETS = [
@@ -105,6 +105,24 @@ function getNextRuns(
   return runs;
 }
 
+const guide = {
+  slug: "cron-parser",
+  steps: [
+    "Enter a five-field cron expression or choose a preset.",
+    "Compare the schedule description with the minute, hour and day you intended.",
+    "Check the next five run times against the timezone on your scheduler.",
+  ],
+  benefit: "Check the next few runs before you save a recurring task. A list of actual dates is easier to verify than a row of asterisks.",
+  questions: [
+    ["How many fields should I enter?", "Use minute, hour, day of month, month and weekday in that order."],
+    ["What does */5 in the first field mean?", "It selects every fifth minute, starting at minute zero."],
+    ["Can I preview a weekday schedule?", "Try 0 9 * * 1-5 and inspect the upcoming dates."],
+    ["Why do the times differ from my server?", "The preview uses browser time. Check which timezone your scheduler uses."],
+    ["Does this schedule anything?", "It only interprets the expression. Save the schedule in the system that will run it."],
+  ],
+  related: ["timestamp-converter", "timezone-converter", "date-calculator", "pomodoro-timer", "stopwatch", "http-status-codes"],
+} satisfies ToolGuide;
+
 export default function CronParserPage() {
   const [expr, setExpr] = useState("*/5 * * * *");
 
@@ -136,18 +154,7 @@ export default function CronParserPage() {
     <ToolPageWrapper
       toolName="Cron Expression Parser"
       description="Parse and validate 5-field cron expressions, read human-friendly schedules, and preview upcoming execution times."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter a 5-field cron expression (minute, hour, day, month, weekday) or pick a preset.",
-        "View the human-readable schedule summary immediately.",
-        "Check the next 5 upcoming execution timestamps in your local timezone.",
-      ]}
-      relatedTools={[
-        { name: "Timestamp Converter", slug: "timestamp-converter", desc: "Convert Unix timestamps to human dates" },
-        { name: "Regex Tester", slug: "regex-tester", desc: "Test regex patterns with live highlighting" },
-        { name: "URL Parser", slug: "url-parser", desc: "Parse URLs and edit query parameters" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 type SpeedUnit = "mph" | "kph" | "mps" | "knots" | "fps" | "mach";
 
@@ -19,6 +19,24 @@ function formatSpeed(val: number): string {
   if (val === 0) return "0";
   return Number(val.toPrecision(6)).toString();
 }
+
+const guide = {
+  slug: "speed-converter",
+  steps: [
+    "Enter a speed value and select its unit.",
+    "All other speed units update automatically.",
+    "Copy any converted value with one click.",
+  ],
+  benefit: "Convert one measurement into road, scientific and nautical speed units at the same time. You can compare several results without repeating the arithmetic.",
+  questions: [
+    ["What is 10 meters per second in kilometers per hour?", "It is 36 kilometers per hour."],
+    ["Are KPH and km/h the same unit?", "Both mean kilometers per hour."],
+    ["What is a knot?", "One knot is one nautical mile per hour."],
+    ["Why is Mach approximate?", "The calculator uses a fixed reference of 343 meters per second. The actual speed of sound varies with conditions."],
+    ["Can I convert feet per second?", "Choose feet per second as the source or read that row in the results."],
+  ],
+  related: ["unit-converter", "stopwatch", "date-calculator", "percentage-calculator", "data-size-converter", "timezone-converter"],
+} satisfies ToolGuide;
 
 export default function SpeedConverterPage() {
   const [value, setValue] = useState("60");
@@ -46,18 +64,7 @@ export default function SpeedConverterPage() {
     <ToolPageWrapper
       toolName="Speed Converter"
       description="Convert speeds between MPH, KPH, meters per second (m/s), Knots, ft/s, and Mach instantly."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Enter a speed value and select its unit.",
-        "All other speed units update automatically.",
-        "Copy any converted value with one click.",
-      ]}
-      relatedTools={[
-        { name: "Data Size Converter", slug: "data-size-converter", desc: "Convert Bytes, KB, MB, GB, TB & KiB/MiB" },
-        { name: "Aspect Ratio Calculator", slug: "aspect-ratio-calculator", desc: "Calculate dimensions and ratios" },
-        { name: "HEX to RGB Converter", slug: "hex-to-rgb", desc: "Convert HEX, RGB and HSL colors" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

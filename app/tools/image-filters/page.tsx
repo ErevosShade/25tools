@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
+
+const guide = {
+  slug: "image-filters",
+  steps: [
+    "Choose any PNG, JPG, or WebP image.",
+    "Adjust the filter sliders to preview changes live.",
+    "Click Download Filtered PNG to export the edited image.",
+  ],
+  benefit: "Preview several adjustments together before committing to an export. This helps you judge brightness and contrast in the same view.",
+  questions: [
+    ["How do I see the effect of a change?", "Move a slider and watch the live preview."],
+    ["Can I combine filters?", "Yes. The current slider values are applied together."],
+    ["What if the result looks washed out?", "Return the brightness and contrast controls toward their starting values, then change one at a time."],
+    ["What format do I get?", "Download Filtered PNG saves a PNG copy."],
+    ["Will this overwrite my photo?", "The download is separate from the source image."],
+  ],
+  related: ["image-compressor", "image-resizer", "image-cropper", "image-converter", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
 
 export default function ImageFiltersPage() {
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
@@ -78,18 +96,7 @@ export default function ImageFiltersPage() {
     <ToolPageWrapper
       toolName="Image Filters"
       description="Apply grayscale, sepia, blur, brightness, contrast, and saturation filters to any image in real time."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Upload any PNG, JPG, or WebP image.",
-        "Adjust the filter sliders to preview changes live.",
-        "Click Download Filtered PNG to export the edited image.",
-      ]}
-      relatedTools={[
-        { name: "Image Cropper", slug: "image-cropper", desc: "Crop images with preset ratios" },
-        { name: "Image Resizer", slug: "image-resizer", desc: "Resize images with aspect ratio lock" },
-        { name: "Image Converter", slug: "image-converter", desc: "Convert between PNG, JPG, WebP" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

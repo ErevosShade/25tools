@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function toSlug(text: string, separator: "-" | "_", lowercase: boolean): string {
@@ -16,6 +16,24 @@ function toSlug(text: string, separator: "-" | "_", lowercase: boolean): string 
     .replace(/[\s_-]+/g, escaped)
     .replace(new RegExp(`^${escaped}+|${escaped}+$`, "g"), "");
 }
+
+const guide = {
+  slug: "slug-generator",
+  steps: [
+    "Type or paste your article title or text into the input field.",
+    "Choose hyphen (-) or underscore (_) as the word separator.",
+    "Copy the generated URL slug instantly.",
+  ],
+  benefit: "Turn a working title into a clean path segment. Changing the separator helps match the style of existing URLs.",
+  questions: [
+    ["Should I paste a full URL?", "Use just the title or phrase for the final path segment."],
+    ["Can I use underscores?", "Yes. Switch between hyphens and underscores."],
+    ["What happens to accented letters?", "Many accented Latin letters reduce to their base forms during normalization."],
+    ["Why did some characters disappear?", "The filter removes unsupported punctuation and characters outside its allowed set. Review multilingual titles carefully."],
+    ["Does it check whether the path is taken?", "It generates a string. Check uniqueness in your own site or CMS."],
+  ],
+  related: ["url-parser", "url-encoder", "url-shortener", "meta-tag-generator", "case-converter", "whitespace-cleaner", "word-counter"],
+} satisfies ToolGuide;
 
 export default function SlugGeneratorPage() {
   const [input, setInput] = useState("");
@@ -36,18 +54,7 @@ export default function SlugGeneratorPage() {
     <ToolPageWrapper
       toolName="Slug Generator"
       description="Convert any title or phrase into a clean, URL-friendly slug."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Type or paste your article title or text into the input field.",
-        "Choose hyphen (-) or underscore (_) as the word separator.",
-        "Copy the generated URL slug instantly.",
-      ]}
-      relatedTools={[
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases instantly" },
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URL components" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3">

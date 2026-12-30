@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 function hexToRgba(hex: string, alpha: number) {
   const n = parseInt(hex.slice(1), 16);
@@ -10,6 +10,24 @@ function hexToRgba(hex: string, alpha: number) {
   const b = n & 255;
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
+
+const guide = {
+  slug: "box-shadow-generator",
+  steps: [
+    "Adjust X/Y offset, blur, spread, opacity, and shadow color.",
+    "Toggle Inset if you need an inner shadow.",
+    "Copy the generated box-shadow CSS rule.",
+  ],
+  benefit: "Tune a shadow against a live preview. Independent controls help you tell whether a heavy edge needs less spread, less opacity or more blur.",
+  questions: [
+    ["How do I move the shadow down?", "Increase the vertical offset. A negative value moves it upward."],
+    ["What does blur do?", "Increasing blur softens the edge of the shadow."],
+    ["What is spread?", "It expands or contracts the shadow shape before blurring."],
+    ["How do I put a shadow inside a box?", "Enable Inset to draw it inside the element."],
+    ["How do I make the shadow subtler?", "Reduce opacity and inspect it against the intended page background."],
+  ],
+  related: ["color-picker", "color-palette-generator", "contrast-checker", "hex-to-rgb", "gradient-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
 
 export default function BoxShadowGeneratorPage() {
   const [x, setX] = useState(0);
@@ -42,18 +60,7 @@ export default function BoxShadowGeneratorPage() {
     <ToolPageWrapper
       toolName="CSS Box Shadow Generator"
       description="Visually design CSS box shadows with live preview and copy-ready CSS output."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Adjust X/Y offset, blur, spread, opacity, and shadow color.",
-        "Toggle Inset if you need an inner shadow.",
-        "Copy the generated box-shadow CSS rule.",
-      ]}
-      relatedTools={[
-        { name: "Gradient Generator", slug: "gradient-generator", desc: "Create linear, radial, and conic gradients" },
-        { name: "Contrast Checker", slug: "contrast-checker", desc: "Check WCAG AA/AAA color contrast" },
-        { name: "Color Picker", slug: "color-picker", desc: "Pick HEX, RGB, and HSL colors" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div className="w-full h-56 rounded-[12px] border border-[#E5E5E5] bg-[#F5F5F5] flex items-center justify-center p-6">

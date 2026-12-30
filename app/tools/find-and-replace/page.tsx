@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
+
+const guide = {
+  slug: "find-and-replace",
+  steps: [
+    "Paste your text into the input area.",
+    "Enter the search query and replacement text.",
+    "Toggle Regex or Case Sensitive as needed, then copy the result.",
+  ],
+  benefit: "Preview a batch edit on a pasted passage before changing your original. Literal search and pattern matching use the same input and result areas.",
+  questions: [
+    ["How do I match exact capitalization?", "Turn on Case Sensitive."],
+    ["How can I delete a repeated phrase?", "Put it in the search field and leave the replacement empty."],
+    ["Why does a period match other characters?", "In Regex mode it has a special meaning. Turn Regex off for a literal phrase."],
+    ["Can I match several similar words?", "Enable Regex and test the pattern on a short excerpt first."],
+    ["Will it edit the original document?", "Only the pasted copy changes. Review the result before copying it back."],
+  ],
+  related: ["regex-tester", "text-diff", "whitespace-cleaner", "remove-duplicate-lines", "case-converter", "sort-lines", "word-counter"],
+} satisfies ToolGuide;
 
 export default function FindAndReplacePage() {
   const [input, setInput] = useState("");
@@ -46,18 +64,7 @@ export default function FindAndReplacePage() {
     <ToolPageWrapper
       toolName="Find & Replace"
       description="Find and replace text in bulk with optional regular expressions and case sensitivity."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste your text into the input area.",
-        "Enter the search query and replacement text.",
-        "Toggle Regex or Case Sensitive as needed, then copy the result.",
-      ]}
-      relatedTools={[
-        { name: "Remove Duplicate Lines", slug: "remove-duplicate-lines", desc: "Remove duplicate lines from text" },
-        { name: "Sort Lines", slug: "sort-lines", desc: "Sort lines alphabetically or numerically" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

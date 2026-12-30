@@ -1,10 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { RotateCcw } from "lucide-react";
 
 type Side = "Heads" | "Tails";
+
+const guide = {
+  slug: "coin-flip",
+  steps: [
+    "Click Flip Coin to spin the virtual coin.",
+    "Wait for the 3D flip animation to land on Heads or Tails.",
+    "Track your session Heads vs. Tails count below.",
+  ],
+  benefit: "Choose between two classroom activities or demonstrate a simple probability experiment. The session tally keeps track without a separate worksheet.",
+  questions: [
+    ["What are the possible results?", "A completed flip shows Heads or Tails."],
+    ["How can I use it to choose a task?", "Assign each of two tasks to a side before starting."],
+    ["When is the result final?", "Wait for the animation to finish and the tally to update."],
+    ["Can the same side appear twice?", "Yes. A new flip can repeat the previous side."],
+    ["Does the tally last after refreshing?", "The counts belong to the current page session."],
+  ],
+  related: ["random-picker", "dice-roller", "list-randomizer", "random-number-generator", "sort-lines", "remove-duplicate-lines"],
+} satisfies ToolGuide;
 
 export default function CoinFlipPage() {
   const [result, setResult] = useState<Side | null>(null);
@@ -29,18 +47,7 @@ export default function CoinFlipPage() {
     <ToolPageWrapper
       toolName="Coin Flip"
       description="Flip a virtual 3D coin online for instant Heads or Tails decisions with live stats."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Click Flip Coin to spin the virtual coin.",
-        "Wait for the 3D flip animation to land on Heads or Tails.",
-        "Track your session Heads vs. Tails count below.",
-      ]}
-      relatedTools={[
-        { name: "Random Number Generator", slug: "random-number-generator", desc: "Pick a random number in a range" },
-        { name: "Dice Roller", slug: "dice-roller", desc: "Roll D4, D6, D8, D10, D12, D20" },
-        { name: "List Randomizer", slug: "list-randomizer", desc: "Pick a winner or shuffle a list" },
-      ]}
+      guide={guide}
     >
       <div className="p-8 bg-[#FAFAFA] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-[12px] flex flex-col items-center gap-6">
         {/* 3D Coin */}

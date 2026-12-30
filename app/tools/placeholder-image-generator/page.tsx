@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Download } from "lucide-react";
+
+const guide = {
+  slug: "placeholder-image-generator",
+  steps: [
+    "Set the width and height in pixels for the space you need to fill.",
+    "Choose the background and text colors. Enter a label or leave it blank to show dimensions.",
+    "Review the preview and choose Download PNG.",
+  ],
+  benefit: "Create an exact-size stand-in for an unfinished asset. A labeled PNG makes it clear which image belongs in each slot of a mockup.",
+  questions: [
+    ["What dimensions can I enter?", "Set width and height between 10 and 4000 pixels each."],
+    ["How do I show the dimensions on the image?", "Leave the custom text empty to use the default size label."],
+    ["Can I choose both colors?", "Set a background color and a separate text color."],
+    ["What format is the download?", "The generator exports a PNG image."],
+    ["Does it give me a hosted URL?", "It creates a local file. Add it to your project to reference it from a page."],
+  ],
+  related: ["aspect-ratio-calculator", "aspect-ratio-resizer", "image-resizer", "image-cropper", "px-to-rem-converter", "image-compressor"],
+} satisfies ToolGuide;
 
 export default function PlaceholderImageGeneratorPage() {
   const [width, setWidth] = useState(800);
@@ -48,10 +66,9 @@ export default function PlaceholderImageGeneratorPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="Custom Placeholder Image Generator"
       description="Generate custom-sized placeholder PNG images with custom colors and text using HTML5 Canvas."
-      category="Image"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Controls */}

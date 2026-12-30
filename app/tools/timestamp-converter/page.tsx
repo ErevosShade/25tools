@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useSyncExternalStore } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatRelative(ms: number): string {
@@ -36,6 +36,24 @@ function OutputRow({ label, value }: { label: string; value: string }) {
 }
 
 const emptySubscribe = () => () => {};
+
+const guide = {
+  slug: "timestamp-converter",
+  steps: [
+    "Paste a Unix timestamp in the left panel to see the human-readable date.",
+    "Enter a date and time in the right panel to get the Unix timestamp.",
+    "Click 'Use current time' to populate both panels with the current moment.",
+  ],
+  benefit: "Read a log timestamp and compare it with a calendar date in the same view. Check the unit before copying it back to another system.",
+  questions: [
+    ["Does the tool handle milliseconds?", "Yes. Check whether the original system records seconds or milliseconds."],
+    ["Why does a modern date appear near 1970?", "A value in seconds may have been read as milliseconds. Check the expected units."],
+    ["Can I convert the current time?", "Choose Use current time to populate the fields."],
+    ["Why are local and UTC times different?", "They represent the same instant using different timezone offsets."],
+    ["Does a Unix value include a city?", "No. A timezone is used when displaying the instant as a calendar date and time."],
+  ],
+  related: ["timezone-converter", "date-calculator", "cron-parser", "stopwatch", "pomodoro-timer", "json-formatter"],
+} satisfies ToolGuide;
 
 export default function TimestampConverterPage() {
   const [unixInput,  setUnixInput]  = useState("");
@@ -76,18 +94,7 @@ export default function TimestampConverterPage() {
     <ToolPageWrapper
       toolName="Timestamp Converter"
       description="Convert Unix timestamps to human-readable dates and back. Supports seconds and milliseconds, shows local and UTC time."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste a Unix timestamp in the left panel to see the human-readable date.",
-        "Enter a date and time in the right panel to get the Unix timestamp.",
-        "Click 'Use current time' to populate both panels with the current moment.",
-      ]}
-      relatedTools={[
-        { name: "JWT Reader",      slug: "jwt-reader",      desc: "Decode and inspect JWT tokens instantly" },
-        { name: "UUID Generator",  slug: "uuid-generator",  desc: "Generate random UUID v4 strings in bulk" },
-        { name: "JSON Formatter",  slug: "json-formatter",  desc: "Format and validate JSON instantly"      },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

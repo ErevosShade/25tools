@@ -2,11 +2,29 @@
 
 import { useState, useEffect, useRef } from "react";
 import QRCode from "qrcode";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const SIZES = [128, 256, 512] as const;
 type QRSize = typeof SIZES[number];
+
+const guide = {
+  slug: "qr-generator",
+  steps: [
+    "Enter the text or full web address you want people to scan.",
+    "Choose 128, 256 or 512 pixels and check the preview.",
+    "Download the PNG and scan it once at the size you plan to use.",
+  ],
+  benefit: "A static code can point straight to your page. You can print it without managing a separate redirect or scan dashboard.",
+  questions: [
+    ["What can I put in the code?", "Enter a full web address or a short piece of plain text."],
+    ["Which image size should I use?", "Use 128 pixels for a small screen preview or try 512 pixels for a larger layout."],
+    ["Can I edit a printed code?", "Its contents are fixed. Generate a new image if the encoded address changes."],
+    ["Does the code expire?", "The image has no expiry date. A website it points to can still move or close."],
+    ["Why is a phone struggling to scan it?", "Try a shorter message, keep the border clear and test the PNG at its final size."],
+  ],
+  related: ["wifi-qr-generator", "url-shortener", "utm-builder", "url-parser", "image-resizer", "images-to-pdf", "contrast-checker"],
+} satisfies ToolGuide;
 
 export default function QrGeneratorPage() {
   const [text,     setText]     = useState("");
@@ -54,18 +72,7 @@ export default function QrGeneratorPage() {
     <ToolPageWrapper
       toolName="QR Generator"
       description="Generate a QR code for any URL or text. Choose your size and download as PNG instantly."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Enter any URL or text in the input field.",
-        "The QR code generates instantly — pick a size that fits your needs.",
-        "Download the QR code as a PNG file with one click.",
-      ]}
-      relatedTools={[
-        { name: "URL Encoder",     slug: "url-encoder",     desc: "Encode and decode URLs safely"         },
-        { name: "Image Compressor",slug: "image-compressor",desc: "Compress JPG, PNG and WebP files"      },
-        { name: "Base64 Encoder",  slug: "base64-encoder",  desc: "Encode and decode Base64 strings"      },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

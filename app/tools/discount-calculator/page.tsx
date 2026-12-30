@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const QUICK_DISCOUNTS = [10, 15, 20, 25, 30, 40, 50, 70];
@@ -13,6 +13,24 @@ function formatCurrency(val: number) {
     maximumFractionDigits: 2,
   }).format(val);
 }
+
+const guide = {
+  slug: "discount-calculator",
+  steps: [
+    "Enter the original price and primary discount percentage (or pick a quick preset).",
+    "Optionally add a stacked extra discount and sales tax rate.",
+    "Instantly see your sale price, total savings, and final checkout total.",
+  ],
+  benefit: "Check how two discounts combine and see the effect of tax on the final amount. The separate fields avoid adding discount percentages that apply to different prices.",
+  questions: [
+    ["What is 25% off 120?", "The saving is 30 and the price before tax is 90."],
+    ["Do two discounts add together?", "The second discount applies to the already reduced amount."],
+    ["What happens with two 10% discounts?", "A price of 100 falls to 90 and then 81, a total reduction of 19%."],
+    ["Can I skip tax?", "Leave the tax percentage at zero to see only the discounted price."],
+    ["Why might a receipt differ?", "A store can apply its own rounding, exclusions and tax rules."],
+  ],
+  related: ["percentage-calculator", "loan-emi-calculator", "compound-interest-calculator", "date-calculator", "unit-converter", "data-size-converter"],
+} satisfies ToolGuide;
 
 export default function DiscountCalculatorPage() {
   const [originalPrice, setOriginalPrice] = useState("120");
@@ -59,18 +77,7 @@ export default function DiscountCalculatorPage() {
     <ToolPageWrapper
       toolName="Discount & Sale Price Calculator"
       description="Calculate sale prices, total savings, stacked discounts, and final price after sales tax."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Enter the original price and primary discount percentage (or pick a quick preset).",
-        "Optionally add a stacked extra discount and sales tax rate.",
-        "Instantly see your sale price, total savings, and final checkout total.",
-      ]}
-      relatedTools={[
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-        { name: "Loan & Mortgage EMI Calculator", slug: "loan-emi-calculator", desc: "Calculate monthly loan EMI and amortization" },
-        { name: "Compound Interest Calculator", slug: "compound-interest-calculator", desc: "Project investment growth with compounding" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex justify-end">

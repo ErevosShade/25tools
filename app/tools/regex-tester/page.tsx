@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Flag = "g" | "i" | "m";
+
+const guide = {
+  slug: "regex-tester",
+  steps: [
+    "Enter a JavaScript pattern without enclosing slashes and choose the matching flags.",
+    "Paste several sample lines, including at least one that should not match.",
+    "Review the highlights and match count, then refine the pattern and check again.",
+  ],
+  benefit: "Check a pattern against several good and bad examples side by side. Highlighting helps you spot an extra character at either edge of a match.",
+  questions: [
+    ["Should I include slash delimiters?", "Enter the pattern itself and choose flags separately. Slashes in the pattern match literal slashes."],
+    ["Which regex syntax applies?", "Patterns use the JavaScript engine in your browser. Other languages can interpret them differently."],
+    ["How can I ignore case?", "Enable the i flag to match upper and lower case variants."],
+    ["What does multiline change?", "With m enabled, the start and end anchors can match individual lines."],
+    ["Why do I see no highlights?", "Check for a pattern error, then try a short test string that you expect to match."],
+  ],
+  related: ["find-and-replace", "text-diff", "whitespace-cleaner", "remove-duplicate-lines", "case-converter", "sort-lines", "word-counter"],
+} satisfies ToolGuide;
 
 export default function RegexTesterPage() {
   const [pattern, setPattern] = useState("");
@@ -66,18 +84,7 @@ export default function RegexTesterPage() {
     <ToolPageWrapper
       toolName="Regex Tester"
       description="Write and test regular expressions with live match highlighting. No setup, no installs."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter your regular expression in the pattern field and toggle flags as needed.",
-        "Paste or type your test string in the text area below.",
-        "All matches are highlighted instantly — the total count appears below the string.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly"     },
-        { name: "URL Encoder",    slug: "url-encoder",    desc: "Encode and decode URLs safely"          },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings"      },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

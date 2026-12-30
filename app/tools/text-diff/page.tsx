@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type DiffLine = {
@@ -58,6 +58,24 @@ function computeLineDiff(leftText: string, rightText: string): DiffLine[] {
 
   return result;
 }
+
+const guide = {
+  slug: "text-diff",
+  steps: [
+    "Paste the original text or JSON on the left and the modified version on the right.",
+    "Optionally click Format Both as JSON to normalize indentation before comparing.",
+    "Review highlighted additions (green) and deletions (red) below.",
+  ],
+  benefit: "Compare a pair of pasted revisions without creating files or a repository. Normalizing JSON first can make a small value change much easier to find.",
+  questions: [
+    ["Which side gets the old text?", "Put the original on the left and the revision on the right."],
+    ["What do the colors mean?", "Red indicates removed lines and green indicates added lines."],
+    ["Can I compare two JSON responses?", "Use Format Both as JSON to align indentation before comparing."],
+    ["Why does a moved line appear twice?", "A line removed from one position and added elsewhere can appear as two changes."],
+    ["How do I reduce whitespace noise?", "Enable the whitespace option to ignore leading and trailing spaces on each line."],
+  ],
+  related: ["json-formatter", "whitespace-cleaner", "find-and-replace", "sort-lines", "remove-duplicate-lines", "regex-tester", "case-converter"],
+} satisfies ToolGuide;
 
 export default function TextDiffPage() {
   const [left, setLeft] = useState("");
@@ -134,18 +152,7 @@ export default function TextDiffPage() {
     <ToolPageWrapper
       toolName="JSON / Text Diff Checker"
       description="Compare two text or JSON blocks line by line to spot additions, deletions, and changes instantly."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste the original text or JSON on the left and the modified version on the right.",
-        "Optionally click Format Both as JSON to normalize indentation before comparing.",
-        "Review highlighted additions (green) and deletions (red) below.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-        { name: "Regex Tester", slug: "regex-tester", desc: "Test regex patterns with live highlighting" },
-        { name: "SQL Formatter", slug: "sql-formatter", desc: "Format and beautify SQL queries" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

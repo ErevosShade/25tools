@@ -2,7 +2,8 @@
 
 import { useState, useRef, useCallback } from "react";
 import { Loader2 } from "lucide-react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { useHomeFile } from "@/components/tools/useHomeFile";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const PRESETS = [
@@ -13,6 +14,24 @@ const PRESETS = [
   { label: "500 KB", targetKb: 500 },
   { label: "Square 1000", w: 1000, h: 1000 },
 ];
+
+const guide = {
+  slug: "image-resizer",
+  steps: [
+    "Drop or select any JPG, PNG, or WebP image.",
+    "Enter target width and height (with aspect ratio lock) or pick a preset.",
+    "Click Resize Image and download the result.",
+  ],
+  benefit: "Prepare an image for a form with exact pixel dimensions. The aspect lock calculates the other side so a photo keeps its proportions.",
+  questions: [
+    ["How do I avoid stretching?", "Keep the aspect ratio locked and edit one dimension at a time."],
+    ["Can I resize by half?", "Choose the 50% preset to halve both dimensions."],
+    ["Which file types work?", "Start with a PNG, JPG or WebP image."],
+    ["Will enlarging recover missing detail?", "The image gains pixels but cannot recover detail missing from the original."],
+    ["What if the required shape is different?", "Crop to the target ratio first, then resize the cropped image to the final dimensions."],
+  ],
+  related: ["image-compressor", "image-cropper", "image-converter", "image-filters", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
 
 export default function ImageResizerPage() {
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
@@ -52,6 +71,8 @@ export default function ImageResizerPage() {
     img.onerror = () => setError("Could not read image.");
     img.src = url;
   }, []);
+
+  useHomeFile(([file]) => loadFile(file));
 
   const handleWidthChange = (val: number) => {
     const w = Math.max(1, val || 1);
@@ -166,18 +187,7 @@ export default function ImageResizerPage() {
     <ToolPageWrapper
       toolName="Image Resizer"
       description="Resize images to exact pixel dimensions with optional aspect ratio lock — 100% in your browser."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Drop or select any JPG, PNG, or WebP image.",
-        "Enter target width and height (with aspect ratio lock) or pick a preset.",
-        "Click Resize Image and download the result.",
-      ]}
-      relatedTools={[
-        { name: "Image Cropper", slug: "image-cropper", desc: "Crop images with preset ratios" },
-        { name: "Image Converter", slug: "image-converter", desc: "Convert between PNG, JPG, WebP" },
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

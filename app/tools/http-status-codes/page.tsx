@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Search } from "lucide-react";
 
 interface StatusCode {
@@ -45,6 +45,24 @@ const STATUS_CODES: StatusCode[] = [
 
 const CATEGORIES = ["All", "1xx", "2xx", "3xx", "4xx", "5xx"] as const;
 
+const guide = {
+  slug: "http-status-codes",
+  steps: [
+    "Enter a status number, title or keyword such as redirect.",
+    "Choose a status family to narrow the list, or select All to search across families.",
+    "Read the matching description and compare it with the response you received.",
+  ],
+  benefit: "Look up a response code from a browser log without sending another request. Filter by status family when you remember the kind of response but not the number.",
+  questions: [
+    ["Can I search by a phrase?", "Yes. Try a short term such as redirect or a number such as 404."],
+    ["What does a 2xx code mean?", "The server reports a successful response."],
+    ["What does a 3xx code indicate?", "The response concerns redirection or reuse of a cached representation."],
+    ["How do 4xx and 5xx differ?", "The first group concerns the request. The second reports that the server failed to fulfill it."],
+    ["Can it test a live URL?", "This is a reference list. It does not contact a website to check its current status."],
+  ],
+  related: ["chmod-calculator", "url-parser", "cron-parser", "number-base-converter", "text-diff", "json-formatter"],
+} satisfies ToolGuide;
+
 export default function HttpStatusCodesPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
@@ -66,17 +84,7 @@ export default function HttpStatusCodesPage() {
     <ToolPageWrapper
       toolName="HTTP Status Codes"
       description="Quickly search and reference standard HTTP response status codes and their meanings."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Search by status code number (e.g. 404), title, or keyword.",
-        "Filter by category (1xx Informational, 2xx Success, 3xx Redirection, 4xx Client Error, 5xx Server Error).",
-      ]}
-      relatedTools={[
-        { name: "Chmod Calculator", slug: "chmod-calculator", desc: "Calculate Linux file permissions" },
-        { name: "JSON to TypeScript", slug: "json-to-typescript", desc: "Convert JSON to TS interfaces" },
-        { name: "UTM Builder", slug: "utm-builder", desc: "Build UTM campaign tracking URLs" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col sm:flex-row gap-3">

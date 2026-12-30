@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function minifyCss(css: string): string {
@@ -47,6 +47,24 @@ function savingsPct(orig: number, min: number) {
   return Math.round(((orig - min) / orig) * 100);
 }
 
+const guide = {
+  slug: "css-minifier",
+  steps: [
+    "Paste your CSS into the input area.",
+    "Click Minify to compress or Beautify to format.",
+    "Copy the output or download it as a file.",
+  ],
+  benefit: "Check how much space a small stylesheet saves before changing your build process. Beautify helps when the only copy you have is already compressed.",
+  questions: [
+    ["How do I see the savings?", "Minify the CSS and compare the input and output sizes."],
+    ["Can I make the output readable again?", "Beautify adds spacing and line breaks. Removed comments cannot be reconstructed."],
+    ["Does this compile Sass?", "Supply CSS that has already been compiled."],
+    ["Why did the size barely change?", "A stylesheet with little whitespace or few comments has less to remove."],
+    ["Should I replace my source file?", "Keep the readable source and test the compact copy, especially around quoted values and calculations."],
+  ],
+  related: ["html-formatter", "gradient-generator", "box-shadow-generator", "color-picker", "px-to-rem-converter", "contrast-checker", "text-diff"],
+} satisfies ToolGuide;
+
 export default function CssMinifierPage() {
   const [input,   setInput]   = useState("");
   const [output,  setOutput]  = useState("");
@@ -90,18 +108,7 @@ export default function CssMinifierPage() {
     <ToolPageWrapper
       toolName="CSS Minifier"
       description="Minify CSS to remove whitespace and comments, or beautify minified CSS back to readable code. Runs entirely in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste your CSS into the input area.",
-        "Click Minify to compress or Beautify to format.",
-        "Copy the output or download it as a file.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter",    slug: "json-formatter",    desc: "Format and validate JSON instantly"          },
-        { name: "Markdown to HTML",  slug: "markdown-to-html",  desc: "Convert Markdown to HTML with live preview"  },
-        { name: "Base64 Encoder",    slug: "base64-encoder",    desc: "Encode and decode Base64 strings"            },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Shuffle, Copy, Check } from "lucide-react";
+
+const guide = {
+  slug: "random-number-generator",
+  steps: [
+    "Enter the minimum and maximum whole numbers for your range.",
+    "Select Generate Number and wait for the final number to appear.",
+    "Copy the number or review the recent results below it.",
+  ],
+  benefit: "Pick a numbered exercise or a page from a book. The recent list keeps the last few choices visible while you work.",
+  questions: [
+    ["Are the endpoints included?", "Both the minimum and maximum can appear in the result."],
+    ["Can I use negative values?", "Yes. Enter whole numbers for the lower and upper ends."],
+    ["What if I enter the larger number first?", "The generator uses the smaller value as the lower limit."],
+    ["Can the same number appear again?", "Yes. Previous results are not excluded from later selections."],
+    ["How much history is visible?", "The page keeps up to ten recent results in the current session."],
+  ],
+  related: ["random-picker", "coin-flip", "dice-roller", "list-randomizer", "sort-lines", "remove-duplicate-lines"],
+} satisfies ToolGuide;
 
 export default function RandomNumberGeneratorPage() {
   const [min, setMin] = useState(1);
@@ -54,18 +72,7 @@ export default function RandomNumberGeneratorPage() {
     <ToolPageWrapper
       toolName="Random Number Generator"
       description="Generate a random number between any minimum and maximum limit with a 2-second live roll."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Set your Minimum and Maximum limits.",
-        "Click Generate Number to start the 2-second randomizer roll.",
-        "Copy the result or view your recent roll history.",
-      ]}
-      relatedTools={[
-        { name: "Coin Flip", slug: "coin-flip", desc: "Flip a virtual 3D coin" },
-        { name: "Dice Roller", slug: "dice-roller", desc: "Roll D4, D6, D8, D10, D12, D20" },
-        { name: "List Randomizer", slug: "list-randomizer", desc: "Pick a winner or shuffle a list" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-2 gap-4">

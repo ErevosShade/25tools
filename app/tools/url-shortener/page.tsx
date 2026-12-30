@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import QRCode from "qrcode";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 interface ShortenedItem {
   code: string;
@@ -12,6 +12,24 @@ interface ShortenedItem {
 }
 
 const STORAGE_KEY = "GriffinKit_short_urls";
+
+const guide = {
+  slug: "url-shortener",
+  steps: [
+    "Paste the full destination address, including https://.",
+    "Choose an optional alias of 3–32 letters, numbers, hyphens or underscores. Set an expiry if needed.",
+    "Select Shorten URL, then copy the link or download its QR code. Test the destination before sharing.",
+  ],
+  benefit: "For a handout or event poster, a short link and its matching QR code give readers two ways to reach the same destination. Make both in one pass.",
+  questions: [
+    ["Can I choose the last part of the link?", "Enter an available alias or leave it blank for an automatic code."],
+    ["What if my alias is taken?", "Try a different name. An existing alias already points to another destination."],
+    ["What does the QR code open?", "It encodes the short link. Scan it and check the final address before printing."],
+    ["Where can I find a previous link?", "Recent history in this browser holds up to ten entries. Save important links elsewhere too."],
+    ["Does clearing history delete the redirect?", "Clearing this browser’s list only removes the local entries. It does not revoke published links."],
+  ],
+  related: ["url-parser", "utm-builder", "url-encoder", "qr-generator", "meta-tag-generator", "slug-generator", "http-status-codes"],
+} satisfies ToolGuide;
 
 export default function UrlShortenerPage() {
   const [url, setUrl] = useState("");
@@ -107,9 +125,8 @@ export default function UrlShortenerPage() {
   return (
     <ToolPageWrapper
       toolName="URL Shortener"
-      description="Create short, shareable links with optional custom aliases and instant QR codes."
-      category="Developer"
-      isFree={true}
+      description="Create a short link and matching QR code. The destination is saved on the redirect service."
+      guide={guide}
     >
       <div className="space-y-6">
         <form onSubmit={handleSubmit} className="space-y-4">

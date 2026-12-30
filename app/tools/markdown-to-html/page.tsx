@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const PLACEHOLDER = `# Hello World
@@ -40,6 +40,24 @@ function insertAtCursor(textarea: HTMLTextAreaElement, before: string, after = "
   const sel   = textarea.value.slice(start, end);
   return textarea.value.slice(0, start) + before + sel + after + textarea.value.slice(end);
 }
+
+const guide = {
+  slug: "markdown-to-html",
+  steps: [
+    "Type or paste Markdown in the left panel.",
+    "The HTML preview updates live as you type.",
+    "Copy the HTML or download it as an .html file.",
+  ],
+  benefit: "Check a README or article as you write. Switch to the HTML source when you need a fragment for another editor.",
+  questions: [
+    ["How do I start a heading?", "Put a hash and a space before the heading text. Use two hashes for a subheading."],
+    ["Can I copy only the HTML snippet?", "Copy the generated HTML to paste into an existing document."],
+    ["What does the downloaded file contain?", "It wraps the converted content in a basic HTML document."],
+    ["Why do images look different after downloading?", "Relative image paths depend on where the HTML file is opened. Keep the assets beside it or update the links."],
+    ["Does conversion sanitize untrusted content?", "Treat the result as markup. Review and sanitize outside content before you publish it."],
+  ],
+  related: ["html-formatter", "css-minifier", "html-entity-encoder", "markdown-table-generator", "markdown-to-pdf", "text-diff", "meta-tag-generator"],
+} satisfies ToolGuide;
 
 export default function MarkdownToHtmlPage() {
   const [markdown, setMarkdown] = useState(PLACEHOLDER);
@@ -82,18 +100,7 @@ export default function MarkdownToHtmlPage() {
     <ToolPageWrapper
       toolName="Markdown to HTML"
       description="Convert Markdown to HTML with a live preview. Switch between rendered output and raw HTML source."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Type or paste Markdown in the left panel.",
-        "The HTML preview updates live as you type.",
-        "Copy the HTML or download it as an .html file.",
-      ]}
-      relatedTools={[
-        { name: "CSS Minifier",   slug: "css-minifier",   desc: "Minify and beautify CSS instantly"      },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly"      },
-        { name: "Word Counter",   slug: "word-counter",   desc: "Count words, characters and reading time"},
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-4">
 
@@ -150,7 +157,7 @@ export default function MarkdownToHtmlPage() {
 
           {/* Output */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex gap-1 p-0.5 bg-[#F5F5F5] rounded-[6px]">
                 {(["preview","source"] as ViewMode[]).map((m) => (
                   <button key={m} type="button" onClick={() => setViewMode(m)}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatNum(n: number): string {
@@ -31,6 +31,24 @@ function CopyResult({ value }: { value: string }) {
     </button>
   );
 }
+
+const guide = {
+  slug: "percentage-calculator",
+  steps: [
+    "Enter numbers in any of the four percentage calculators.",
+    "Results update automatically as you type.",
+    "Click Copy next to any result to copy it to your clipboard.",
+  ],
+  benefit: "Choose the question that matches your numbers, then see the answer without rearranging a formula. Separate panels help keep a percentage of a total distinct from a percentage change.",
+  questions: [
+    ["How do I find 15% of 200?", "Enter 15 as the percentage and 200 as the total. The result is 30."],
+    ["What percentage is 45 of 180?", "Use the part and total panel. The answer is 25%."],
+    ["Which number comes first for a change?", "Put the original value first and the new value second."],
+    ["Why is change from zero undefined?", "The original value is the divisor, and division by zero is undefined."],
+    ["How do I increase 80 by 10%?", "Use the increase option with 80 and 10. The new value is 88."],
+  ],
+  related: ["discount-calculator", "loan-emi-calculator", "compound-interest-calculator", "date-calculator", "unit-converter", "data-size-converter"],
+} satisfies ToolGuide;
 
 export default function PercentageCalculatorPage() {
   // Mode 1: What is X% of Y?
@@ -81,18 +99,7 @@ export default function PercentageCalculatorPage() {
     <ToolPageWrapper
       toolName="Percentage Calculator"
       description="Calculate percentages, percentage increase or decrease, and percent change between two numbers instantly."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Enter numbers in any of the four percentage calculators below.",
-        "Results update automatically as you type.",
-        "Click Copy next to any result to copy it to your clipboard.",
-      ]}
-      relatedTools={[
-        { name: "Aspect Ratio Calculator", slug: "aspect-ratio-calculator", desc: "Calculate and scale image/video aspect ratios" },
-        { name: "Date Calculator", slug: "date-calculator", desc: "Calculate days between dates and exact age" },
-        { name: "Random Picker", slug: "random-picker", desc: "Generate random numbers, coin flips, and dice" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-4">
         <div className="flex justify-end">

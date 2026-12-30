@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const MAJOR_CLAUSES = [
@@ -65,6 +65,24 @@ function formatSql(raw: string, uppercaseKeywords: boolean, indentSize: number):
   return result;
 }
 
+const guide = {
+  slug: "sql-formatter",
+  steps: [
+    "Paste your raw or single-line SQL query into the input area.",
+    "Choose keyword casing and indentation preferences.",
+    "Click Format SQL to beautify or Minify SQL to compress.",
+  ],
+  benefit: "Make a long query easier to review by putting clauses on separate lines and matching the keyword style used by your team.",
+  questions: [
+    ["Does formatting run the query?", "No database connection is made. The panel rewrites the text you enter."],
+    ["Can I change keyword case?", "Choose the casing option before formatting."],
+    ["Will this check my table names?", "Only your database knows its schema. Verify references separately."],
+    ["When should I use Minify SQL?", "Use it when a field expects compact SQL. Keep the formatted query for review."],
+    ["Does it handle every dialect?", "Check vendor-specific operators, quoted identifiers and comments in the result."],
+  ],
+  related: ["sql-to-json", "csv-to-json", "json-to-csv", "json-formatter", "text-diff", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function SqlFormatterPage() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -117,18 +135,7 @@ export default function SqlFormatterPage() {
     <ToolPageWrapper
       toolName="SQL Formatter"
       description="Format, indent, and beautify SQL queries instantly in your browser. Supports SELECT, JOIN, INSERT, UPDATE, and more."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste your raw or single-line SQL query into the input area.",
-        "Choose keyword casing and indentation preferences.",
-        "Click Format SQL to beautify or Minify SQL to compress.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-        { name: "HTML Formatter", slug: "html-formatter", desc: "Format and minify HTML markup" },
-        { name: "Text Diff Checker", slug: "text-diff", desc: "Compare two text or JSON blocks" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">

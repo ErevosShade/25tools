@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 function parseSqlValue(raw: string): string | number | boolean | null {
   const trimmed = raw.trim();
@@ -133,6 +133,24 @@ const SAMPLE_SQL = `INSERT INTO users (id, name, email, active) VALUES
 (1, 'Alice Johnson', 'alice@example.com', true),
 (2, 'Bob Smith', 'bob@example.com', false);`;
 
+const guide = {
+  slug: "sql-to-json",
+  steps: [
+    "Paste SQL INSERT INTO ... VALUES (...) statements or a pipe-delimited SQL table.",
+    "The converter parses columns, numbers, booleans, NULLs, and strings automatically.",
+    "Copy the formatted JSON array output.",
+  ],
+  benefit: "Turn a small SQL export or copied console table into JSON for a test fixture. You can inspect the parsed rows without connecting a database.",
+  questions: [
+    ["Which formats can I paste?", "Try an INSERT statement with column names and VALUES, or a pipe-delimited table."],
+    ["Can I run a SELECT query?", "The tool parses pasted data. It has no connection to a database."],
+    ["How are column names used?", "Each becomes a key in the JSON objects for the rows."],
+    ["How does SQL NULL appear?", "An unquoted NULL becomes the JSON value null."],
+    ["Why are some rows missing?", "Complex expressions and database-specific export syntax may fall outside the parser. Try a small sample with explicit columns."],
+  ],
+  related: ["sql-formatter", "csv-to-json", "json-to-csv", "json-formatter", "text-diff", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function SqlToJsonPage() {
   const [input, setInput] = useState("");
   const [copied, setCopied] = useState(false);
@@ -175,18 +193,7 @@ export default function SqlToJsonPage() {
     <ToolPageWrapper
       toolName="SQL to JSON Converter"
       description="Convert SQL INSERT statements or pipe-delimited SQL query result tables into clean JSON."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Paste SQL INSERT INTO ... VALUES (...) statements or a pipe-delimited SQL table.",
-        "The converter parses columns, numbers, booleans, NULLs, and strings automatically.",
-        "Copy the formatted JSON array output.",
-      ]}
-      relatedTools={[
-        { name: "CSV to JSON", slug: "csv-to-json", desc: "Convert CSV data to JSON" },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-        { name: "JSON Escape & Unescape", slug: "json-escape-unescape", desc: "Escape or unescape JSON strings" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex items-center justify-between">

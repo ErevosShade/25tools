@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Align = "left" | "center" | "right";
+
+const guide = {
+  slug: "markdown-table-generator",
+  steps: [
+    "Set the number of rows and columns for your table.",
+    "Edit cell contents directly in the grid and click alignment buttons per column.",
+    "Copy the generated Markdown table.",
+  ],
+  benefit: "Build a table for a README without counting pipes or alignment markers by hand. Each column has its own alignment setting.",
+  questions: [
+    ["How do I resize the table?", "Set the number of rows and columns before entering the data."],
+    ["Can I right-align prices?", "Set that column’s alignment to Right."],
+    ["Why is there a row of dashes?", "Markdown uses it to separate the header and describe column alignment."],
+    ["What if the table displays as plain text?", "Check that your Markdown viewer supports tables and that the table is outside a code block."],
+    ["Can I edit the output later?", "Copy the Markdown into your editor. It remains ordinary text."],
+  ],
+  related: ["markdown-to-html", "markdown-to-pdf", "csv-to-json", "json-to-csv", "sort-lines", "remove-duplicate-lines", "whitespace-cleaner"],
+} satisfies ToolGuide;
 
 export default function MarkdownTableGeneratorPage() {
   const [rows, setRows] = useState(3);
@@ -80,18 +98,7 @@ export default function MarkdownTableGeneratorPage() {
     <ToolPageWrapper
       toolName="Markdown Table Generator"
       description="Visually build and format Markdown tables with column alignment controls."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Set the number of rows and columns for your table.",
-        "Edit cell contents directly in the grid and click alignment buttons per column.",
-        "Copy the generated Markdown table.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly" },
-        { name: "Slug Generator", slug: "slug-generator", desc: "Generate clean URL slugs from text" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
