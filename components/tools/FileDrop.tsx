@@ -27,7 +27,7 @@ export function FileDrop() {
   async function openTool(slug: string) {
     const path = `/tools/${slug}`;
     try {
-      const text = match.kind === "image" || match.kind === "pdf" ? "" : await files[0].text();
+      const text = match.kind === "image" || match.kind === "pdf" || match.kind === "psd" ? "" : await files[0].text();
       prepareHomeFile(path, files, text);
       router.push(path);
     } catch {
@@ -79,7 +79,7 @@ export function FileDrop() {
           <button type="button" className="workspace-button choose-button" onClick={() => input.current?.click()}>
             <Upload size={16} aria-hidden="true" /> Choose file
           </button>
-          {!error && <p className="file-types">JPG, PNG, WebP, PDF, JSON, CSV, TXT</p>}
+          {!error && <p className="file-types">JPG, PNG, WebP, PSD, PDF, JSON, CSV, TXT</p>}
         </>
       )}
       {error && <p className="file-error" role="alert">{error}</p>}

@@ -25,9 +25,17 @@ describe("homepage file suggestions", () => {
     expect(matchFiles([new File([], "file.bin")]).error).toBeTruthy();
   });
 
+  it("routes PSD and PSB files to the PSD converter without the 1 MB text limit", () => {
+    const psd = new File([new Uint8Array(1024 * 1024 + 1)], "artwork.psd");
+    const psb = new File([new Uint8Array(64)], "poster.PSB");
+    expect(matchFiles([psd]).slugs).toEqual(["psd-converter"]);
+    expect(matchFiles([psb]).slugs).toEqual(["psd-converter"]);
+    expect(matchFiles([psd, psb]).error).toBeTruthy();
+  });
+
   it("only offers tools in the directory", () => {
     const slugs = TOOLS.map((tool) => tool.slug);
-    for (const file of [photo, pdf, ...["csv", "txt", "json"].map(ext => new File([], `file.${ext}`))]) {
+    for (const file of [photo, pdf, new File([], "design.psd"), ...["csv", "txt", "json"].map(ext => new File([], `file.${ext}`))]) {
       expect(slugs).toEqual(expect.arrayContaining(matchFiles([file]).slugs!));
     }
   });

@@ -315,6 +315,13 @@ export const TOOLS: Tool[] = [
     keywords: ["image converter","png to jpg","webp to png","jpg to webp"],
   },
   {
+    name: "PSD to JPG & PNG Converter", slug: "psd-converter", category: "Image & Design",
+    desc: "Convert PSD files to JPG or PNG and export layers", free: true,
+    metaTitle: "PSD to JPG & PNG Converter",
+    metaDescription: "Convert Photoshop PSD files to JPG, PNG, or WebP and preview or export individual layers locally in your browser without uploading files.",
+    keywords: ["psd to jpg","psd to png","psd converter","convert psd online","psd layer extractor","psd viewer online"],
+  },
+  {
     name: "Image Filters", slug: "image-filters", category: "Image & Design",
     desc: "Apply grayscale, sepia, blur & brightness", free: true,
     metaTitle: "Image Filters & Adjustments Online Free | GriffinKit",
