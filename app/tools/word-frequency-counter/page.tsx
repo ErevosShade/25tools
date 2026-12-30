@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const STOP_WORDS = new Set([
@@ -11,6 +11,24 @@ const STOP_WORDS = new Set([
   "or", "an", "will", "my", "one", "all", "would", "there", "their", "is",
   "are", "was", "were", "been", "has", "had", "can", "could", "should",
 ]);
+
+const guide = {
+  slug: "word-frequency-counter",
+  steps: [
+    "Paste your article, essay, or transcript into the text area.",
+    "Optionally filter out common stop words or enable case sensitivity.",
+    "Review the ranked frequency table with counts and percentages.",
+  ],
+  benefit: "Find repeated wording without searching for each word separately. Filter common words to make recurring topics easier to see.",
+  questions: [
+    ["How many words appear in the ranking?", "The table shows up to 50 of the most frequent entries."],
+    ["Can I count Apple and apple separately?", "Enable case sensitivity."],
+    ["What does the stop-word filter remove?", "It excludes a built-in list of common English words, such as the and of."],
+    ["Why did the percentages change after filtering?", "The denominator uses the words that remain after filtering."],
+    ["Why are some non-English words missing?", "The tokenizer focuses on Latin letters A through Z, digits, apostrophes and hyphens."],
+  ],
+  related: ["word-counter", "readability-checker", "text-to-speech", "lorem-ipsum", "whitespace-cleaner", "case-converter", "find-and-replace"],
+} satisfies ToolGuide;
 
 export default function WordFrequencyCounterPage() {
   const [text, setText] = useState("");
@@ -48,18 +66,7 @@ export default function WordFrequencyCounterPage() {
     <ToolPageWrapper
       toolName="Word & Keyword Frequency Counter"
       description="Count how often each word appears in your text to spot repetition and analyze keyword density."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste your article, essay, or transcript into the text area.",
-        "Optionally filter out common stop words or enable case sensitivity.",
-        "Review the ranked frequency table with counts and percentages.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters and reading time" },
-        { name: "Readability Checker", slug: "readability-checker", desc: "Check Flesch-Kincaid readability" },
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

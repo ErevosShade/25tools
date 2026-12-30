@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Mode = "escape" | "unescape";
+
+const guide = {
+  slug: "json-escape-unescape",
+  steps: [
+    "Select Escape to convert quotes, newlines, and backslashes into JSON-safe sequences.",
+    "Select Unescape to decode a JSON-escaped string back to readable text.",
+    "Copy the result directly into your code or JSON payload.",
+  ],
+  benefit: "Prepare a text fragment for a JSON string field. The preview helps you see exactly which characters changed when a paragraph is placed on one line.",
+  questions: [
+    ["What gets escaped?", "Quotes, backslashes and control characters such as newlines are represented with JSON escapes."],
+    ["Does the result include outer quotation marks?", "Escape returns the string contents. Add the surrounding quotes when inserting it into JSON."],
+    ["Can I turn escapes back into readable text?", "Switch to Unescape and paste the escaped contents."],
+    ["Why are there so many backslashes?", "Escaping the same value twice also escapes the first set of backslashes."],
+    ["Can I format a full JSON document here?", "Use JSON Formatter for complete documents. This tool handles a string value."],
+  ],
+  related: ["json-formatter", "text-diff", "json-to-typescript", "json-to-csv", "csv-to-json", "json-yaml-converter", "xml-formatter"],
+} satisfies ToolGuide;
 
 export default function JsonEscapeUnescapePage() {
   const [mode, setMode] = useState<Mode>("escape");
@@ -48,18 +66,7 @@ export default function JsonEscapeUnescapePage() {
     <ToolPageWrapper
       toolName="JSON Escape & Unescape"
       description="Escape special characters for JSON strings or unescape JSON-encoded text back to plain text."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Select Escape to convert quotes, newlines, and backslashes into JSON-safe sequences.",
-        "Select Unescape to decode a JSON-escaped string back to readable text.",
-        "Copy the result directly into your code or JSON payload.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URLs safely" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

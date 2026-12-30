@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey> {
@@ -93,6 +93,24 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const guide = {
+  slug: "aes-encryptor",
+  steps: [
+    "Choose Encrypt and enter a short test message with a disposable passphrase.",
+    "Select Encrypt Text and copy the entire encoded result.",
+    "Switch to Decrypt and use the matching passphrase to check your test message.",
+  ],
+  benefit: "Test a round trip with a short sample message and a disposable passphrase. The encoded output is easy to copy into a local test fixture.",
+  questions: [
+    ["What kind of input is supported?", "Encrypt accepts text. Decrypt expects the complete Base64 output created by the tool."],
+    ["Why is each encrypted result different?", "The tool generates fresh random values for each encryption operation."],
+    ["What should I keep for my own test?", "Keep the full encoded output and the matching passphrase separately."],
+    ["Can GriffinKit recover a lost passphrase?", "No. There is no recovery account or stored copy of your passphrase."],
+    ["Why might decryption fail?", "Check that you have the original passphrase and that the encoded value was copied without changes."],
+  ],
+  related: ["hash-generator", "hmac-generator", "crc32-checksum", "token-generator", "base64-encoder", "jwt-reader"],
+} satisfies ToolGuide;
+
 export default function AesEncryptorPage() {
   const [mode, setMode] = useState<"encrypt" | "decrypt">("encrypt");
   const [input, setInput] = useState("");
@@ -130,18 +148,7 @@ export default function AesEncryptorPage() {
     <ToolPageWrapper
       toolName="AES-GCM Encryptor"
       description="Encrypt and decrypt sensitive text in your browser using AES-256-GCM and PBKDF2 key derivation."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Choose Encrypt or Decrypt mode.",
-        "Enter your text (or Base64 ciphertext) and a strong passphrase.",
-        "AES-256-GCM with a random 16-byte salt and 12-byte IV is applied locally via Web Crypto.",
-      ]}
-      relatedTools={[
-        { name: "Hash Generator", slug: "hash-generator", desc: "Compute SHA-256 and SHA-512 digests" },
-        { name: "HMAC Generator", slug: "hmac-generator", desc: "Generate keyed-hash message authentication codes" },
-        { name: "Passphrase Generator", slug: "passphrase-generator", desc: "Generate memorable Diceware passphrases" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex gap-1.5">

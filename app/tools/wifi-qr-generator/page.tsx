@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import QRCode from "qrcode";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Download, Eye, EyeOff } from "lucide-react";
 
 type Encryption = "WPA" | "WEP" | "nopass";
@@ -10,6 +10,24 @@ type Encryption = "WPA" | "WEP" | "nopass";
 function escapeWifiField(val: string): string {
   return val.replace(/([\\;,:"])/g, "\\$1");
 }
+
+const guide = {
+  slug: "wifi-qr-generator",
+  steps: [
+    "Enter your Wi-Fi network name (SSID) and password.",
+    "Select the security type (WPA/WPA2, WEP, or No Password).",
+    "Download the QR code PNG — everything is generated locally in your browser.",
+  ],
+  benefit: "Create a printable code for a guest network you manage. Visitors can scan it without typing a long network name or password.",
+  questions: [
+    ["What is an SSID?", "It is the network name. Match its spelling and capitalization exactly."],
+    ["Which security type should I select?", "Use the type already configured for your guest network."],
+    ["When do I select Hidden?", "Use it if the network is configured to hide its name."],
+    ["What happens when the password changes?", "Generate a fresh code and replace the old printout."],
+    ["Who can read the code?", "Anyone with a copy can read the encoded network details. Share it only with intended guests."],
+  ],
+  related: ["qr-generator", "password-generator", "passphrase-generator", "password-strength", "image-compressor", "image-resizer"],
+} satisfies ToolGuide;
 
 export default function WifiQrGeneratorPage() {
   const [ssid, setSsid] = useState("MyHomeWiFi");
@@ -47,18 +65,7 @@ export default function WifiQrGeneratorPage() {
     <ToolPageWrapper
       toolName="Wi-Fi QR Generator"
       description="Generate a scannable Wi-Fi QR code so guests can connect without typing your password."
-      category="Security"
-      isFree={true}
-      howItWorks={[
-        "Enter your Wi-Fi network name (SSID) and password.",
-        "Select the security type (WPA/WPA2, WEP, or No Password).",
-        "Download the QR code PNG — everything is generated locally in your browser.",
-      ]}
-      relatedTools={[
-        { name: "QR Code Generator", slug: "qr-code-generator", desc: "Generate QR codes for any URL or text" },
-        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
-        { name: "JWT Generator", slug: "jwt-generator", desc: "Create and sign HS256 JWTs" },
-      ]}
+      guide={guide}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div className="flex flex-col gap-4">

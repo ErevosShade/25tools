@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Shuffle, Trophy, Copy, Check } from "lucide-react";
 
 type OutputFormat = "newline" | "numbered" | "comma";
+
+const guide = {
+  slug: "list-randomizer",
+  steps: [
+    "Paste one item per line and decide whether to trim spaces or remove duplicates.",
+    "Choose a single item or select Shuffle All for a complete ordering.",
+    "Check the output format and copy the result.",
+  ],
+  benefit: "Make a presentation order from a roster or select a single activity. Trimming and duplicate controls help clean pasted lists before the selection.",
+  questions: [
+    ["How should I enter items?", "Put one item on each line. Spaces inside a name can stay."],
+    ["Can I remove repeated names?", "Enable duplicate removal before choosing or shuffling."],
+    ["Why do two names look identical?", "Check for spaces at the ends of lines and enable trimming."],
+    ["How do I give everyone a turn?", "Shuffle the whole list and use the resulting order once."],
+    ["Can I copy a numbered list?", "Choose numbered output. Plain lines and comma-separated output are also available."],
+  ],
+  related: ["random-picker", "coin-flip", "dice-roller", "random-number-generator", "sort-lines", "remove-duplicate-lines"],
+} satisfies ToolGuide;
 
 export default function ListRandomizerPage() {
   const [rawList, setRawList] = useState("Alice\nBob\nCharlie\nDiana\nEthan");
@@ -76,18 +94,7 @@ export default function ListRandomizerPage() {
     <ToolPageWrapper
       toolName="List Randomizer & Picker"
       description="Pick a random winner from any list with a 2-second live draw, or shuffle the entire list."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Paste or type your items (one per line).",
-        "Click Pick Random Winner for a 2-second animated draw, or Shuffle All to randomize the whole list.",
-        "Copy the winner or shuffled list in one click.",
-      ]}
-      relatedTools={[
-        { name: "Random Number Generator", slug: "random-number-generator", desc: "Pick a random number in a range" },
-        { name: "Coin Flip", slug: "coin-flip", desc: "Flip a virtual 3D coin" },
-        { name: "Dice Roller", slug: "dice-roller", desc: "Roll D4, D6, D8, D10, D12, D20" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">

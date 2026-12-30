@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type TokenFormat = "hex" | "base64url" | "alphanumeric";
@@ -60,6 +60,24 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const guide = {
+  slug: "token-generator",
+  steps: [
+    "Choose Hex, Base64URL or Alphanumeric to match the input format you need.",
+    "Set the length and count. Add a prefix such as demo_ if useful.",
+    "Generate the values and copy the sample you need.",
+  ],
+  benefit: "Make sample identifiers that match your application’s prefix and character rules. Switch formats without changing a generator script.",
+  questions: [
+    ["Which formats can I choose?", "Hex, Base64URL and alphanumeric output are available."],
+    ["Why do lengths vary across formats?", "Hex represents each byte with two characters. Base64URL groups bytes differently."],
+    ["Can I add a recognizable prefix?", "Enter a label such as demo_ so test values are easy to identify."],
+    ["Can I make a batch?", "Choose the number of results before generating."],
+    ["Does a generated token grant access to a service?", "No. It is a random string. Only the service can issue credentials it recognizes."],
+  ],
+  related: ["password-generator", "passphrase-generator", "password-strength", "uuid-generator", "hash-generator", "aes-encryptor", "wifi-qr-generator"],
+} satisfies ToolGuide;
+
 export default function TokenGeneratorPage() {
   const [format, setFormat] = useState<TokenFormat>("hex");
   const [length, setLength] = useState(32);
@@ -87,18 +105,7 @@ export default function TokenGeneratorPage() {
     <ToolPageWrapper
       toolName="Token Generator"
       description="Generate cryptographically secure random tokens, API keys, and secrets using crypto.getRandomValues."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Select your preferred encoding format (Hex, Base64URL, or Alphanumeric).",
-        "Adjust the byte/character length and optionally add a prefix like sk_live_.",
-        "Generate single or multiple tokens locally in your browser.",
-      ]}
-      relatedTools={[
-        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
-        { name: "UUID Generator", slug: "uuid-generator", desc: "Generate random UUID v4 strings in bulk" },
-        { name: "HMAC Generator", slug: "hmac-generator", desc: "Generate keyed-hash message authentication codes" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

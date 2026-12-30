@@ -1,10 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Tab = "number" | "coin" | "dice" | "list";
+
+const guide = {
+  slug: "random-picker",
+  steps: [
+    "Choose a number, coin, dice or list from the available modes.",
+    "Enter the range or options for your activity. For a list, use one item per line.",
+    "Start the selection and read the result when it settles.",
+  ],
+  benefit: "Pick a classroom activity or decide the order of presentations without moving between several randomizers. Choose the input that matches the decision.",
+  questions: [
+    ["Can I choose from a list?", "Select the list mode and enter one option per line."],
+    ["How can I pick a page from a book?", "Use number mode and enter the first and last page numbers."],
+    ["Which mode suits two options?", "Assign one activity to each side and use the coin tab."],
+    ["Can a result repeat?", "Yes. A new pick can return an earlier value."],
+    ["How can I arrange the entire list?", "Use List Randomizer when you need a complete shuffled order."],
+  ],
+  related: ["coin-flip", "dice-roller", "list-randomizer", "random-number-generator", "sort-lines", "remove-duplicate-lines"],
+} satisfies ToolGuide;
 
 export default function RandomPickerPage() {
   const [tab, setTab] = useState<Tab>("number");
@@ -65,18 +83,7 @@ export default function RandomPickerPage() {
     <ToolPageWrapper
       toolName="Random Number, Coin, Dice & List Picker"
       description="Generate random numbers, flip a coin, roll polyhedral dice, or pick a random winner from any list."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Choose a mode: Random Number, Coin Flip, Dice Roller, or List Picker.",
-        "Configure your range, dice count/sides, or paste your list of items.",
-        "Click the action button to generate an instant unbiased result.",
-      ]}
-      relatedTools={[
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-        { name: "UUID Generator", slug: "uuid-generator", desc: "Generate random UUID v4 strings in bulk" },
-        { name: "Stopwatch", slug: "stopwatch", desc: "High-precision stopwatch with lap recording" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Tabs */}

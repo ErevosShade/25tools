@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type IndentOption = "2" | "4" | "tab";
@@ -56,6 +56,24 @@ function minifyHtml(raw: string): string {
     .trim();
 }
 
+const guide = {
+  slug: "html-formatter",
+  steps: [
+    "Paste your raw or minified HTML into the input area.",
+    "Choose your preferred indentation (2 spaces, 4 spaces, or tabs).",
+    "Click Format to pretty-print or Minify to strip whitespace and comments.",
+  ],
+  benefit: "Expand compact markup to follow nested sections or compress a small snippet for a template. Choose indentation to match the surrounding file.",
+  questions: [
+    ["Can I use tabs?", "Yes. The indentation choices also include two or four spaces."],
+    ["Does this render the page?", "The result is formatted source code. Open your page separately to check the layout."],
+    ["Can it fix missing tags?", "Formatting helps you spot structure. Repair incomplete markup in the source."],
+    ["What happens to comments when I minify?", "Minification can strip comments. Keep your annotated copy."],
+    ["Which parts should I check after formatting?", "Review inline text and blocks where spaces matter, such as preformatted code."],
+  ],
+  related: ["css-minifier", "markdown-to-html", "html-entity-encoder", "markdown-table-generator", "markdown-to-pdf", "text-diff", "meta-tag-generator"],
+} satisfies ToolGuide;
+
 export default function HtmlFormatterPage() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -108,22 +126,11 @@ export default function HtmlFormatterPage() {
     <ToolPageWrapper
       toolName="HTML Formatter & Minifier"
       description="Format, indent, and minify HTML markup instantly in your browser. No data leaves your device."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste your raw or minified HTML into the input area.",
-        "Choose your preferred indentation (2 spaces, 4 spaces, or tabs).",
-        "Click Format to pretty-print or Minify to strip whitespace and comments.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-        { name: "HTML Entity Encoder", slug: "html-entity-encoder", desc: "Encode and decode HTML entities" },
-        { name: "SQL Formatter", slug: "sql-formatter", desc: "Format and beautify SQL queries" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <label htmlFor="html-input" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
               Input HTML
             </label>
@@ -190,7 +197,7 @@ export default function HtmlFormatterPage() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <label htmlFor="html-output" className="text-[13px] font-[500] text-[#0A0A0A] leading-none">
               Output {output && <span className="text-[#737373] font-[400]">({output.length} chars)</span>}
             </label>

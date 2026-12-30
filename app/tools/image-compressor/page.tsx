@@ -2,7 +2,8 @@
 
 import { useState, useCallback, useRef } from "react";
 import imageCompression from "browser-image-compression";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { useHomeFile } from "@/components/tools/useHomeFile";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────
@@ -23,6 +24,13 @@ interface CompressedItem {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────
+const ALLOWED         = ["image/jpeg", "image/png", "image/webp"];
+const MAX_MB          = 50;
+const MAX_BATCH_MB    = 500;
+const MAX_FILES       = 20;
+const MAX_BYTES       = MAX_MB * 1024 * 1024;
+const MAX_BATCH_BYTES = MAX_BATCH_MB * 1024 * 1024;
+
 function uid() { return Math.random().toString(36).slice(2, 9); }
 
 function formatBytes(b: number) {
@@ -85,6 +93,24 @@ function SizeBar({ original, compressed }: { original: number; compressed: numbe
 }
 
 // ─── Page ─────────────────────────────────────────────────────
+const guide = {
+  slug: "image-compressor",
+  steps: [
+    "Drop up to 20 JPG, PNG or WebP files into the panel. Each must be 50 MB or less.",
+    "Adjust the quality slider, then start compression. Lower values aim for smaller files.",
+    "Compare the sizes and download the images individually or as a batch.",
+  ],
+  benefit: "Shrink a batch of photos with one setting and compare the byte counts before saving. The originals remain available if you want to try a gentler setting.",
+  questions: [
+    ["Which images can I add?", "Choose JPG, PNG or WebP images, up to 50 MB each."],
+    ["How many files fit in one batch?", "Add up to 20 images with a combined size of up to 500 MB."],
+    ["What does the quality slider do?", "Lower settings aim for smaller files. Inspect fine details before using the compressed copy."],
+    ["Can I save just one result?", "Use the individual download control or download all results together."],
+    ["Why is the saving small?", "An already optimized image may have little left to compress. Try reducing its pixel dimensions with Image Resizer."],
+  ],
+  related: ["image-resizer", "image-cropper", "image-converter", "image-filters", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
+
 export default function ImageCompressorPage() {
   const [images,     setImages]     = useState<ImageItem[]>([]);
   const [quality,    setQuality]    = useState(80);
@@ -96,14 +122,6 @@ export default function ImageCompressorPage() {
   // 🆕 ADDED: progress state for chunked compression feedback
   const [progress,   setProgress]   = useState({ current: 0, total: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
-
-  // 🆕 ADDED: limits
-  const ALLOWED         = ["image/jpeg", "image/png", "image/webp"];
-  const MAX_MB          = 50;
-  const MAX_BATCH_MB    = 500;
-  const MAX_FILES       = 20;
-  const MAX_BYTES       = MAX_MB * 1024 * 1024;
-  const MAX_BATCH_BYTES = MAX_BATCH_MB * 1024 * 1024;
 
   // ── Add files ──
   // 🆕 UPDATED: added per-file, batch, and file count validation
@@ -133,21 +151,21 @@ export default function ImageCompressorPage() {
     }
 
     setResults([]);
-    const newItems: ImageItem[] = await Promise.all(
-      valid.map(async (file) => {
-        const { width, height } = await getDimensions(file);
-        return {
-          id:         uid(),
-          file,
-          previewUrl: URL.createObjectURL(file),
-          width,
-          height,
-        };
-      })
-    );
-    // 🆕 UPDATED: cap uses MAX_FILES constant
-    setImages((prev) => [...prev, ...newItems].slice(0, MAX_FILES));
+    try {
+      const dimensions = await Promise.all(valid.map(getDimensions));
+      const newItems: ImageItem[] = valid.map((file, index) => ({
+        id: uid(),
+        file,
+        previewUrl: URL.createObjectURL(file),
+        ...dimensions[index],
+      }));
+      setImages((prev) => [...prev, ...newItems].slice(0, MAX_FILES));
+    } catch {
+      setError("Could not read one of the images. Choose valid JPG, PNG or WebP files.");
+    }
   }, []);
+
+  useHomeFile(addFiles);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -228,19 +246,8 @@ export default function ImageCompressorPage() {
   return (
     <ToolPageWrapper
       toolName="Image Compressor"
-      description="Compress JPG, PNG and WebP images instantly in your browser. No upload limits, no server — your files never leave your device."
-      category="Image"
-      isFree={true}
-      howItWorks={[
-        "Upload one or more JPG, PNG, or WebP images using the upload zone.",
-        "Adjust the quality slider — lower means smaller files, higher means better quality.",
-        "Click Compress and download your images individually or all at once.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger",   slug: "pdf-merger",   desc: "Merge multiple PDFs into one file"        },
-        { name: "QR Generator", slug: "qr-generator", desc: "Generate QR codes for any URL or text"   },
-        { name: "Color Picker", slug: "color-picker",  desc: "Pick colors and convert between formats" },
-      ]}
+      description="Compress JPG, PNG and WebP images in your browser. Your files stay on this device."
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

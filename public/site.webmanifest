@@ -1,16 +1,15 @@
 {
-  "name": "25tools",
-  "short_name": "25tools",
+  "name": "GriffinKit",
+  "short_name": "GriffinKit",
   "description": "Free online utility tools for developers and creators",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#FFFFFF",
+  "background_color": "#161513",
+  "theme_color": "#161513",
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "any",
-      "type": "image/x-icon"
+      "src": "/icon.png",
+      "type": "image/png"
     }
   ]
 }

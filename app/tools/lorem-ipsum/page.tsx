@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const WORDS = [
@@ -49,6 +49,24 @@ function generateParagraph(seed: number, sentenceCount: number, startWithLorem: 
 
 type Unit = "paragraphs" | "sentences" | "words";
 
+const guide = {
+  slug: "lorem-ipsum",
+  steps: [
+    "Choose whether to generate paragraphs, sentences, or words.",
+    "Set the desired count and toggle whether to start with 'Lorem ipsum dolor sit amet'.",
+    "Copy the generated placeholder text with one click.",
+  ],
+  benefit: "Fill a draft layout with a predictable amount of copy. Switching from words to paragraphs lets you test a button and an article with the same tool.",
+  questions: [
+    ["Can I generate a short label?", "Select Words and set a small count."],
+    ["How do I test a long layout?", "Choose Paragraphs and increase the count until the page scrolls."],
+    ["Can I change the opening words?", "Toggle the option that starts the text with the traditional Lorem ipsum opening."],
+    ["Is the generated copy meaningful?", "It is placeholder material for layout and typography testing."],
+    ["How do I use the result in a mockup?", "Copy the text into the component, then replace it with real copy before publishing."],
+  ],
+  related: ["word-counter", "word-frequency-counter", "readability-checker", "text-to-speech", "whitespace-cleaner", "case-converter", "find-and-replace"],
+} satisfies ToolGuide;
+
 export default function LoremIpsumPage() {
   const [unit, setUnit] = useState<Unit>("paragraphs");
   const [count, setCount] = useState(3);
@@ -91,18 +109,7 @@ export default function LoremIpsumPage() {
     <ToolPageWrapper
       toolName="Lorem Ipsum Generator"
       description="Generate placeholder Lorem Ipsum paragraphs, sentences, or words for your designs and mockups."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Choose whether to generate paragraphs, sentences, or words.",
-        "Set the desired count and toggle whether to start with 'Lorem ipsum dolor sit amet'.",
-        "Copy the generated placeholder text with one click.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases instantly" },
-        { name: "Slug Generator", slug: "slug-generator", desc: "Generate clean URL slugs from text" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3">

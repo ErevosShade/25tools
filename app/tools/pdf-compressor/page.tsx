@@ -2,7 +2,8 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { useHomeFile } from "@/components/tools/useHomeFile";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Mode = "preset" | "target";
@@ -21,6 +22,24 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+const guide = {
+  slug: "pdf-compressor",
+  steps: [
+    "Choose a PDF and start with Medium for a balanced screen copy.",
+    "Choose a preset or a target file size and check the resolution and JPEG quality.",
+    "Select Compress PDF. Compare the file sizes, then download and inspect the pages.",
+  ],
+  benefit: "For scanned forms and photo-heavy pages, adjust resolution and JPEG quality together. Check fine print before sending the smaller copy.",
+  questions: [
+    ["Which preset should I start with?", "Try Medium for a screen copy. Low compression keeps more detail, while High prioritizes size."],
+    ["Can I target 200 KB?", "Choose Target File Size and enter the limit. A large document may still exceed the target."],
+    ["Will I still be able to select text?", "This compressor renders each page as an image. Keep the original for searchable text, forms and links."],
+    ["Why did the file get bigger?", "A PDF made mostly of text can be smaller than rendered page images. Compare sizes before replacing anything."],
+    ["How can I keep small print legible?", "Raise the DPI and JPEG quality, then inspect a detailed page at normal reading size."],
+  ],
+  related: ["pdf-text-extractor", "pdf-page-counter", "pdf-to-images", "pdf-splitter", "pdf-merger", "page-trim", "pdf-metadata-editor"],
+} satisfies ToolGuide;
 
 export default function PdfCompressorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -51,6 +70,8 @@ export default function PdfCompressorPage() {
     setError(null);
     setProgress(0);
   }, []);
+
+  useHomeFile(([file]) => handleFile(file));
 
   const selectPreset = (p: Exclude<Preset, "custom">) => {
     setPreset(p);
@@ -202,9 +223,8 @@ export default function PdfCompressorPage() {
   return (
     <ToolPageWrapper
       toolName="PDF Compressor"
-      description="Compress PDF files online without losing quality — includes 100KB & 200KB target size modes."
-      category="PDF"
-      isFree={true}
+      description="Reduce the size of a PDF by rendering pages as images. Adjust quality or aim for a target file size."
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Upload Area */}

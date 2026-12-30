@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Position =
@@ -30,6 +30,24 @@ const FORMATS: { id: Format; label: string }[] = [
   { id: "page-num", label: "Page 1" },
   { id: "page-num-of-total", label: "Page 1 of 10" },
 ];
+
+const guide = {
+  slug: "pdf-page-numbers",
+  steps: [
+    "Choose the PDF from your device.",
+    "Choose the position, numbering format, starting number, and font size.",
+    "Click Add Page Numbers & Download to save the numbered PDF.",
+  ],
+  benefit: "Number a combined report after merging its sections so the sequence continues across document boundaries.",
+  questions: [
+    ["Where can I place the numbers?", "Choose left, center or right in the header or footer."],
+    ["Can I start at a number other than one?", "Set the starting number before exporting. This helps when numbering a later volume."],
+    ["Can I include the page total?", "Select a format that includes the total page count."],
+    ["Will it replace existing numbers?", "It adds a new label. Check for existing numbers before choosing a position."],
+    ["Should I number pages before merging?", "For one continuous sequence, merge the documents first and number the result."],
+  ],
+  related: ["pdf-metadata-editor", "pdf-watermark", "pdf-page-counter", "pdf-merger", "pdf-rotator", "pdf-splitter", "pdf-compressor"],
+} satisfies ToolGuide;
 
 export default function PdfPageNumbersPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -121,18 +139,7 @@ export default function PdfPageNumbersPage() {
     <ToolPageWrapper
       toolName="PDF Page Numberer"
       description="Add customizable page numbers to any PDF document entirely in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload your PDF file.",
-        "Choose the position, numbering format, starting number, and font size.",
-        "Click Add Page Numbers & Download to save the numbered PDF.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-        { name: "PDF Watermark", slug: "pdf-watermark", desc: "Add text watermarks to PDFs" },
-        { name: "PDF Rotator", slug: "pdf-rotator", desc: "Rotate PDF pages 90°, 180°, or 270°" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {!file ? (

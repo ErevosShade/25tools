@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { marked } from "marked";
 import { Download, Check } from "lucide-react";
 
@@ -22,6 +22,24 @@ const greeting = "Hello, PDF!";
 console.log(greeting);
 \`\`\`
 `;
+
+const guide = {
+  slug: "markdown-to-pdf",
+  steps: [
+    "Replace the sample Markdown with your own headings and paragraphs.",
+    "Choose A4 or Letter, set the orientation and font size, then enter a filename.",
+    "Select Export PDF and check the downloaded pages.",
+  ],
+  benefit: "Turn Markdown notes into a printable handout without setting up a separate publishing tool. Choose the paper and font settings before export.",
+  questions: [
+    ["Which page sizes are available?", "Choose A4 or Letter."],
+    ["Can I make a wide document?", "Switch to landscape orientation when a page needs more horizontal room."],
+    ["How do I name the download?", "Enter your preferred filename before exporting the PDF."],
+    ["Will the output match a website theme?", "The exporter applies its own formatting. Review complex Markdown in the downloaded file."],
+    ["Can I keep editing the source?", "Save a separate copy of your Markdown. The download contains the PDF."],
+  ],
+  related: ["images-to-pdf", "word-to-pdf", "pdf-merger", "pdf-compressor", "pdf-watermark", "pdf-page-numbers", "markdown-to-html"],
+} satisfies ToolGuide;
 
 export default function MarkdownToPdfPage() {
   const [markdown, setMarkdown] = useState(SAMPLE_MD);
@@ -124,10 +142,9 @@ export default function MarkdownToPdfPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="Markdown to PDF"
       description="Write or paste Markdown, preview it live, and export a clean PDF document in your browser."
-      category="PDF"
+      guide={guide}
     >
       <div className="space-y-4">
         {/* Toolbar */}

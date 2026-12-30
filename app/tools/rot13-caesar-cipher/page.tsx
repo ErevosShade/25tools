@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check } from "lucide-react";
 
 function caesarShift(text: string, shift: number): string {
@@ -11,6 +11,24 @@ function caesarShift(text: string, shift: number): string {
     return String.fromCharCode(((char.charCodeAt(0) - base + s) % 26) + base);
   });
 }
+
+const guide = {
+  slug: "rot13-caesar-cipher",
+  steps: [
+    "Enter your text in the input box.",
+    "Use ROT13 (shift 13) or choose any custom shift from 1 to 25.",
+    "Copy the encoded or decoded output with one click.",
+  ],
+  benefit: "Experiment with letter rotations in a word puzzle. Change the shift and watch how the same rule affects an entire sentence.",
+  questions: [
+    ["What does ROT13 mean?", "Each letter moves thirteen places around the English alphabet."],
+    ["What happens after Z?", "The alphabet wraps back to A."],
+    ["Does it preserve capitals?", "Uppercase and lowercase letters stay in their own alphabets."],
+    ["Do punctuation and numbers move?", "They remain in place while letters change."],
+    ["Can I use this for private messages?", "Use it for puzzles and demonstrations only. Letter rotation does not protect sensitive text."],
+  ],
+  related: ["base64-encoder", "text-to-binary", "html-entity-encoder", "url-encoder", "morse-code-translator", "number-base-converter", "image-to-base64"],
+} satisfies ToolGuide;
 
 export default function Rot13CaesarCipherPage() {
   const [input, setInput] = useState("Hello, World!");
@@ -35,18 +53,7 @@ export default function Rot13CaesarCipherPage() {
     <ToolPageWrapper
       toolName="ROT13 & Caesar Cipher"
       description="Encode or decode text with ROT13 or a custom Caesar cipher shift."
-      category="Security"
-      isFree={true}
-      howItWorks={[
-        "Enter your text in the input box.",
-        "Use ROT13 (shift 13) or choose any custom shift from 1 to 25.",
-        "Copy the encoded or decoded output with one click.",
-      ]}
-      relatedTools={[
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "AES Encryptor", slug: "aes-encryptor", desc: "Encrypt text with AES-256" },
-        { name: "Hash Generator", slug: "hash-generator", desc: "Generate SHA-256 & SHA-512 hashes" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-4 p-3 bg-[#F5F5F5] rounded-[8px]">

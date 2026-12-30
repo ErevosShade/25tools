@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { PDFDocument } from "pdf-lib";
 import { Eye, EyeOff, Lock, Unlock, Upload, Download, FileCheck, AlertCircle } from "lucide-react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatBytes(bytes: number): string {
@@ -11,6 +11,24 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+const guide = {
+  slug: "pdf-unlock",
+  steps: [
+    "Make sure the document is yours to reproduce and keep the protected original.",
+    "Use only a document you can open with your authorized password. Ask the owner for a copy if you lack access.",
+    "Review the reading copy for missing text, form fields and links before relying on it.",
+  ],
+  benefit: "For your own document, keep the protected original and check whether a separate reading copy meets your needs. A rendered copy can lose interactive features.",
+  questions: [
+    ["Do I need permission to make a copy?", "Only use documents you own or have permission to reproduce."],
+    ["What if I cannot open the document?", "Ask its owner for the correct password or an authorized copy. This tool does not recover forgotten passwords."],
+    ["Can I still select the text?", "The rebuilt file uses images of the pages, so searchable text may be lost."],
+    ["Will interactive fields still work?", "Form controls and clickable links may appear only as part of the page image."],
+    ["Why keep the original?", "The original preserves its protections, document structure and interactive elements."],
+  ],
+  related: ["pdf-metadata-editor", "pdf-watermark", "pdf-page-numbers", "pdf-page-counter", "pdf-merger", "pdf-rotator", "pdf-splitter", "pdf-compressor"],
+} satisfies ToolGuide;
 
 export default function PdfUnlockPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -138,9 +156,8 @@ export default function PdfUnlockPage() {
   return (
     <ToolPageWrapper
       toolName="PDF Password Remover"
-      description="Unlock and remove password protection from PDFs 100% client-side in your browser."
-      category="PDF"
-      isFree={true}
+      description="Make a reading copy of a document you own and have permission to open. Interactive elements may be lost."
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Dropzone */}

@@ -1,10 +1,29 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { useHomeFile } from "@/components/tools/useHomeFile";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Format = "image/png" | "image/jpeg" | "image/webp";
+
+const guide = {
+  slug: "image-converter",
+  steps: [
+    "Drop or select any image file.",
+    "Pick the target format (PNG, JPG, or WebP) and quality.",
+    "Click Convert and download your converted image.",
+  ],
+  benefit: "Make a compatible copy when a site rejects the format you have. Select a destination format and check the result before replacing any assets.",
+  questions: [
+    ["Which output formats are available?", "Choose PNG, JPG or WebP."],
+    ["How can I keep transparency?", "Choose PNG or WebP. A JPG cannot preserve a transparent background."],
+    ["When is JPG useful?", "It works well for photographs when transparency is unnecessary."],
+    ["Why is there no quality slider for PNG?", "PNG uses lossless compression. The quality setting applies to the other output formats."],
+    ["Can I convert an animated GIF?", "The canvas export makes a still image. It does not retain the animation."],
+  ],
+  related: ["image-compressor", "image-resizer", "image-cropper", "image-filters", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
 
 export default function ImageConverterPage() {
   const [srcUrl, setSrcUrl] = useState<string | null>(null);
@@ -28,6 +47,8 @@ export default function ImageConverterPage() {
     setFileName(file.name.replace(/\.[^/.]+$/, ""));
     setSrcUrl(URL.createObjectURL(file));
   }, []);
+
+  useHomeFile(([file]) => loadFile(file));
 
   const handleConvert = () => {
     if (!srcUrl) return;
@@ -63,18 +84,7 @@ export default function ImageConverterPage() {
     <ToolPageWrapper
       toolName="Image Format Converter"
       description="Convert images between PNG, JPG, and WebP formats instantly in your browser."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Drop or select any image file.",
-        "Pick the target format (PNG, JPG, or WebP) and quality.",
-        "Click Convert and download your converted image.",
-      ]}
-      relatedTools={[
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files" },
-        { name: "Image Resizer", slug: "image-resizer", desc: "Resize images with aspect ratio lock" },
-        { name: "SVG to PNG", slug: "svg-to-png", desc: "Convert SVG vectors to PNG" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

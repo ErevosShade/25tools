@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Tab = "encode" | "decode";
+
+const guide = {
+  slug: "url-encoder",
+  steps: [
+    "Choose Encode for plain text or Decode for a percent-encoded value.",
+    "Paste a query value such as blue sky to see its encoded form, blue%20sky.",
+    "Copy the converted value into the appropriate part of your URL.",
+  ],
+  benefit: "Encode a single query value before adding it to a link. This keeps punctuation inside the value from accidentally starting another parameter.",
+  questions: [
+    ["Should I encode a whole web address?", "Usually encode just a parameter value. Encoding a whole address also escapes its separators."],
+    ["How are spaces encoded?", "A space becomes %20. A literal plus sign becomes %2B."],
+    ["Why does a plus sign stay after decoding?", "Component decoding treats plus as a literal character. Some form formats use it for spaces."],
+    ["Why do I see %25?", "A percent sign was encoded. Check whether you encoded an already escaped value."],
+    ["Why does decoding fail?", "Look for an incomplete percent escape or an invalid sequence of encoded bytes."],
+  ],
+  related: ["url-parser", "utm-builder", "url-shortener", "qr-generator", "meta-tag-generator", "slug-generator", "http-status-codes"],
+} satisfies ToolGuide;
 
 export default function UrlEncoderPage() {
   const [tab,    setTab]    = useState<Tab>("encode");
@@ -56,18 +74,7 @@ export default function UrlEncoderPage() {
     <ToolPageWrapper
       toolName="URL Encoder"
       description="Encode special characters in URLs or decode percent-encoded strings back to plain text, instantly."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Choose Encode or Decode using the tabs.",
-        "Paste your URL or encoded string into the input.",
-        "The result appears instantly — copy it with one click.",
-      ]}
-      relatedTools={[
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings"     },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly"   },
-        { name: "Regex Tester",   slug: "regex-tester",   desc: "Test regex patterns with live matching"},
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

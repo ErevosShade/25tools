@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, RotateCcw } from "lucide-react";
+
+const guide = {
+  slug: "utm-builder",
+  steps: [
+    "Enter your destination website URL.",
+    "Fill in your UTM parameters (Source, Medium, Campaign, and optional Term/Content).",
+    "Copy the generated tracking URL with one click.",
+  ],
+  benefit: "Build consistent campaign links by entering each label in its own field. Review the finished URL before adding it to a newsletter or poster.",
+  questions: [
+    ["What belongs in Source?", "Use the publisher or origin of the visit, such as newsletter."],
+    ["How is Medium different?", "Medium describes the channel, such as email."],
+    ["What is Campaign for?", "Use one consistent name for the effort you want to group together."],
+    ["When should I use Content?", "Use different values to distinguish two links to the same destination."],
+    ["Does this tool count visits?", "It creates a tagged address. Reporting depends on the analytics setup on the destination site."],
+  ],
+  related: ["url-parser", "url-encoder", "url-shortener", "qr-generator", "meta-tag-generator", "slug-generator", "http-status-codes"],
+} satisfies ToolGuide;
 
 export default function UtmBuilderPage() {
   const [baseUrl, setBaseUrl] = useState("https://example.com");
@@ -49,18 +67,7 @@ export default function UtmBuilderPage() {
     <ToolPageWrapper
       toolName="UTM Builder"
       description="Build clean, properly encoded UTM campaign tracking URLs for Google Analytics and marketing."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter your destination website URL.",
-        "Fill in your UTM parameters (Source, Medium, Campaign, and optional Term/Content).",
-        "Copy the generated tracking URL with one click.",
-      ]}
-      relatedTools={[
-        { name: "Meta Tag Generator", slug: "meta-tag-generator", desc: "Generate SEO & Open Graph tags" },
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URLs safely" },
-        { name: "HTTP Status Codes", slug: "http-status-codes", desc: "Search HTTP status codes" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-1.5">

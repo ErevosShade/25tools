@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, Upload } from "lucide-react";
 
 const CRC32_TABLE = (() => {
@@ -23,6 +23,24 @@ function computeCrc32(bytes: Uint8Array): number {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
+
+const guide = {
+  slug: "crc32-checksum",
+  steps: [
+    "Type or paste text, or select a file from your device.",
+    "The IEEE 802.3 CRC32 checksum is computed locally in real time.",
+    "Copy the hex or decimal checksum with one click.",
+  ],
+  benefit: "Check whether two copies of a file have the expected CRC32 value without transferring the file to another service.",
+  questions: [
+    ["Can I check a file?", "Yes. Select a file to calculate its checksum from its bytes."],
+    ["Which output should I copy?", "Match the reference format, either hexadecimal or decimal."],
+    ["Why do the two outputs look different?", "They express the same number in different bases."],
+    ["Can a line break change the checksum?", "Yes. Line endings are part of the input bytes."],
+    ["Does the checksum prove who made a file?", "No. CRC32 is used for accidental error detection and does not establish authorship."],
+  ],
+  related: ["hash-generator", "hmac-generator", "aes-encryptor", "token-generator", "base64-encoder", "jwt-reader"],
+} satisfies ToolGuide;
 
 export default function Crc32ChecksumPage() {
   const [text, setText] = useState("Hello, CRC32!");
@@ -57,18 +75,7 @@ export default function Crc32ChecksumPage() {
     <ToolPageWrapper
       toolName="CRC32 Checksum"
       description="Calculate CRC32 checksums for text or files instantly in your browser."
-      category="Security"
-      isFree={true}
-      howItWorks={[
-        "Type or paste text, or upload any file from your device.",
-        "The IEEE 802.3 CRC32 checksum is computed locally in real time.",
-        "Copy the hex or decimal checksum with one click.",
-      ]}
-      relatedTools={[
-        { name: "Hash Generator", slug: "hash-generator", desc: "Generate SHA-256 & SHA-512 hashes" },
-        { name: "ROT13 & Caesar Cipher", slug: "rot13-caesar-cipher", desc: "Encode text with Caesar cipher" },
-        { name: "JWT Generator", slug: "jwt-generator", desc: "Create and sign HS256 JWTs" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">

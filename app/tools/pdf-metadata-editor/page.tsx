@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { PDFDocument } from "pdf-lib";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface PdfMeta {
@@ -13,6 +13,24 @@ interface PdfMeta {
   creator: string;
   producer: string;
 }
+
+const guide = {
+  slug: "pdf-metadata-editor",
+  steps: [
+    "Open your PDF and inspect the current document properties.",
+    "Change the fields you want, or clear a value that should no longer appear.",
+    "Select Save Metadata & Download PDF. Reopen the copy to verify its properties.",
+  ],
+  benefit: "Correct the title or author that a PDF viewer displays without rebuilding the document in its original editor.",
+  questions: [
+    ["Which fields can I edit?", "The panel includes title, author, subject, keywords, creator and producer."],
+    ["Will changing the title rename the file?", "The title is stored inside the PDF. A filename is a separate property."],
+    ["How do I remove an outdated author?", "Clear the author field, save a copy and reopen it to inspect the value."],
+    ["Will this remove names printed on a page?", "Page content stays in place. Editing properties does not redact visible text."],
+    ["Does clearing the fields remove every hidden detail?", "The panel covers selected document properties. It is not a full document sanitization check."],
+  ],
+  related: ["pdf-watermark", "pdf-page-numbers", "pdf-page-counter", "pdf-merger", "pdf-rotator", "pdf-splitter", "pdf-compressor"],
+} satisfies ToolGuide;
 
 export default function PdfMetadataEditorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -112,18 +130,7 @@ export default function PdfMetadataEditorPage() {
     <ToolPageWrapper
       toolName="PDF Metadata Editor"
       description="View and edit PDF document properties (Title, Author, Subject, Keywords, Creator, Producer) in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload any PDF file to inspect its existing metadata.",
-        "Edit or clear any metadata fields as needed.",
-        "Click Save & Download PDF to export the updated document.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-        { name: "PDF Watermark", slug: "pdf-watermark", desc: "Add text watermarks to PDFs" },
-        { name: "PDF Splitter", slug: "pdf-splitter", desc: "Extract or split PDF pages" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {!file ? (

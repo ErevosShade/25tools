@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Mode = "text-to-binary" | "binary-to-text";
@@ -36,6 +36,24 @@ function binaryToText(binary: string): { result: string; error?: string } {
   }
 }
 
+const guide = {
+  slug: "text-to-binary",
+  steps: [
+    "Choose Text → Binary or Binary → Text mode.",
+    "Paste or type your input in the box below.",
+    "Copy the converted binary or decoded text with one click.",
+  ],
+  benefit: "Inspect the bytes behind a piece of text and convert them back in the same panel. This makes the difference between characters and bytes visible.",
+  questions: [
+    ["Which encoding is used?", "Text is represented as UTF-8 bytes."],
+    ["What does a capital A look like?", "Its byte is 01000001."],
+    ["Why does one emoji produce several groups?", "A single Unicode character can take several bytes in UTF-8."],
+    ["How do I enter binary?", "Use groups of eight bits, containing only zeros and ones."],
+    ["Why do I get an unexpected symbol?", "Check for a missing bit or an incomplete group of UTF-8 bytes."],
+  ],
+  related: ["base64-encoder", "html-entity-encoder", "url-encoder", "rot13-caesar-cipher", "morse-code-translator", "number-base-converter", "image-to-base64"],
+} satisfies ToolGuide;
+
 export default function TextToBinaryPage() {
   const [mode, setMode] = useState<Mode>("text-to-binary");
   const [input, setInput] = useState("");
@@ -61,18 +79,7 @@ export default function TextToBinaryPage() {
     <ToolPageWrapper
       toolName="Text to Binary Converter"
       description="Convert plain text to 8-bit binary (UTF-8 / ASCII) or decode binary back to readable text."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Choose Text → Binary or Binary → Text mode.",
-        "Paste or type your input in the box below.",
-        "Copy the converted binary or decoded text with one click.",
-      ]}
-      relatedTools={[
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URLs safely" },
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

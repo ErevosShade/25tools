@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo, useSyncExternalStore } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const POPULAR_TIMEZONES = [
@@ -53,6 +53,24 @@ function formatInTimezone(date: Date, tz: string) {
 }
 
 const emptySubscribe = () => () => {};
+
+const guide = {
+  slug: "timezone-converter",
+  steps: [
+    "Choose 'Live Clock' to watch global timezones tick in real time, or switch to 'Custom Time' to convert a specific date and time.",
+    "Select your source timezone when converting a custom time.",
+    "Click any timezone pill below to add or remove it from your comparison board.",
+  ],
+  benefit: "Compare several cities for a meeting on a particular date. One view makes it easier to notice when an evening call becomes the next morning elsewhere.",
+  questions: [
+    ["What is Live Clock for?", "It displays the current time in the selected zones."],
+    ["Can I plan a future call?", "Choose Custom Time, set the date and time, then confirm the source zone."],
+    ["How do I remove a city?", "Select its timezone pill again to remove it from the board."],
+    ["Why did the time difference change?", "Some regions observe daylight saving time on different dates. Check the actual meeting date."],
+    ["Can two cities show different days?", "Yes. Check the date as well as the clock time before sending an invitation."],
+  ],
+  related: ["timestamp-converter", "date-calculator", "cron-parser", "stopwatch", "pomodoro-timer", "unit-converter"],
+} satisfies ToolGuide;
 
 export default function TimezoneConverterPage() {
   const localTz = useSyncExternalStore(
@@ -114,18 +132,7 @@ export default function TimezoneConverterPage() {
     <ToolPageWrapper
       toolName="World Timezone Converter"
       description="Convert dates and times across global timezones simultaneously. Compare UTC, EST, PST, GMT, IST, JST, and more."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Choose 'Live Clock' to watch global timezones tick in real time, or switch to 'Custom Time' to convert a specific date and time.",
-        "Select your source timezone when converting a custom time.",
-        "Click any timezone pill below to add or remove it from your comparison board.",
-      ]}
-      relatedTools={[
-        { name: "Timestamp Converter", slug: "timestamp-converter", desc: "Convert Unix timestamps to dates and back" },
-        { name: "Date Calculator", slug: "date-calculator", desc: "Calculate days between dates and exact age" },
-        { name: "Pomodoro Timer", slug: "pomodoro-timer", desc: "Focus timer with work and break intervals" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Mode & Controls */}

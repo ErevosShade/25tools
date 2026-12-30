@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 interface RGB {
   r: number;
@@ -107,6 +107,24 @@ function hslToRgb({ h, s, l }: HSL): RGB {
   };
 }
 
+const guide = {
+  slug: "hex-to-rgb",
+  steps: [
+    "Enter a HEX code, adjust RGB channels, or edit HSL values.",
+    "All other color formats update live in real time.",
+    "Click Copy next to any format to copy the CSS-ready string.",
+  ],
+  benefit: "Translate a color from a design handoff to a CSS value without manually calculating channels. Each representation follows the same selected color.",
+  questions: [
+    ["Can I paste a three-digit HEX value?", "Yes. For example, #fff expands to #ffffff."],
+    ["What is the RGB channel range?", "Red, green and blue each run from 0 through 255."],
+    ["What does HSL describe?", "Hue identifies the color family, saturation its intensity and lightness its relative brightness."],
+    ["Why did a converted value change slightly?", "Rounding between representations can move a channel by a small amount."],
+    ["Can I copy a CSS-ready color?", "Use Copy next to the format your stylesheet needs."],
+  ],
+  related: ["color-picker", "color-palette-generator", "contrast-checker", "gradient-generator", "box-shadow-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
+
 export default function HexToRgbPage() {
   const [rgb, setRgb] = useState<RGB>({ r: 37, g: 99, b: 235 });
   const [hexInput, setHexInput] = useState("#2563EB");
@@ -149,18 +167,7 @@ export default function HexToRgbPage() {
     <ToolPageWrapper
       toolName="HEX ↔ RGB ↔ HSL Converter"
       description="Convert colors seamlessly between HEX, RGB, and HSL formats with a live color preview."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Enter a HEX code, adjust RGB channels, or edit HSL values.",
-        "All other color formats update live in real time.",
-        "Click Copy next to any format to copy the CSS-ready string.",
-      ]}
-      relatedTools={[
-        { name: "Color Picker", slug: "color-picker", desc: "Pick colors and generate palettes" },
-        { name: "Contrast Checker", slug: "contrast-checker", desc: "Check WCAG color contrast ratios" },
-        { name: "CSS Minifier", slug: "css-minifier", desc: "Minify CSS stylesheets" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Color Preview */}

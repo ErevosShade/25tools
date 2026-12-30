@@ -1,5 +1,62 @@
 # Architectural & SEO Decisions
 
+## 2026-12-30 — Guides on individual tool pages
+
+### Decision
+
+- Store instructions, a use case, five practical questions and related tool identifiers beside each tool. The shared layout adds processing and pricing answers, displays all seven answers in full and generates the FAQ schema from that same list.
+- Keep the working tool above the guide. Follow the guide with an email feedback link, related tools and eight curated popular tools. Resolve links against the catalog and skip the current page and previous suggestions. Expand the active sidebar category and link to the full list.
+- On PDF pages, compare browser processing with the upload and storage workflows described by [iLovePDF](https://www.ilovepdf.com/help/faq) and [Smallpdf](https://smallpdf.com/support). The comparison concerns the web services and links to the providers so readers can check changing policies. Explain limitations of each tool in its own guide.
+
+### Rationale
+
+- Keeping the copy with each route lets contributors check the instructions against the controls without shipping every answer in the shared search catalog. Visible answers support scanning, browser search and static export. React memoization avoids regenerating the guide and schema for every keystroke or stopwatch tick. The table stacks and control rows wrap on narrow screens.
+- Explicit handling notes cover exceptions such as redirect storage, remote speech voices and linked images. Curated links work without collecting visits. The catalog provides the category and tool names.
+
+### Alternatives considered
+
+- A separate content service would add hosting and network requests to an otherwise static site. Maintaining separate structured data would make it easy for the visible and indexed answers to drift apart.
+- Collapsed questions would hide the answers on first reading. Live popularity rankings would add tracking. Broad speed or quality claims would need comparable measurements across files, devices and providers.
+
+## 2026-12-30 — GriffinKit homepage and tool navigation
+
+### Decision
+
+- Use Jellykit’s compact sidebar, Inter typography, warm neutrals and yellow emphasis as visual references. GriffinKit opens in dark mode and honors a saved light theme before the first paint. The headline reads the tool count from the catalog. An original inline SVG illustrates the file picker.
+- Render the homepage as a static page with interactive controls for search, file selection, navigation and favorites. A single command dialog serves the sidebar, hero and keyboard shortcuts. The library still supports inline search. The Favorites filter uses the existing fragment navigation and saves only tool identifiers in browser storage.
+- Match PDF, JPEG, PNG, WebP, CSV, JSON and TXT files locally. Pass the selection in memory to the chosen tool on client navigation. The destination consumes the selection once. Unclaimed selections expire after one minute. Multiple images route to compression and multiple PDFs to merging. Text previews accept a single file up to 1 MB to bound live parsing.
+
+### Rationale
+
+- The header, directory and tool controls use a common palette. The mobile drawer preserves space for the actual tool. Reusing Inter, the existing search index and native dialogs keeps the static export independent of a new service.
+- A file picker gives the hero a useful action. Matching a small set of formats lets each destination reuse its existing file or text handler. File contents stay out of URLs and persistent storage.
+
+### Alternatives considered
+
+- Removing light mode would discard a useful existing preference. A second palette needs only CSS variables and a small toggle.
+- A static mockup of a file drop would suggest an action that visitors could not complete. Uploading files to a service or persisting them in IndexedDB would add unnecessary data handling for a single navigation.
+- Account-based favorites would require sign-in and backend storage. Browser storage is sufficient for this device-local list.
+
+## 2026-12-30 — Initial GriffinKit workspace redesign
+
+The homepage and tool navigation entry above supersedes the original hero and file picker decisions.
+
+### Decision
+
+- Use a warm paper palette, pastel category colors, and the existing Inter font. The shared shell provides a desktop sidebar, a compact mobile menu, and a theme switch. The homepage puts search and three working quick actions above the popular tools and category lists. The tool library and category pages share cards, and individual tools share a workspace panel.
+- Use the existing catalog and one client-side Fuse index for homepage, library, and keyboard search. Use URL fragments for library categories so links and browser history work with the static export. Use native disclosure and dialog elements for the mobile navigation, FAQ, and command search.
+
+### Rationale
+
+- The sidebar exposes the full catalog from any tool page. The mobile menu frees screen space while keeping the same destinations. The quick actions link directly to existing tools, and their CSS panel requires no additional image or font download.
+- The shared catalog supplies counts, categories, and links. Search stays in the browser and requires no backend. The existing category landing pages keep their indexable routes, and native controls provide built-in disclosure, dialog focus management, and Escape behavior.
+
+### Alternatives considered
+
+- A close copy of the reference dashboard would make GriffinKit harder to distinguish and introduce sections that need new features. The redesign uses the reference's color and layout principles with GriffinKit's own content and navigation.
+- A universal drop zone would require routing files and sharing state across tools. Links to existing actions let each tool handle inputs through its established interface.
+- Query-driven server filtering would require runtime infrastructure or client rendering behind a Suspense boundary. Fragments provide shareable category filters while letting the static library export render its complete catalog.
+
 ## 2026-12-28 — PDF Web Worker Offloading, ESLint/Vitest Hardening & GitHub CI/CD
 
 ### 1. What Decision Was Taken

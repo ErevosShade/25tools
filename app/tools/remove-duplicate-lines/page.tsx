@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
+
+const guide = {
+  slug: "remove-duplicate-lines",
+  steps: [
+    "Paste your list or text into the input area.",
+    "Configure case sensitivity, trimming, and empty-line removal.",
+    "Copy the deduplicated output.",
+  ],
+  benefit: "Clean a pasted list without sorting it first. You decide whether capitalization or stray spaces make two rows different.",
+  questions: [
+    ["Which copy of a repeated line stays?", "The first occurrence is kept."],
+    ["How do I treat Apple and apple as the same?", "Disable case-sensitive comparison."],
+    ["Can I ignore spaces at the ends?", "Enable trimming before comparing the lines."],
+    ["Can I discard blank rows?", "Turn on empty-line removal."],
+    ["Can I deduplicate one column of a spreadsheet?", "Paste only that column. The tool compares complete lines."],
+  ],
+  related: ["case-converter", "sort-lines", "whitespace-cleaner", "find-and-replace", "text-reverser", "slug-generator", "word-counter"],
+} satisfies ToolGuide;
 
 export default function RemoveDuplicateLinesPage() {
   const [input, setInput] = useState("");
@@ -46,18 +64,7 @@ export default function RemoveDuplicateLinesPage() {
     <ToolPageWrapper
       toolName="Remove Duplicate Lines"
       description="Remove duplicate lines from any text list with case-sensitivity and whitespace options."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste your list or text into the input area.",
-        "Configure case sensitivity, trimming, and empty-line removal.",
-        "Copy the deduplicated output.",
-      ]}
-      relatedTools={[
-        { name: "Sort Lines", slug: "sort-lines", desc: "Sort lines alphabetically, numerically, or by length" },
-        { name: "Find & Replace", slug: "find-and-replace", desc: "Find and replace text with regex support" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-4">

@@ -1,181 +1,133 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
-import Fuse from "fuse.js";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, Search, X } from "lucide-react";
+import { CategoryIcon } from "@/components/tools/ToolDirectory";
+import { searchTools } from "@/lib/tool-discovery";
 import { TOOLS } from "@/lib/tools";
 
-const fuse = new Fuse(TOOLS, {
-  keys: [
-    { name: "name", weight: 0.45 },
-    { name: "slug", weight: 0.25 },
-    { name: "desc", weight: 0.2 },
-    { name: "category", weight: 0.1 },
-  ],
-  threshold: 0.35,
-  ignoreLocation: true,
-});
+export function SearchTrigger({ children, className }: { children: ReactNode; className: string }) {
+  return (
+    <button type="button" className={className} aria-label="Search tools" aria-haspopup="dialog"
+      onClick={() => window.dispatchEvent(new Event("griffinkit:search"))}>
+      {children}
+    </button>
+  );
+}
 
 export function CommandSearch() {
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const results = useMemo(() => query.trim() ? searchTools(query).slice(0, 12) : TOOLS.slice(0, 10), [query]);
 
-  const results = useMemo(() => {
-    const q = query.trim();
-    if (!q) return TOOLS.slice(0, 10);
-    try {
-      const fuzzy = fuse.search(q).slice(0, 12).map((r) => r.item);
-      if (fuzzy.length > 0) return fuzzy;
-    } catch {
-      // Fall back to substring search below
-    }
-    const lower = q.toLowerCase();
-    return TOOLS.filter(
-      (t) =>
-        t.name.toLowerCase().includes(lower) ||
-        t.desc.toLowerCase().includes(lower) ||
-        t.category.toLowerCase().includes(lower) ||
-        t.slug.toLowerCase().includes(lower)
-    ).slice(0, 12);
-  }, [query]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((prev) => {
-          if (!prev) {
-            setQuery("");
-            setActiveIndex(0);
-          }
-          return !prev;
-        });
-      } else if (e.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const id = setTimeout(() => inputRef.current?.focus(), 10);
-    return () => clearTimeout(id);
-  }, [open]);
-
-  const openModal = () => {
+  function openDialog() {
     setQuery("");
     setActiveIndex(0);
-    setOpen(true);
-  };
+    dialogRef.current?.showModal();
+    inputRef.current?.focus();
+  }
 
-  const navigateTo = (slug: string) => {
-    setOpen(false);
-    router.push(`/tools/${slug}`);
-  };
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || document.querySelector(".workspace-menu-panel[open]")) return;
+      const command = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      const slash = pathname === "/" && event.key === "/" && !dialogRef.current?.open
+        && !event.metaKey && !event.ctrlKey && !event.altKey;
+      if (!command && !slash) return;
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveIndex((i) => Math.min(i + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveIndex((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter" && results[activeIndex]) {
-      e.preventDefault();
-      navigateTo(results[activeIndex].slug);
+      event.preventDefault();
+      if (dialogRef.current?.open) dialogRef.current.close();
+      else openDialog();
     }
-  };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("griffinkit:search", openDialog);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("griffinkit:search", openDialog);
+    };
+  }, [pathname]);
+
+  function navigateTo(slug: string) {
+    dialogRef.current?.close();
+    router.push(`/tools/${slug}`);
+  }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={openModal}
-        className="hidden sm:inline-flex items-center gap-2 h-8 px-2.5 rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] text-[12px] text-[#6B6B6B] hover:border-[#D4D4D4] hover:text-[#0A0A0A] transition-colors"
-        aria-label="Search tools (Ctrl+K)"
-      >
-        <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <circle cx="9" cy="9" r="5.5" />
-          <line x1="13.5" y1="13.5" x2="17" y2="17" strokeLinecap="round" />
-        </svg>
-        <span>Search 100 tools…</span>
-        <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-white border border-[#E5E5E5] rounded text-[#6B6B6B]">
-          Ctrl K
-        </kbd>
-      </button>
-
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4 bg-black/40 backdrop-blur-[2px]"
-          onClick={() => setOpen(false)}
+    <dialog
+      ref={dialogRef}
+      className="command-dialog"
+      aria-label="Tool search"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="command-search-field">
+        <Search size={19} aria-hidden="true" />
+        <input
+          ref={inputRef}
+          aria-label="Search all tools"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          aria-activedescendant={results[activeIndex] ? `command-result-${activeIndex}` : undefined}
+          value={query}
+          placeholder="Find a tool…"
+          aria-controls="command-results"
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActiveIndex(0);
+          }}
+          onKeyDown={(event) => {
+            if (!results.length) return;
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              const direction = event.key === "ArrowDown" ? 1 : -1;
+              const next = Math.min(Math.max(0, activeIndex + direction), results.length - 1);
+              setActiveIndex(next);
+              document.getElementById(`command-result-${next}`)?.scrollIntoView({ block: "nearest" });
+            } else if (event.key === "Enter" && results[activeIndex]) {
+              event.preventDefault();
+              navigateTo(results[activeIndex].slug);
+            }
+          }}
+        />
+        <button
+          type="button"
+          className="workspace-icon-button"
+          aria-label="Close search"
+          onClick={() => dialogRef.current?.close()}
         >
-          <div
-            className="w-full max-w-lg rounded-xl bg-white border border-[#E5E5E5] shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={handleKeyDown}
-          >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E5E5E5]">
-              <svg className="w-4 h-4 text-[#6B6B6B] shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <circle cx="9" cy="9" r="5.5" />
-                <line x1="13.5" y1="13.5" x2="17" y2="17" strokeLinecap="round" />
-              </svg>
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setActiveIndex(0);
-                }}
-                placeholder="Search 100+ free tools (e.g. JSON, PDF, Hash, Resize)..."
-                className="w-full text-[14px] text-[#0A0A0A] placeholder-[#9CA3AF] bg-transparent outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="text-[11px] font-mono px-1.5 py-0.5 rounded border border-[#E5E5E5] text-[#6B6B6B] hover:text-[#0A0A0A]"
-              >
-                ESC
-              </button>
-            </div>
-
-            <div className="max-h-[55vh] overflow-y-auto py-1.5">
-              {results.length === 0 ? (
-                <p className="px-4 py-8 text-center text-[13px] text-[#6B6B6B]">
-                  No tools found for &ldquo;{query}&rdquo;
-                </p>
-              ) : (
-                results.map((tool, idx) => (
-                  <button
-                    key={tool.slug}
-                    type="button"
-                    onClick={() => navigateTo(tool.slug)}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    className={`w-full flex items-center justify-between px-4 py-2.5 text-left transition-colors ${
-                      idx === activeIndex ? "bg-[#F5F5F5]" : "bg-white"
-                    }`}
-                  >
-                    <div className="min-w-0 pr-3">
-                      <p className="text-[13.5px] font-[500] text-[#0A0A0A] truncate">
-                        {tool.name}
-                      </p>
-                      <p className="text-[12px] text-[#6B6B6B] truncate">{tool.desc}</p>
-                    </div>
-                    <span className="shrink-0 text-[11px] px-2 py-0.5 rounded-full bg-[#F5F5F5] border border-[#E5E5E5] text-[#6B6B6B]">
-                      {tool.category}
-                    </span>
-                  </button>
-                ))
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+          <X size={17} aria-hidden="true" />
+        </button>
+      </div>
+      <ul id="command-results" role="listbox" aria-label="Matching tools" className="command-results">
+        {results.map((tool, index) => (
+          <li key={tool.slug} role="presentation">
+            <button
+              type="button"
+              id={`command-result-${index}`}
+              role="option"
+              tabIndex={-1}
+              aria-selected={index === activeIndex}
+              data-active={index === activeIndex}
+              onMouseEnter={() => setActiveIndex(index)}
+              onClick={() => navigateTo(tool.slug)}
+            >
+              <CategoryIcon category={tool.category} slug={tool.slug} />
+              <span><strong>{tool.name}</strong><small>{tool.desc}</small></span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {results.length === 0 && <p className="command-empty" role="status">No tools match “{query.trim()}”.</p>}
+    </dialog>
   );
 }

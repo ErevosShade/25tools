@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, Menu, ChevronDown } from "lucide-react";
 
 type Role = "owner" | "group" | "public";
@@ -93,6 +93,24 @@ function permsToClause(p: Record<Perm, boolean>): string {
   return chars || "";
 }
 
+const guide = {
+  slug: "chmod-calculator",
+  steps: [
+    "Select a permission preset or enter the read, write and execute choices for each group.",
+    "Review the owner, group and other permissions in both symbolic and octal form.",
+    "Check the command preview and copy only the permissions that match your intended change.",
+  ],
+  benefit: "Compare a Unix permission string with its numeric form before making a change. The three columns show which permissions belong to each group.",
+  questions: [
+    ["What do the three groups mean?", "They represent the file owner, group and other users."],
+    ["What do R, W and X mean?", "They stand for read, write and execute permissions."],
+    ["Why do the digits change independently?", "Each permission group has its own combination of selected bits."],
+    ["Can I see symbolic and octal forms?", "Both update as you change the permission controls."],
+    ["Does the calculator modify permissions?", "It only displays a command preview. It has no access to your files."],
+  ],
+  related: ["http-status-codes", "url-parser", "cron-parser", "number-base-converter", "text-diff", "json-formatter"],
+} satisfies ToolGuide;
+
 export default function ChmodCalculatorPage() {
   const [perms, setPerms] = useState<PermsState>({
     owner: { read: true, write: true, execute: true },
@@ -175,18 +193,7 @@ export default function ChmodCalculatorPage() {
     <ToolPageWrapper
       toolName="Chmod Calculator"
       description="Calculate Linux file permissions in octal (755) and symbolic (rwxr-xr-x) formats with special bits and command flags."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Click the R, W, X buttons for Owner, Group, and Others—or pick a common preset.",
-        "Optionally toggle Special Bits (Setuid, Setgid, Sticky Bit) and command flags like -R (Recursive).",
-        "Copy the generated Octal or Symbolic chmod command.",
-      ]}
-      relatedTools={[
-        { name: "JSON to TypeScript", slug: "json-to-typescript", desc: "Convert JSON to TS interfaces" },
-        { name: "HTTP Status Codes", slug: "http-status-codes", desc: "Search HTTP status codes" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         {/* Permission Matrix Table */}

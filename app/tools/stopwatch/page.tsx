@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 interface Lap {
   id: number;
@@ -16,6 +16,24 @@ function formatMs(ms: number): string {
   const centis = String(Math.floor((ms % 1000) / 10)).padStart(2, "0");
   return `${mins}:${secs}.${centis}`;
 }
+
+const guide = {
+  slug: "stopwatch",
+  steps: [
+    "Click Start to begin the high-precision stopwatch.",
+    "Click Lap while running to record split times without stopping the clock.",
+    "Click Pause to hold your time or Reset to clear the timer and laps.",
+  ],
+  benefit: "Time several stages of a task in one continuous run. Laps mark intermediate results while the main timer keeps running.",
+  questions: [
+    ["When should I press Lap?", "Press it at the end of each stage while the stopwatch is running."],
+    ["Does a lap stop the clock?", "No. Use Pause if you want elapsed time to stop advancing."],
+    ["Can I resume after pausing?", "Yes. Start again to continue the same timing session."],
+    ["What does Reset clear?", "It clears the elapsed time and the recorded laps."],
+    ["Will my times survive a page reload?", "Record the results before refreshing. The current session is held on the page."],
+  ],
+  related: ["pomodoro-timer", "timezone-converter", "date-calculator", "timestamp-converter", "cron-parser", "random-picker"],
+} satisfies ToolGuide;
 
 export default function StopwatchPage() {
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -66,19 +84,8 @@ export default function StopwatchPage() {
   return (
     <ToolPageWrapper
       toolName="Stopwatch & Lap Timer"
-      description="High-precision online stopwatch with millisecond accuracy and instant lap split recording."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Click Start to begin the high-precision stopwatch.",
-        "Click Lap while running to record split times without stopping the clock.",
-        "Click Pause to hold your time or Reset to clear the timer and laps.",
-      ]}
-      relatedTools={[
-        { name: "Pomodoro Timer", slug: "pomodoro-timer", desc: "Focus timer with work and break intervals" },
-        { name: "Timezone Converter", slug: "timezone-converter", desc: "Compare times across global timezones" },
-        { name: "Random Picker", slug: "random-picker", desc: "Generate random numbers, coin flips, and dice" },
-      ]}
+      description="Time a task, record laps and compare split times in your browser."
+      guide={guide}
     >
       <div className="flex flex-col items-center gap-6 py-4">
         <div className="w-full max-w-md p-8 rounded-[16px] border border-[#E5E5E5] bg-white flex flex-col items-center gap-6">

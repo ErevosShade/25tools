@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { watermarkPdfInWorker } from "@/lib/pdfWorkerClient";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const COLORS = [
@@ -11,6 +11,24 @@ const COLORS = [
   { id: "red", label: "Red", rgb: [0.8, 0.15, 0.15] as [number, number, number] },
   { id: "blue", label: "Blue", rgb: [0.12, 0.35, 0.8] as [number, number, number] },
 ] as const;
+
+const guide = {
+  slug: "pdf-watermark",
+  steps: [
+    "Choose the PDF from your device.",
+    "Customize the watermark text, font size, opacity, angle, and color.",
+    "Click Apply Watermark & Download to save your watermarked PDF.",
+  ],
+  benefit: "Mark a review copy as a draft without editing each page individually. Set one text style and use it throughout the document.",
+  questions: [
+    ["Can I use my own wording?", "Replace the default label with a short message such as DRAFT."],
+    ["How do I keep the document readable?", "Reduce the opacity and check a page with dense text after downloading."],
+    ["Can I make the text diagonal?", "Adjust the angle before applying the watermark."],
+    ["Can I add a company logo?", "This panel uses a text watermark. It has no image upload for a logo."],
+    ["Does a watermark prevent copying?", "It adds a visible label. It does not impose access controls."],
+  ],
+  related: ["pdf-metadata-editor", "pdf-page-numbers", "pdf-page-counter", "pdf-merger", "pdf-rotator", "pdf-splitter", "pdf-compressor"],
+} satisfies ToolGuide;
 
 export default function PdfWatermarkPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -81,18 +99,7 @@ export default function PdfWatermarkPage() {
     <ToolPageWrapper
       toolName="PDF Watermark"
       description="Stamp a customizable text watermark across every page of your PDF entirely in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload your PDF document.",
-        "Customize the watermark text, font size, opacity, angle, and color.",
-        "Click Apply Watermark & Download to save your watermarked PDF.",
-      ]}
-      relatedTools={[
-        { name: "PDF Page Numberer", slug: "pdf-page-numbers", desc: "Add page numbers to PDFs" },
-        { name: "PDF Metadata Editor", slug: "pdf-metadata-editor", desc: "Edit PDF title and author" },
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {!file ? (

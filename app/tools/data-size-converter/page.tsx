@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 type UnitId = "B" | "KB" | "MB" | "GB" | "TB" | "KiB" | "MiB" | "GiB" | "TiB";
 
@@ -25,6 +25,24 @@ function formatNumber(val: number): string {
   }
   return val.toExponential(4);
 }
+
+const guide = {
+  slug: "data-size-converter",
+  steps: [
+    "Enter a numeric value and select the source unit.",
+    "View instant conversions across both Decimal (base-1000) and Binary (base-1024) units.",
+    "Click any row's Copy button to copy the converted value.",
+  ],
+  benefit: "Compare decimal and binary storage units in one view. This helps explain why the same file size can look different in two applications.",
+  questions: [
+    ["How many bytes are in a KB?", "The decimal KB uses 1,000 bytes."],
+    ["How is KiB different?", "One KiB contains 1,024 bytes."],
+    ["Is MB the same as MiB?", "One MB is 1,000,000 bytes. One MiB is 1,048,576 bytes."],
+    ["Does B mean bits or bytes?", "Uppercase B represents bytes. There are eight bits in a byte."],
+    ["Can I copy just one conversion?", "Use the Copy control beside the unit you need."],
+  ],
+  related: ["unit-converter", "number-base-converter", "image-compressor", "pdf-compressor", "percentage-calculator", "text-to-binary"],
+} satisfies ToolGuide;
 
 export default function DataSizeConverterPage() {
   const [value, setValue] = useState("1");
@@ -52,18 +70,7 @@ export default function DataSizeConverterPage() {
     <ToolPageWrapper
       toolName="Data Size Converter"
       description="Convert between Bytes, KB, MB, GB, TB (decimal SI) and KiB, MiB, GiB, TiB (binary IEC) instantly."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Enter a numeric value and select the source unit.",
-        "View instant conversions across both Decimal (base-1000) and Binary (base-1024) units.",
-        "Click any row's Copy button to copy the converted value.",
-      ]}
-      relatedTools={[
-        { name: "Speed Converter", slug: "speed-converter", desc: "Convert MPH, KPH, m/s and Knots" },
-        { name: "Text to Binary", slug: "text-to-binary", desc: "Convert text to 8-bit binary" },
-        { name: "Aspect Ratio Calculator", slug: "aspect-ratio-calculator", desc: "Calculate dimensions and ratios" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

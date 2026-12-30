@@ -1,12 +1,30 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check } from "lucide-react";
 
 function escapeAttr(val: string): string {
   return val.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+
+const guide = {
+  slug: "meta-tag-generator",
+  steps: [
+    "Enter your page title, description, canonical URL, and preview image URL.",
+    "Choose your preferred Twitter Card format.",
+    "Copy the generated HTML meta tags into your site's <head>.",
+  ],
+  benefit: "Prepare page metadata and social sharing tags from the same title, description and image. Copy the result into a template after checking the URLs.",
+  questions: [
+    ["Where do the tags go?", "Place them inside the document head or use your framework’s metadata settings."],
+    ["What is the canonical URL?", "It identifies the preferred address for this page."],
+    ["Which image address should I use?", "Choose a complete URL that a public preview service can load."],
+    ["Does it generate social tags?", "The output includes Open Graph and Twitter Card metadata."],
+    ["Will the preview change immediately?", "Sharing services may cache earlier metadata. Check the published page after updating it."],
+  ],
+  related: ["url-parser", "utm-builder", "url-encoder", "url-shortener", "qr-generator", "slug-generator", "http-status-codes"],
+} satisfies ToolGuide;
 
 export default function MetaTagGeneratorPage() {
   const [title, setTitle] = useState("My Awesome Website");
@@ -55,18 +73,7 @@ export default function MetaTagGeneratorPage() {
     <ToolPageWrapper
       toolName="Meta Tag Generator"
       description="Generate SEO, Open Graph, and Twitter Card meta tags for your website's <head>."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter your page title, description, canonical URL, and preview image URL.",
-        "Choose your preferred Twitter Card format.",
-        "Copy the generated HTML meta tags into your site's <head>.",
-      ]}
-      relatedTools={[
-        { name: "UTM Builder", slug: "utm-builder", desc: "Build UTM campaign tracking URLs" },
-        { name: "JSON to TypeScript", slug: "json-to-typescript", desc: "Convert JSON to TS interfaces" },
-        { name: "HTTP Status Codes", slug: "http-status-codes", desc: "Search HTTP status codes" },
-      ]}
+      guide={guide}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-3.5">

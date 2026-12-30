@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const SIZES = [
@@ -17,6 +17,24 @@ interface GeneratedIcon {
   desc: string;
   url: string;
 }
+
+const guide = {
+  slug: "favicon-generator",
+  steps: [
+    "Choose a square logo or icon (PNG, SVG, JPG, or WebP).",
+    "All 4 standard favicon sizes are generated automatically via Canvas.",
+    "Download each size individually for your website or PWA.",
+  ],
+  benefit: "Make tab and home-screen icons from the same artwork. The small previews help you spot details that disappear when the logo is reduced.",
+  questions: [
+    ["What shape works best?", "Use a square source with a clear silhouette and some space around its edges."],
+    ["Which sizes are generated?", "The outputs are 16, 32, 180 and 512 pixels square."],
+    ["What should I use for a browser tab?", "Start with the 16 and 32 pixel PNG files."],
+    ["Does it create an ICO file?", "The downloads are individual PNG images."],
+    ["Why does the small version look blurry?", "Start with a larger source and simplify very thin lines or small lettering."],
+  ],
+  related: ["svg-to-png", "svg-optimizer", "image-to-base64", "image-converter", "image-resizer", "image-compressor", "base64-encoder"],
+} satisfies ToolGuide;
 
 export default function FaviconGeneratorPage() {
   const [icons, setIcons] = useState<GeneratedIcon[]>([]);
@@ -62,18 +80,7 @@ export default function FaviconGeneratorPage() {
     <ToolPageWrapper
       toolName="Favicon Generator"
       description="Generate 16x16, 32x32, 180x180, and 512x512 PNG favicons from any image or logo."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Upload a square logo or icon (PNG, SVG, JPG, or WebP).",
-        "All 4 standard favicon sizes are generated automatically via Canvas.",
-        "Download each size individually for your website or PWA.",
-      ]}
-      relatedTools={[
-        { name: "SVG to PNG", slug: "svg-to-png", desc: "Convert SVG vectors to PNG" },
-        { name: "Image Resizer", slug: "image-resizer", desc: "Resize images with aspect ratio lock" },
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

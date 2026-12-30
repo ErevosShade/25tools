@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type SortMode = "az" | "za" | "numeric" | "length" | "shuffle";
+
+const guide = {
+  slug: "sort-lines",
+  steps: [
+    "Paste one entry per line.",
+    "Pick A–Z, Z–A, Numeric, By Length or Shuffle according to the order you need.",
+    "Check the first and last few entries and copy the reordered list.",
+  ],
+  benefit: "Reorder a list without opening a spreadsheet. Numeric and length modes handle cases where ordinary alphabetical order gives an awkward result.",
+  questions: [
+    ["Why does 10 appear before 2?", "Alphabetical order compares characters. Choose Numeric for a list of numbers."],
+    ["Can I reverse alphabetical order?", "Choose Z–A."],
+    ["What does sorting by length do?", "It groups lines by the number of characters they contain."],
+    ["Can I reorder the list randomly?", "Choose Shuffle to mix the lines."],
+    ["Does sorting remove duplicates?", "Repeated entries remain. Use Remove Duplicate Lines if each should appear once."],
+  ],
+  related: ["case-converter", "remove-duplicate-lines", "whitespace-cleaner", "find-and-replace", "text-reverser", "slug-generator", "word-counter"],
+} satisfies ToolGuide;
 
 export default function SortLinesPage() {
   const [input, setInput] = useState("");
@@ -69,18 +87,7 @@ export default function SortLinesPage() {
     <ToolPageWrapper
       toolName="Sort Lines"
       description="Sort lines of text alphabetically, numerically, by character length, or shuffle them randomly."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste your lines into the input box.",
-        "Select a sort order: A-Z, Z-A, Numeric, By Length, or Shuffle.",
-        "Copy the sorted result.",
-      ]}
-      relatedTools={[
-        { name: "Remove Duplicate Lines", slug: "remove-duplicate-lines", desc: "Remove duplicate lines from text" },
-        { name: "Text Reverser", slug: "text-reverser", desc: "Reverse characters, words, or lines" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2">

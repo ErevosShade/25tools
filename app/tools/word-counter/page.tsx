@@ -2,7 +2,8 @@
 
 import { useMemo } from "react";
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { useHomeFile } from "@/components/tools/useHomeFile";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface Stats {
@@ -38,26 +39,35 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
   );
 }
 
+const guide = {
+  slug: "word-counter",
+  steps: [
+    "Paste or type your text into the input area.",
+    "All statistics update live with every keystroke.",
+    "Use the reading time estimate to gauge content length for articles or emails.",
+  ],
+  benefit: "Check a title’s character limit and an article’s reading time in the same view. Counts update as you edit the draft.",
+  questions: [
+    ["How are words counted?", "Runs of whitespace separate words, so a hyphenated expression without spaces counts as one."],
+    ["Can I exclude spaces?", "The panel reports character counts both with and without spaces."],
+    ["How is reading time estimated?", "The tool divides the word count by 200 and rounds up to a whole minute."],
+    ["What counts as a new paragraph?", "Leave a blank line between blocks of text."],
+    ["Why does another editor show a different count?", "Editors can split punctuation, hyphens and languages without spaces differently."],
+  ],
+  related: ["word-frequency-counter", "readability-checker", "text-to-speech", "lorem-ipsum", "whitespace-cleaner", "case-converter", "find-and-replace"],
+} satisfies ToolGuide;
+
 export default function WordCounterPage() {
   const [text, setText] = useState("");
+  useHomeFile((_, text) => setText(text));
+
   const stats = useMemo(() => getStats(text), [text]);
 
   return (
     <ToolPageWrapper
       toolName="Word Counter"
       description="Count words, characters, sentences, paragraphs, and estimated reading time as you type."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste or type your text into the input area.",
-        "All statistics update live with every keystroke.",
-        "Use the reading time estimate to gauge content length for articles or emails.",
-      ]}
-      relatedTools={[
-        { name: "Case Converter",  slug: "case-converter",  desc: "Convert text between cases instantly"  },
-        { name: "JSON Formatter",  slug: "json-formatter",  desc: "Format and validate JSON instantly"    },
-        { name: "Base64 Encoder",  slug: "base64-encoder",  desc: "Encode and decode Base64 strings"     },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

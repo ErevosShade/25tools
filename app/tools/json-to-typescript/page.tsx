@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, Trash2 } from "lucide-react";
 
 function capitalize(str: string): string {
@@ -94,6 +94,24 @@ const SAMPLE_JSON = `{
   }
 }`;
 
+const guide = {
+  slug: "json-to-typescript",
+  steps: [
+    "Paste any valid JSON object or array into the input editor.",
+    "Customize the root interface name, export keyword, and optionality.",
+    "Copy the generated TypeScript interfaces with one click.",
+  ],
+  benefit: "Turn a sample response into a starting point for TypeScript declarations. Naming the root interface first saves cleanup when you paste it into a project.",
+  questions: [
+    ["What kind of JSON should I use?", "Start with a representative object or an array of similar records."],
+    ["Are nested objects supported?", "Nested objects can generate additional interfaces referenced by the parent."],
+    ["Can I rename the main interface?", "Edit the root name before copying the result."],
+    ["What does the optional setting change?", "It adds question marks to properties so they may be absent."],
+    ["Does the output validate data at runtime?", "TypeScript interfaces describe expected shapes. Runtime input still needs its own checks."],
+  ],
+  related: ["json-formatter", "text-diff", "json-escape-unescape", "json-to-csv", "csv-to-json", "json-yaml-converter", "xml-formatter"],
+} satisfies ToolGuide;
+
 export default function JsonToTypescriptPage() {
   const [input, setInput] = useState(SAMPLE_JSON);
   const [rootName, setRootName] = useState("Root");
@@ -128,18 +146,7 @@ export default function JsonToTypescriptPage() {
     <ToolPageWrapper
       toolName="JSON to TypeScript"
       description="Convert JSON objects and arrays into clean TypeScript interfaces and types, 100% in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste any valid JSON object or array into the input editor.",
-        "Customize the root interface name, export keyword, and optionality.",
-        "Copy the generated TypeScript interfaces with one click.",
-      ]}
-      relatedTools={[
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "Regex Tester", slug: "regex-tester", desc: "Test regex patterns with live matching" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Options */}

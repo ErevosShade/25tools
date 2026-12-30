@@ -1,10 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, ArrowLeftRight } from "lucide-react";
 
 const COMMON_PX = [4, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 48, 64, 72, 96];
+
+const guide = {
+  slug: "px-to-rem-converter",
+  steps: [
+    "Set the base to your project’s root font size, such as 16 px.",
+    "Type a value in the pixel or rem field. The matching value updates automatically.",
+    "Copy the conversion or use the reference table for common sizes.",
+  ],
+  benefit: "Translate a design’s pixel values into relative CSS units using your project’s actual root size. The reference list covers common spacing and type sizes.",
+  questions: [
+    ["How many rem is 24 px?", "With a 16 px root, 24 divided by 16 gives 1.5 rem."],
+    ["Can I change the base size?", "Set it to the computed root font size used on your page."],
+    ["Can I convert back to pixels?", "Enter the rem value to calculate the equivalent pixel size."],
+    ["Why can em differ from rem?", "Rem uses the root font size. The reference for em depends on the element and property."],
+    ["Does the reference table use my setting?", "Yes. It recalculates the common sizes when you change the base."],
+  ],
+  related: ["css-minifier", "aspect-ratio-calculator", "box-shadow-generator", "contrast-checker", "color-picker", "image-resizer"],
+} satisfies ToolGuide;
 
 export default function PxToRemConverterPage() {
   const [baseSize, setBaseSize] = useState<number>(16);
@@ -49,15 +67,14 @@ export default function PxToRemConverterPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="CSS PX ↔ REM / EM Converter"
       description="Convert pixels (px) to rem/em and back with a customizable root font size and quick reference table."
-      category="Image"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Base font size */}
         <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl border bg-card">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="text-sm font-medium">Root Font Size (1rem)</label>
             <input
               type="number"
@@ -69,7 +86,7 @@ export default function PxToRemConverterPage() {
             />
             <span className="text-xs text-muted-foreground">px (default: 16px)</span>
           </div>
-          <div className="flex gap-1.5">
+          <div className="grid grid-cols-3 min-[420px]:grid-cols-6 gap-1.5">
             {[10, 12, 14, 16, 18, 20].map((b) => (
               <button
                 key={b}
@@ -175,7 +192,7 @@ export default function PxToRemConverterPage() {
                   key={px}
                   type="button"
                   onClick={() => copyText(`${rem}rem`, `ref-${px}`)}
-                  className="bg-card p-3 flex items-center justify-between hover:bg-muted/40 transition-colors text-left"
+                  className="bg-card p-3 flex flex-wrap gap-1 items-center justify-between hover:bg-muted/40 transition-colors text-left"
                 >
                   <span className="font-mono text-xs font-medium">{px}px</span>
                   <span className="font-mono text-xs text-muted-foreground">
