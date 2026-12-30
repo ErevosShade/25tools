@@ -65,8 +65,8 @@ export default function WordCounterPage() {
 
   return (
     <ToolPageWrapper
-      toolName="Word Counter"
-      description="Count words, characters, sentences, paragraphs, and estimated reading time as you type."
+      toolName="Word & Character Counter"
+      description="Type or paste text to count words, characters, sentences and paragraphs. See estimated reading time as you edit."
       guide={guide}
     >
       <div className="flex flex-col gap-5">

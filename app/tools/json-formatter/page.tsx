@@ -173,8 +173,8 @@ export default function JsonFormatterPage() {
 
   return (
     <ToolPageWrapper
-      toolName="JSON Formatter"
-      description="Format, validate and minify JSON instantly in your browser. No data leaves your device."
+      toolName="JSON Formatter & Validator"
+      description="Paste JSON to check its syntax, format it for reading or minify it for a request. Processing stays in your browser."
       guide={guide}
     >
       <div className="flex flex-col gap-5">

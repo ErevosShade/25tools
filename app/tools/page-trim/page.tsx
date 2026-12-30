@@ -142,7 +142,7 @@ export default function PdfCutterPage() {
 
   return (
     <ToolPageWrapper
-      toolName="PageTrim - PDF Cutter Tool"
+      toolName="Remove PDF Pages with PageTrim"
       description="Upload a PDF, visually select pages to remove or keep, and download the result. Runs entirely in your browser."
       guide={guide}
     >

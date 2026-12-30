@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Lightbulb } from "lucide-react";
-import { CATEGORY_IDS } from "@/lib/tool-discovery";
+import { categoryPaths } from "@/lib/tool-guide";
 import { TOOLS, TOOL_CATEGORIES } from "@/lib/tools";
 
 export function Footer() {
@@ -32,7 +32,7 @@ export function Footer() {
         <nav className="workspace-footer-categories" aria-label="Tool categories">
           <a href="/tools">All {TOOLS.length} tools</a>
           {TOOL_CATEGORIES.map((category) => (
-            <a key={category} href={`/tools#${CATEGORY_IDS[category]}`}>
+            <a key={category} href={categoryPaths[category]}>
               {category}
             </a>
           ))}

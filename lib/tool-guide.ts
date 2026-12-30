@@ -12,12 +12,12 @@ export interface ToolGuide {
 
 export const categoryPaths: Record<ToolCategory, string> = {
   Developer: "/tools/developer",
-  "Security & Crypto": "/tools#security",
+  "Security & Crypto": "/tools/security",
   PDF: "/tools/pdf",
   "Image & Design": "/tools/image",
   "Text & Writing": "/tools/text",
-  "Converter & Data": "/tools#converter",
-  "Date, Time & Math": "/tools#math",
+  "Converter & Data": "/tools/converter",
+  "Date, Time & Math": "/tools/math",
 };
 
 // Curated picks. No page-view tracking or ranking service.

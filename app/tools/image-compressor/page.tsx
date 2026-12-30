@@ -246,7 +246,7 @@ export default function ImageCompressorPage() {
   return (
     <ToolPageWrapper
       toolName="Image Compressor"
-      description="Compress JPG, PNG and WebP images in your browser. Your files stay on this device."
+      description="Compress up to 20 JPG, PNG or WebP images at once. Adjust quality and compare file sizes before downloading."
       guide={guide}
     >
       <div className="flex flex-col gap-5">
