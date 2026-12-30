@@ -1,5 +1,11 @@
 # Tool search and interaction decisions
 
+## Homepage discovery
+
+Show three examples of combining tools after the category directory. Each links to two catalog entries and explains how to transfer the output manually. This gives visitors a starting point for common tasks without adding file storage or a new processing pipeline. Category headings link to the static collections so the homepage exposes all seven destinations.
+
+Use eight native disclosures in two independent columns that stack on narrow screens. This keeps the file limits, keyboard shortcuts and privacy answers accessible without adding a client-side accordion or pushing quick actions below a long introduction.
+
 ## Search intent
 
 The December 2026 search sample covered four English queries. Results vary by location and date. These pages appeared in the sample. Their positions and traffic are not measurements of GriffinKit's performance.
