@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function jsonToYaml(value: unknown, indent = 0): string {
@@ -152,6 +152,24 @@ const SAMPLE_JSON = `{
   }
 }`;
 
+const guide = {
+  slug: "json-yaml-converter",
+  steps: [
+    "Select JSON to YAML or YAML to JSON to match the source format.",
+    "Paste a small example and inspect the indentation and value types.",
+    "Copy the output and check it with the application that will read it.",
+  ],
+  benefit: "Compare the same configuration in two common formats. A small sample helps you check nesting and value types before updating a larger configuration.",
+  questions: [
+    ["Which direction can I convert?", "Choose JSON to YAML or YAML to JSON."],
+    ["Why is indentation important?", "YAML uses indentation to identify which keys and list items belong together."],
+    ["Will YAML comments survive?", "JSON has no comment syntax. Keep a copy of the annotated file."],
+    ["How do I preserve a number-like string?", "Quote it in the YAML and check the type in the JSON output."],
+    ["Is every YAML feature supported?", "The parser is designed for basic structures. Use a full YAML parser for anchors, tags and complex multiline values."],
+  ],
+  related: ["json-to-csv", "csv-to-json", "xml-formatter", "markdown-table-generator", "json-formatter", "sql-to-json", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function JsonYamlConverterPage() {
   const [mode, setMode] = useState<"json-to-yaml" | "yaml-to-json">("json-to-yaml");
   const [input, setInput] = useState("");
@@ -183,18 +201,7 @@ export default function JsonYamlConverterPage() {
     <ToolPageWrapper
       toolName="JSON ↔ YAML Converter"
       description="Convert between JSON and YAML formats cleanly and instantaneously in your browser."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Select conversion direction: JSON to YAML or YAML to JSON.",
-        "Paste your source data into the input editor.",
-        "Copy the converted output with one click.",
-      ]}
-      relatedTools={[
-        { name: "JSON to CSV", slug: "json-to-csv", desc: "Convert JSON arrays to CSV" },
-        { name: "CSV to JSON", slug: "csv-to-json", desc: "Convert CSV data into JSON" },
-        { name: "XML Formatter", slug: "xml-formatter", desc: "Format XML and convert to JSON" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

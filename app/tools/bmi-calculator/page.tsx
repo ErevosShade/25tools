@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type UnitSystem = "metric" | "imperial";
@@ -18,6 +18,24 @@ function getBmiCategory(bmi: number) {
   }
   return { label: "Obese", range: "≥ 30.0", badgeClass: "bg-[#F5F5F5] text-[#0A0A0A] border-[#A3A3A3]" };
 }
+
+const guide = {
+  slug: "bmi-calculator",
+  steps: [
+    "Choose metric or imperial units for an adult example.",
+    "Enter the height and weight in the units shown beside the fields.",
+    "Read the calculated value as a screening estimate. Adult categories do not apply to children or teens.",
+  ],
+  benefit: "See which units go into the adult BMI formula and how the calculation works. The number alone cannot describe an individual’s health.",
+  questions: [
+    ["Which unit systems are available?", "Metric uses centimeters and kilograms. Imperial uses feet, inches and pounds."],
+    ["How is the number calculated?", "The metric formula divides weight in kilograms by height in meters squared."],
+    ["Can I use the adult categories for children or teens?", "No. Ages 2 through 19 require age- and sex-specific interpretation by a qualified professional."],
+    ["Does BMI directly measure body fat?", "No. It cannot distinguish fat, muscle and bone mass."],
+    ["Can this result diagnose a condition?", "No. BMI is a screening measure. A clinician can interpret it with other health information."],
+  ],
+  related: ["unit-converter", "date-calculator", "percentage-calculator", "aspect-ratio-calculator", "speed-converter", "stopwatch"],
+} satisfies ToolGuide;
 
 export default function BmiCalculatorPage() {
   const [unit, setUnit] = useState<UnitSystem>("metric");
@@ -78,19 +96,8 @@ export default function BmiCalculatorPage() {
   return (
     <ToolPageWrapper
       toolName="BMI & Ideal Weight Calculator"
-      description="Calculate your Body Mass Index (BMI) and healthy weight range using metric or imperial units."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Select Metric (cm / kg) or Imperial (ft, in / lbs) units.",
-        "Enter your height and weight.",
-        "View your BMI score, WHO weight category, and recommended healthy weight range.",
-      ]}
-      relatedTools={[
-        { name: "Date Difference & Age Calculator", slug: "date-calculator", desc: "Calculate exact age and date differences" },
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-        { name: "Unit Converter", slug: "unit-converter", desc: "Convert length, weight, and temperature units" },
-      ]}
+      description="Calculate BMI from adult measurements in metric or imperial units. Adult ranges do not apply to children or teens."
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

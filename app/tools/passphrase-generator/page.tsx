@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const WORDS = [
@@ -83,6 +83,24 @@ function CopyBtn({ text }: { text: string }) {
   );
 }
 
+const guide = {
+  slug: "passphrase-generator",
+  steps: [
+    "Choose between 3 and 12 words and pick a separator.",
+    "Set capitalization and the optional number, then review the generated phrase.",
+    "Regenerate if you want another combination. Save the chosen phrase before leaving.",
+  ],
+  benefit: "Compare several word combinations and separators before choosing a format that fits a form. A sample helps you check length before saving anything.",
+  questions: [
+    ["How many words can I select?", "Choose between 3 and 12 words."],
+    ["Can I change the separator?", "Yes. Choose the separator that fits the destination field."],
+    ["Can a word repeat?", "Each choice is independent, so a word can appear more than once."],
+    ["Can I include a number?", "Enable the number option to append a value."],
+    ["Can I get a previous phrase back?", "There is no saved phrase history. Keep any phrase you need in a password manager."],
+  ],
+  related: ["password-generator", "password-strength", "token-generator", "uuid-generator", "hash-generator", "aes-encryptor", "wifi-qr-generator"],
+} satisfies ToolGuide;
+
 export default function PassphraseGeneratorPage() {
   const [wordCount, setWordCount] = useState(5);
   const [separator, setSeparator] = useState("-");
@@ -112,18 +130,7 @@ export default function PassphraseGeneratorPage() {
     <ToolPageWrapper
       toolName="Passphrase Generator"
       description="Generate memorable, high-entropy Diceware-style passphrases using crypto.getRandomValues."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Choose the number of words (3 to 12) and your preferred word separator.",
-        "Optionally capitalize each word or append a random number.",
-        "Words are selected uniformly using crypto.getRandomValues in your browser.",
-      ]}
-      relatedTools={[
-        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
-        { name: "Password Strength", slug: "password-strength", desc: "Check password entropy and crack time" },
-        { name: "Token Generator", slug: "token-generator", desc: "Generate random API keys and tokens" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex items-center gap-3 p-4 rounded-[10px] border border-[#E5E5E5] bg-[#F5F5F5]">

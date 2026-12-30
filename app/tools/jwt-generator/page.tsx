@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 import { Copy, Check, CheckCircle2, XCircle } from "lucide-react";
 
@@ -53,6 +53,24 @@ async function signJwt(
   const signatureB64 = base64UrlEncodeBytes(new Uint8Array(signatureBuffer));
   return `${signingInput}.${signatureB64}`;
 }
+
+const guide = {
+  slug: "jwt-generator",
+  steps: [
+    "Start with the example header and enter fictional claims in the payload.",
+    "Choose the HMAC algorithm for your test and enter a disposable test secret.",
+    "Check the resulting sample in JWT Reader. Keep real credentials out of the example.",
+  ],
+  benefit: "Create a sample signed token for your own development environment. Adjust a test claim and inspect the result next to its source JSON.",
+  questions: [
+    ["Which signing options appear?", "Choose HS256, HS384 or HS512."],
+    ["Why is the token missing?", "Check that the header and payload contain valid JSON and that a test secret is present."],
+    ["Can I use real customer details?", "Use synthetic claims. A signed payload remains readable to anyone who has the token."],
+    ["Does the sample grant access to a real account?", "No. This tool does not issue credentials on behalf of a service."],
+    ["How can I check the claims?", "Open the generated sample in JWT Reader and compare the decoded payload with your input."],
+  ],
+  related: ["jwt-reader", "base64-encoder", "json-formatter", "timestamp-converter", "hmac-generator", "hash-generator"],
+} satisfies ToolGuide;
 
 export default function JwtGeneratorPage() {
   const [alg, setAlg] = useState<HmacAlg>("HS256");
@@ -123,18 +141,7 @@ export default function JwtGeneratorPage() {
     <ToolPageWrapper
       toolName="JWT Generator"
       description="Create and sign HS256 / HS384 / HS512 JSON Web Tokens (JWT) locally using the Web Crypto API."
-      category="Security"
-      isFree={true}
-      howItWorks={[
-        "Edit the JWT Header and Payload JSON on the left.",
-        "Choose your signing algorithm and enter your HMAC secret key.",
-        "Your signed JWT is generated in real time on the right — nothing leaves your browser.",
-      ]}
-      relatedTools={[
-        { name: "JWT Reader", slug: "jwt-reader", desc: "Inspect, decode, and verify JWT tokens" },
-        { name: "Hash Generator", slug: "hash-generator", desc: "Generate SHA-256 & SHA-512 hashes" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Top Toolbar */}

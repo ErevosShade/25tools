@@ -1,13 +1,31 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface RenderedPage {
   pageNumber: number;
   dataUrl: string;
 }
+
+const guide = {
+  slug: "pdf-to-images",
+  steps: [
+    "Open a PDF and select PNG for a lossless copy or JPG for smaller photos.",
+    "Choose a scale. Start at 1x for previews and raise it if you need more pixels.",
+    "Review the rendered pages. Download individual images or select Download All.",
+  ],
+  benefit: "Turn document pages into standalone images for slides or previews. Choose a higher scale for fine detail or save just the page you need.",
+  questions: [
+    ["Should I choose PNG or JPG?", "PNG is a useful starting point for diagrams and text. Try JPG for photographs."],
+    ["What does 2x mean?", "Both pixel dimensions double compared with 1x. That makes four times as many pixels."],
+    ["Can I save only one page?", "Use Download next to the page preview you want."],
+    ["Does this extract the original embedded photos?", "The output captures the full page as it appears, including text and surrounding elements."],
+    ["Why is a long document slow?", "Each page becomes a bitmap. Try a lower scale or extract a few pages first."],
+  ],
+  related: ["images-to-pdf", "image-converter", "image-resizer", "image-compressor", "pdf-splitter", "pdf-text-extractor", "pdf-page-counter"],
+} satisfies ToolGuide;
 
 export default function PdfToImagesPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -102,18 +120,7 @@ export default function PdfToImagesPage() {
     <ToolPageWrapper
       toolName="PDF to Images"
       description="Convert every page of a PDF into high-resolution PNG or JPG images directly in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload a PDF file and choose PNG or JPG output format.",
-        "Select your desired resolution scale (1x, 1.5x, or 2x).",
-        "Preview each rendered page and download individually or all at once.",
-      ]}
-      relatedTools={[
-        { name: "PDF Splitter", slug: "pdf-splitter", desc: "Extract or split PDF pages" },
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress PNG and JPG images" },
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-2 gap-3">

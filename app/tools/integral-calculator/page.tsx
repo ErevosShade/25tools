@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check } from "lucide-react";
 
 const EXAMPLES = [
@@ -83,6 +83,24 @@ function simpsonIntegral(expr: string, a: number, b: number, n = 200): number | 
   }
 }
 
+const guide = {
+  slug: "integral-calculator",
+  steps: [
+    "Choose an example or type a supported expression such as 3x^2 - 4x + 5.",
+    "Review the antiderivative and the rule used for each term.",
+    "For a definite integral, enter lower and upper bounds and check the numerical result.",
+  ],
+  benefit: "Compare an antiderivative with a numerical result over a chosen interval. Worked terms help you trace where each part of the formula comes from.",
+  questions: [
+    ["How do I enter a polynomial?", "Use x and a caret for powers, as in 3x^2 - 4x + 5."],
+    ["What is the difference between the two results?", "An indefinite integral gives a family of functions. A definite integral gives a number for an interval."],
+    ["What does the constant C mean?", "Any constant can be added to an antiderivative without changing its derivative."],
+    ["What is the integral of x from 0 to 2?", "The definite integral equals 2."],
+    ["Why should I check the interval?", "A function can be undefined inside it. Check the domain before relying on a numerical result."],
+  ],
+  related: ["derivative-calculator", "percentage-calculator", "number-base-converter", "unit-converter", "aspect-ratio-calculator", "roman-numeral-converter"],
+} satisfies ToolGuide;
+
 export default function IntegralCalculatorPage() {
   const [expr, setExpr] = useState("3x^2 - 4x + 5");
   const [lower, setLower] = useState("0");
@@ -121,8 +139,7 @@ export default function IntegralCalculatorPage() {
     <ToolPageWrapper
       toolName="Integral Calculator"
       description="Compute indefinite antiderivatives and definite integrals — 100% client-side"
-      category="Date, Time & Math"
-      isFree
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2">

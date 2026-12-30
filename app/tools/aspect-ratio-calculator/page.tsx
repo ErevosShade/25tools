@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function gcd(a: number, b: number): number {
@@ -23,6 +23,24 @@ const PRESETS = [
   { label: "21:9 (Ultrawide)", w: 2560, h: 1080 },
   { label: "3:2 (DSLR Photo)", w: 1500, h: 1000 },
 ];
+
+const guide = {
+  slug: "aspect-ratio-calculator",
+  steps: [
+    "Enter your original width and height, or pick a common preset.",
+    "View the simplified aspect ratio (e.g. 16:9) and decimal ratio.",
+    "Type a new width or height in the 'Scale Proportionally' section to compute the matching dimension.",
+  ],
+  benefit: "Check whether a design will fit a target frame before resizing the image. The proportional fields calculate the missing dimension for you.",
+  questions: [
+    ["What is the ratio of 1920 by 1080?", "Both numbers reduce to 16 by 9."],
+    ["Which dimension goes first?", "Enter the width first and the height second."],
+    ["How do I scale to a new width?", "Enter that width in Scale Proportionally and read the matching height."],
+    ["Can I use a portrait preset?", "Yes. A 9 by 16 frame is taller than it is wide."],
+    ["Does it modify the image?", "This calculator returns dimensions. Use Image Resizer to create the file."],
+  ],
+  related: ["aspect-ratio-resizer", "image-resizer", "image-cropper", "placeholder-image-generator", "px-to-rem-converter", "image-compressor"],
+} satisfies ToolGuide;
 
 export default function AspectRatioCalculatorPage() {
   const [width, setWidth] = useState("1920");
@@ -91,18 +109,7 @@ export default function AspectRatioCalculatorPage() {
     <ToolPageWrapper
       toolName="Aspect Ratio Calculator"
       description="Calculate simplified aspect ratios and scale image or video dimensions proportionally without distortion."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Enter your original width and height, or pick a common preset.",
-        "View the simplified aspect ratio (e.g. 16:9) and decimal ratio.",
-        "Type a new width or height in the 'Scale Proportionally' section to compute the matching dimension.",
-      ]}
-      relatedTools={[
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-        { name: "Random Picker", slug: "random-picker", desc: "Generate random numbers, coin flips, and dice" },
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress images locally in your browser" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Presets & Actions */}

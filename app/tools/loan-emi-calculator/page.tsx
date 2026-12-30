@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface ScheduleRow {
@@ -19,6 +19,24 @@ function formatCurrency(val: number) {
     maximumFractionDigits: 2,
   }).format(val);
 }
+
+const guide = {
+  slug: "loan-emi-calculator",
+  steps: [
+    "Enter your loan amount, annual interest rate, and loan tenure in years or months.",
+    "View your monthly EMI, total interest, and total repayment amount immediately.",
+    "Expand the amortization schedule to inspect month-by-month principal and interest.",
+  ],
+  benefit: "Explore how the term changes a sample monthly payment while keeping the amount and rate fixed. The schedule shows how each payment is divided over time.",
+  questions: [
+    ["What does EMI stand for?", "Equated monthly installment, a regular monthly payment toward principal and interest."],
+    ["Which rate goes in the calculator?", "Enter the annual percentage rate used for your example. The model calculates monthly payments."],
+    ["Can I enter a term in months?", "Yes. Switch the term unit between months and years."],
+    ["What does the schedule show?", "Each row breaks a modeled payment into interest, principal and the remaining balance."],
+    ["Why might a lender’s total differ?", "The model uses the inputs shown. Fees, rate changes and payment dates can alter an actual schedule."],
+  ],
+  related: ["percentage-calculator", "discount-calculator", "compound-interest-calculator", "date-calculator", "unit-converter", "data-size-converter"],
+} satisfies ToolGuide;
 
 export default function LoanEmiCalculatorPage() {
   const [principal, setPrincipal] = useState("250000");
@@ -84,18 +102,7 @@ export default function LoanEmiCalculatorPage() {
     <ToolPageWrapper
       toolName="Loan & Mortgage EMI Calculator"
       description="Calculate your monthly loan or mortgage EMI, total interest payable, and full amortization schedule instantly."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Enter your loan amount, annual interest rate, and loan tenure in years or months.",
-        "View your monthly EMI, total interest, and total repayment amount immediately.",
-        "Expand the amortization schedule to inspect month-by-month principal and interest.",
-      ]}
-      relatedTools={[
-        { name: "Compound Interest Calculator", slug: "compound-interest-calculator", desc: "Project investment growth with compounding" },
-        { name: "Discount Calculator", slug: "discount-calculator", desc: "Calculate sale prices and savings" },
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

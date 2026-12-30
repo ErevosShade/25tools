@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 import { Copy, Check, Download, FileText, Upload, X, Loader2 } from "lucide-react";
 
@@ -9,6 +9,24 @@ interface PageText {
   pageNumber: number;
   text: string;
 }
+
+const guide = {
+  slug: "pdf-text-extractor",
+  steps: [
+    "Choose a PDF with selectable text and wait for its pages to be read.",
+    "Review the combined text or switch to the page view to check individual passages.",
+    "Copy the text you need or download the complete TXT file.",
+  ],
+  benefit: "Copy a passage from one page or export the document as text. Page markers help you trace a quotation back to its source.",
+  questions: [
+    ["Why is a scan returning no text?", "A scan may contain only pictures of words. It needs OCR before a text extractor can read it."],
+    ["Can I check one page at a time?", "Switch to the per-page view to inspect individual pages."],
+    ["Can I download everything together?", "Use the text download to save a TXT file containing the extracted pages."],
+    ["Will the fonts and columns be preserved?", "Plain text loses formatting. Review line order, especially in tables or multi-column documents."],
+    ["Can I count the extracted words?", "Copy the text to Word Counter and remove any page markers you want to exclude."],
+  ],
+  related: ["pdf-splitter", "pdf-page-counter", "pdf-to-images", "word-counter", "find-and-replace", "whitespace-cleaner", "text-diff"],
+} satisfies ToolGuide;
 
 export default function PdfTextExtractorPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -105,10 +123,9 @@ export default function PdfTextExtractorPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="PDF Text Extractor"
       description="Extract all readable text from any PDF document directly in your browser. Zero server uploads."
-      category="PDF"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Dropzone */}

@@ -23,7 +23,7 @@ export default function PdfToolsPage() {
   return (
     <CategoryPageShell
       heading="Free Online PDF Tools — GriffinKit"
-      intro="Work with PDFs entirely in your browser — free, instant and with no file size limits. GriffinKit gives you 4 essential PDF tools: merge files, remove pages with PageTrim, convert images to PDF and turn Word documents into PDFs, all without uploading anything to a server."
+      intro={`Choose from ${pdfTools.length} free tools to merge files, split pages, compress scans or turn documents into PDFs. Your browser processes the files on your device.`}
       tools={pdfTools}
       breadcrumbLabel="PDF Tools"
       breadcrumbSlug="pdf"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Format = "standard" | "no-hyphens" | "uppercase";
@@ -23,6 +23,24 @@ function CopyBtn({ text, label }: { text: string; label?: string }) {
     </button>
   );
 }
+
+const guide = {
+  slug: "uuid-generator",
+  steps: [
+    "A UUID v4 is generated automatically on page load.",
+    "Use the format options to get hyphenated, no-hyphen, or uppercase UUIDs.",
+    "Enter a count and click Generate to create up to 100 UUIDs at once.",
+  ],
+  benefit: "Create a batch of sample IDs in the format your database or fixtures expect, without writing a script to remove hyphens.",
+  questions: [
+    ["Which UUID version does this create?", "It creates version 4 identifiers."],
+    ["How many can I create at once?", "Set the bulk count between 1 and 100."],
+    ["Does changing the case create a new ID?", "Uppercase and lowercase hexadecimal digits represent the same value."],
+    ["Why would I remove the hyphens?", "Some systems expect 32 hexadecimal characters. Check the receiving field before copying."],
+    ["Can I use the IDs to sort records by creation time?", "Version 4 does not encode a creation time. Save a timestamp separately."],
+  ],
+  related: ["token-generator", "timestamp-converter", "random-number-generator", "json-formatter", "json-to-csv", "hash-generator", "base64-encoder"],
+} satisfies ToolGuide;
 
 export default function UuidGeneratorPage() {
   const [format,   setFormat]   = useState<Format>("standard");
@@ -56,18 +74,7 @@ export default function UuidGeneratorPage() {
     <ToolPageWrapper
       toolName="UUID Generator"
       description="Generate cryptographically random UUID v4 strings. Bulk generate up to 100, copy individually or all at once."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "A UUID v4 is generated automatically on page load.",
-        "Use the format options to get hyphenated, no-hyphen, or uppercase UUIDs.",
-        "Enter a count and click Generate to create up to 100 UUIDs at once.",
-      ]}
-      relatedTools={[
-        { name: "Password Generator",  slug: "password-generator",  desc: "Generate strong random passwords instantly" },
-        { name: "Timestamp Converter", slug: "timestamp-converter",  desc: "Convert Unix timestamps to human dates"    },
-        { name: "Base64 Encoder",      slug: "base64-encoder",      desc: "Encode and decode Base64 strings"          },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

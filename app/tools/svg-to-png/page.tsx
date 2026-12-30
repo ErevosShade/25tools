@@ -1,7 +1,25 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
+
+const guide = {
+  slug: "svg-to-png",
+  steps: [
+    "Paste SVG code or choose an .svg file.",
+    "Choose a resolution scale (1x, 2x, 3x, or 4x).",
+    "Click Convert to PNG and download the rasterized image.",
+  ],
+  benefit: "Create a fixed-size copy of a vector graphic for software that only accepts raster images. Set the scale before exporting to avoid enlarging a small PNG later.",
+  questions: [
+    ["Can I paste the SVG source?", "Yes. Paste the markup or select an SVG file."],
+    ["How do I make a double-resolution icon?", "Choose 2x. A 32-pixel-wide source becomes 64 pixels wide."],
+    ["Can I still edit the paths in the PNG?", "The PNG contains pixels. Keep the original SVG for vector edits."],
+    ["Why is the result missing a font or image?", "The SVG may depend on assets outside the file. Try a self-contained version."],
+    ["Which scale should I use?", "Pick the smallest scale that gives enough pixels for the final display size."],
+  ],
+  related: ["svg-optimizer", "favicon-generator", "image-to-base64", "image-converter", "image-resizer", "image-compressor", "base64-encoder"],
+} satisfies ToolGuide;
 
 export default function SvgToPngPage() {
   const [svgCode, setSvgCode] = useState(
@@ -58,18 +76,7 @@ export default function SvgToPngPage() {
     <ToolPageWrapper
       toolName="SVG to PNG Converter"
       description="Convert SVG vector graphics or markup to crisp high-resolution PNG images in your browser."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Paste SVG code or upload an .svg file.",
-        "Choose a resolution scale (1x, 2x, 3x, or 4x).",
-        "Click Convert to PNG and download the rasterized image.",
-      ]}
-      relatedTools={[
-        { name: "Favicon Generator", slug: "favicon-generator", desc: "Generate 16–512px app icons" },
-        { name: "Image Converter", slug: "image-converter", desc: "Convert between PNG, JPG, WebP" },
-        { name: "Image Resizer", slug: "image-resizer", desc: "Resize images with aspect ratio lock" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

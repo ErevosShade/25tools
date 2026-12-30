@@ -1,8 +1,26 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
+
+const guide = {
+  slug: "text-to-speech",
+  steps: [
+    "Paste or type the text you want to hear.",
+    "Select a voice, speaking rate, and pitch.",
+    "Click Speak to listen directly in your browser.",
+  ],
+  benefit: "Listen to a draft while proofreading. Slowing down a paragraph can make repeated words or awkward transitions easier to hear.",
+  questions: [
+    ["Why are different voices available on another device?", "The browser supplies the voices available through its speech service."],
+    ["What is the difference between pitch and rate?", "Pitch changes how high the voice sounds. Rate changes speaking speed."],
+    ["How do I hear my edits?", "Stop the current reading, edit the text and press Speak again."],
+    ["Why is there no sound?", "Check device volume, choose an available voice and try a short sentence."],
+    ["Can I download the narration?", "This panel provides playback controls only. It does not export an audio file."],
+  ],
+  related: ["word-counter", "word-frequency-counter", "readability-checker", "lorem-ipsum", "whitespace-cleaner", "case-converter", "find-and-replace"],
+} satisfies ToolGuide;
 
 export default function TextToSpeechPage() {
   const [text, setText] = useState("");
@@ -58,19 +76,8 @@ export default function TextToSpeechPage() {
   return (
     <ToolPageWrapper
       toolName="Text to Speech"
-      description="Listen to any text read aloud in your browser using the Web Speech API."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste or type the text you want to hear.",
-        "Select a voice, speaking rate, and pitch.",
-        "Click Speak to listen directly in your browser.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-        { name: "Lorem Ipsum", slug: "lorem-ipsum", desc: "Generate placeholder text" },
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases instantly" },
-      ]}
+      description="Hear a passage read aloud with the voices available in your browser. Adjust speed and pitch as you listen."
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -1,5 +1,23 @@
 # Architectural & SEO Decisions
 
+## 2026-12-30 — Guides on individual tool pages
+
+### Decision
+
+- Store instructions, a use case, five practical questions and related tool identifiers beside each tool. The shared layout adds processing and pricing answers, displays all seven answers in full and generates the FAQ schema from that same list.
+- Keep the working tool above the guide. Follow the guide with an email feedback link, related tools and eight curated popular tools. Resolve links against the catalog and skip the current page and previous suggestions. Expand the active sidebar category and link to the full list.
+- On PDF pages, compare browser processing with the upload and storage workflows described by [iLovePDF](https://www.ilovepdf.com/help/faq) and [Smallpdf](https://smallpdf.com/support). The comparison concerns the web services and links to the providers so readers can check changing policies. Explain limitations of each tool in its own guide.
+
+### Rationale
+
+- Keeping the copy with each route lets contributors check the instructions against the controls without shipping every answer in the shared search catalog. Visible answers support scanning, browser search and static export. React memoization avoids regenerating the guide and schema for every keystroke or stopwatch tick. The table stacks and control rows wrap on narrow screens.
+- Explicit handling notes cover exceptions such as redirect storage, remote speech voices and linked images. Curated links work without collecting visits. The catalog provides the category and tool names.
+
+### Alternatives considered
+
+- A separate content service would add hosting and network requests to an otherwise static site. Maintaining separate structured data would make it easy for the visible and indexed answers to drift apart.
+- Collapsed questions would hide the answers on first reading. Live popularity rankings would add tracking. Broad speed or quality claims would need comparable measurements across files, devices and providers.
+
 ## 2026-12-30 — GriffinKit homepage and tool navigation
 
 ### Decision

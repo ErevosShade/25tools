@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatCrackTime(entropyBits: number): string {
@@ -64,6 +64,24 @@ function analyzePassword(pwd: string) {
   };
 }
 
+const guide = {
+  slug: "password-strength",
+  steps: [
+    "Enter a fictional example that matches the length and character types you want to compare.",
+    "Review the estimated strength and the factors listed below the field.",
+    "Change one feature at a time and compare the estimates. Clear the example when finished.",
+  ],
+  benefit: "Use made-up examples to see how length and character variety change the estimate. This gives you immediate feedback while comparing patterns.",
+  questions: [
+    ["What does the score measure?", "It estimates a search space from length and character types."],
+    ["Does a high score guarantee a safe password?", "No. A simple estimate can miss predictable words and reused patterns."],
+    ["Does it check breach records?", "It does not query a breach database."],
+    ["Do I need to enter an actual password?", "Use a fictional example with similar length and character types instead."],
+    ["Can I hide the input?", "Use the visibility control before showing the screen to someone else."],
+  ],
+  related: ["password-generator", "passphrase-generator", "token-generator", "uuid-generator", "hash-generator", "aes-encryptor", "wifi-qr-generator"],
+} satisfies ToolGuide;
+
 export default function PasswordStrengthPage() {
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -74,18 +92,7 @@ export default function PasswordStrengthPage() {
     <ToolPageWrapper
       toolName="Password Strength Checker"
       description="Analyze password entropy, character pool diversity, and estimated brute-force crack time locally in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Type or paste a password to evaluate its strength.",
-        "Entropy is calculated from password length and character set size.",
-        "All analysis runs 100% locally—your password never leaves your device.",
-      ]}
-      relatedTools={[
-        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
-        { name: "Passphrase Generator", slug: "passphrase-generator", desc: "Generate memorable Diceware passphrases" },
-        { name: "Hash Generator", slug: "hash-generator", desc: "Compute SHA-256 and SHA-512 hashes" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">

@@ -7,7 +7,7 @@ import {
   splitAllPdfPagesInWorker,
 } from "@/lib/pdfWorkerClient";
 import { useHomeFile } from "@/components/tools/useHomeFile";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatBytes(bytes: number): string {
@@ -36,6 +36,24 @@ function parsePageRanges(input: string, maxPages: number): number[] {
   }
   return Array.from(pages).sort((a, b) => a - b);
 }
+
+const guide = {
+  slug: "pdf-splitter",
+  steps: [
+    "Choose a PDF and check the total number of pages.",
+    "Select Extract Page Range and enter a selection such as 1-3, 5, or choose Split All Pages.",
+    "Use the download button for the selected mode. Allow multiple downloads if you split every page.",
+  ],
+  benefit: "Extract only the pages you need for an application, or make one PDF per page. Both options start from the same file.",
+  questions: [
+    ["How do I select pages 1 through 3 and page 5?", "Choose Extract Page Range and enter 1-3, 5."],
+    ["Can I repeat a page in the result?", "The tool removes duplicate page numbers and places the selection in ascending order."],
+    ["What does Split All Pages produce?", "It starts a separate PDF download for each page."],
+    ["Why did only one file download?", "Your browser may ask for permission to download multiple files from this site."],
+    ["Do I use the printed page number?", "Count from the first page of the file, including covers and unnumbered pages."],
+  ],
+  related: ["pdf-merger", "page-trim", "pdf-rotator", "pdf-compressor", "pdf-page-numbers", "pdf-watermark", "pdf-page-counter", "images-to-pdf"],
+} satisfies ToolGuide;
 
 export default function PdfSplitterPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -138,18 +156,7 @@ export default function PdfSplitterPage() {
     <ToolPageWrapper
       toolName="PDF Splitter"
       description="Extract specific pages or split a PDF into individual pages entirely in your browser. Your files never leave your device."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload any PDF file using the drag-and-drop zone.",
-        "Choose to extract specific page ranges (e.g. 1-3, 5) or split every page into separate PDFs.",
-        "Click Split PDF — your browser processes and downloads the files locally.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger", slug: "pdf-merger", desc: "Combine multiple PDFs into one" },
-        { name: "PDF Rotator", slug: "pdf-rotator", desc: "Rotate PDF pages 90°, 180°, or 270°" },
-        { name: "PDF to Images", slug: "pdf-to-images", desc: "Convert PDF pages to PNG or JPG" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {!file ? (

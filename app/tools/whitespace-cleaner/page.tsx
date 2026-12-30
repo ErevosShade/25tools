@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface CleanOptions {
@@ -10,6 +10,24 @@ interface CleanOptions {
   removeEmptyLines: boolean;
   removeAllLineBreaks: boolean;
 }
+
+const guide = {
+  slug: "whitespace-cleaner",
+  steps: [
+    "Paste your messy text into the input area.",
+    "Toggle the cleaning rules you want (trim lines, collapse spaces, remove blank lines, or flatten line breaks).",
+    "Copy the cleaned output with one click.",
+  ],
+  benefit: "Tidy text copied from a PDF or webpage one rule at a time. Keep paragraph breaks when editing prose or flatten them for a single-line field.",
+  questions: [
+    ["What does trimming change?", "It removes extra space around the edges of lines."],
+    ["Can I remove repeated spaces?", "Enable the option to collapse consecutive spaces."],
+    ["How do I keep paragraphs?", "Leave line flattening off and retain the blank lines that separate paragraphs."],
+    ["Can I turn several lines into one?", "Enable single-line mode and check the spaces between joined words."],
+    ["Should I use this on code?", "Be careful with indentation-sensitive code and aligned columns. Compare the output with the original first."],
+  ],
+  related: ["case-converter", "remove-duplicate-lines", "sort-lines", "find-and-replace", "text-reverser", "slug-generator", "word-counter"],
+} satisfies ToolGuide;
 
 export default function WhitespaceCleanerPage() {
   const [text, setText] = useState("");
@@ -62,18 +80,7 @@ export default function WhitespaceCleanerPage() {
     <ToolPageWrapper
       toolName="Whitespace & Line Break Cleaner"
       description="Remove extra spaces, tabs, trailing whitespace, and blank lines from text instantly."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste your messy text into the input area.",
-        "Toggle the cleaning rules you want (trim lines, collapse spaces, remove blank lines, or flatten line breaks).",
-        "Copy the cleaned output with one click.",
-      ]}
-      relatedTools={[
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters and reading time" },
-        { name: "Readability Checker", slug: "readability-checker", desc: "Check Flesch-Kincaid readability" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap gap-2">

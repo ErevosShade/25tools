@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 import { Copy, Check, Trash2, ShieldCheck, ShieldAlert, CheckCircle2, XCircle } from "lucide-react";
 
@@ -61,6 +61,24 @@ function CopyIconButton({ text, label = "Copy" }: { text: string; label?: string
 
 const SAMPLE_JWT =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSBMb3ZlbGFjZSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTUxNjIzOTAyMiwiZXhwIjoxOTk5OTk5OTk5fQ.AjE9WUsrgMiXmP7qTwD2ZbklKXRUI5MGB_w9cH2nA-s";
+
+const guide = {
+  slug: "jwt-reader",
+  steps: [
+    "Inspect the sample token or paste a test token from your own application.",
+    "Check the decoded header, payload and expiry information.",
+    "For a supported HMAC test token, use its matching test secret to check the signature separately.",
+  ],
+  benefit: "Check a sample token’s claims, expiry and signature status together while testing your own application. It keeps decoding separate from verification.",
+  questions: [
+    ["What are the three sections?", "A signed token contains a header, a payload and a signature separated by dots."],
+    ["Does reading the payload prove it is genuine?", "Decoding only displays the data. Verification is a separate check."],
+    ["Which signatures can I verify?", "The panel supports HS256, HS384 and HS512 using a matching test secret."],
+    ["What does exp represent?", "It is an expiry time in Unix seconds. Tokens without this claim have no expiry time to display."],
+    ["Should I use a production token?", "Use a synthetic test token. Live tokens and signing secrets should stay in your application’s trusted environment."],
+  ],
+  related: ["jwt-generator", "base64-encoder", "json-formatter", "timestamp-converter", "hmac-generator", "hash-generator"],
+} satisfies ToolGuide;
 
 export default function JwtReaderPage() {
   const [input, setInput] = useState(SAMPLE_JWT);
@@ -178,18 +196,7 @@ export default function JwtReaderPage() {
     <ToolPageWrapper
       toolName="JWT Reader"
       description="Decode, validate, and verify JSON Web Tokens (JWT) instantly in your browser. Nothing leaves your device."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste your JWT token into the Encoded Token panel on the left.",
-        "Header and Payload are decoded in real time on the right.",
-        "Optionally enter your HMAC secret to verify the signature locally.",
-      ]}
-      relatedTools={[
-        { name: "JWT Encoder", slug: "jwt-generator", desc: "Create and sign JWT tokens" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Top Toolbar */}

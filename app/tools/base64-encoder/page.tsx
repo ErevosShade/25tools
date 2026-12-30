@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 
@@ -31,6 +31,24 @@ function base64ToBytes(b64: string): Uint8Array {
   }
   return bytes;
 }
+
+const guide = {
+  slug: "base64-encoder",
+  steps: [
+    "Choose Encode for plain text or Decode for an existing Base64 value.",
+    "Select the character set. Use UTF-8 unless the source requires another encoding.",
+    "Paste the input, check the result and copy the output.",
+  ],
+  benefit: "Switching direction and character set in one place makes it easy to check a text payload before putting it in a test fixture.",
+  questions: [
+    ["What should I see for Hello?", "Encoding Hello without a line break gives SGVsbG8= in UTF-8."],
+    ["Why do accented letters look wrong?", "Decode with the same character set used to create the original bytes."],
+    ["What is the equals sign for?", "It pads the final Base64 group. Keep it when copying a padded value."],
+    ["Can I use this for images?", "Use Image to Base64 for files. This panel works with text."],
+    ["Is Base64 private?", "Anyone with the encoded value can decode it. Keep sensitive content out of shared examples."],
+  ],
+  related: ["text-to-binary", "html-entity-encoder", "url-encoder", "rot13-caesar-cipher", "morse-code-translator", "number-base-converter", "image-to-base64"],
+} satisfies ToolGuide;
 
 export default function Base64EncoderPage() {
   const [tab,     setTab]     = useState<Tab>("encode");
@@ -104,18 +122,7 @@ export default function Base64EncoderPage() {
     <ToolPageWrapper
       toolName="Base64 Encoder"
       description="Encode text to Base64 or decode Base64 strings back to plain text, instantly in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Choose Encode or Decode using the tabs.",
-        "Paste your text or Base64 string into the input area.",
-        "The result appears instantly — copy it with one click.",
-      ]}
-      relatedTools={[
-        { name: "URL Encoder",    slug: "url-encoder",    desc: "Encode and decode URLs safely"          },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format and validate JSON instantly"     },
-        { name: "Regex Tester",   slug: "regex-tester",   desc: "Test regex patterns with live matching" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

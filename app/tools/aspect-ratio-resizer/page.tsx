@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, Search } from "lucide-react";
 
 interface SocialPreset {
@@ -28,6 +28,24 @@ const PRESETS: SocialPreset[] = [
   { platform: "Facebook", format: "Cover Photo", width: 820, height: 312, ratio: "2.63:1" },
   { platform: "Pinterest", format: "Standard Pin", width: 1000, height: 1500, ratio: "2:3" },
 ];
+
+const guide = {
+  slug: "aspect-ratio-resizer",
+  steps: [
+    "Filter the presets by platform or search for a particular placement.",
+    "Choose a preset to load its dimensions into Ratio Scaler, then adjust the multiplier.",
+    "Copy the scaled dimensions and apply them in your design editor.",
+  ],
+  benefit: "Look up a social format and scale both dimensions together before opening your design app. This helps when one layout needs several export sizes.",
+  questions: [
+    ["How do I find a particular post type?", "Filter by platform and search the listed formats."],
+    ["What does the scale control change?", "It multiplies the width and height by the same factor."],
+    ["Can I use my own dimensions?", "Enter a target width and height in the ratio scaler."],
+    ["Will this resize my photo?", "It supplies dimensions only. Open Image Resizer to change a file."],
+    ["Are the presets guaranteed to fit every placement?", "Treat them as starting points. Confirm the current placement requirements before publishing."],
+  ],
+  related: ["aspect-ratio-calculator", "image-resizer", "image-cropper", "placeholder-image-generator", "px-to-rem-converter", "image-compressor"],
+} satisfies ToolGuide;
 
 export default function AspectRatioResizerPage() {
   const [query, setQuery] = useState("");
@@ -66,10 +84,9 @@ export default function AspectRatioResizerPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="Social Media Image Size & Ratio Guide"
       description="Browse up-to-date social media image dimensions and aspect ratios, and scale any preset cleanly."
-      category="Image"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Interactive Scaler */}

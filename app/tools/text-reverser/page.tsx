@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type ReverseMode = "characters" | "words" | "lines";
+
+const guide = {
+  slug: "text-reverser",
+  steps: [
+    "Paste or type your text into the input box.",
+    "Choose whether to reverse characters, words, or lines.",
+    "Copy the reversed output.",
+  ],
+  benefit: "Reverse the order of a list while leaving each line readable, or swap word order for a writing exercise. The mode determines what stays together.",
+  questions: [
+    ["How do I reverse a list?", "Put each item on its own line and choose Lines."],
+    ["Can I keep the letters of each word intact?", "Choose Words instead of Characters."],
+    ["Why does punctuation move with the word?", "Word mode uses whitespace boundaries, so attached punctuation travels with the word."],
+    ["Will every emoji stay together?", "Joined emoji and combining marks can split in character mode. Check the result."],
+    ["Does the tool sort the lines alphabetically?", "It reverses their existing order. Use Sort Lines for alphabetical order."],
+  ],
+  related: ["case-converter", "remove-duplicate-lines", "sort-lines", "whitespace-cleaner", "find-and-replace", "slug-generator", "word-counter"],
+} satisfies ToolGuide;
 
 export default function TextReverserPage() {
   const [input, setInput] = useState("");
@@ -36,18 +54,7 @@ export default function TextReverserPage() {
     <ToolPageWrapper
       toolName="Text Reverser"
       description="Reverse text by characters, words, or lines instantly."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste or type your text into the input box.",
-        "Choose whether to reverse characters, words, or lines.",
-        "Copy the reversed output.",
-      ]}
-      relatedTools={[
-        { name: "Sort Lines", slug: "sort-lines", desc: "Sort lines alphabetically or numerically" },
-        { name: "Case Converter", slug: "case-converter", desc: "Convert text between cases instantly" },
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters, and reading time" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2">

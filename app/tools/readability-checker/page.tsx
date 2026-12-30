@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 function countSyllables(word: string): number {
   const w = word.toLowerCase().replace(/[^a-z]/g, "");
@@ -23,6 +23,24 @@ function getReadingEaseLabel(score: number): { label: string; grade: string; col
   if (score >= 30) return { label: "Difficult", grade: "College", color: "text-orange-700 bg-orange-50 border-orange-200" };
   return { label: "Very Confusing", grade: "College graduate", color: "text-red-700 bg-red-50 border-red-200" };
 }
+
+const guide = {
+  slug: "readability-checker",
+  steps: [
+    "Paste an English passage containing a few complete sentences.",
+    "Review the Reading Ease and Grade Level estimates together.",
+    "Split a long sentence or simplify a phrase, then compare the new scores.",
+  ],
+  benefit: "Compare a draft before and after editing. The scores help you identify where shorter sentences or simpler wording might improve readability.",
+  questions: [
+    ["What does a higher Reading Ease score indicate?", "The formula generally rates shorter sentences and words with fewer syllables as easier to read."],
+    ["What does Grade Level mean?", "It estimates the US school grade associated with the text’s sentence and word patterns."],
+    ["Why did a small edit move the score so much?", "In a short passage, one sentence can change the averages considerably."],
+    ["Will it work for every language?", "The formulas and syllable estimates are designed for English prose."],
+    ["Does a good score guarantee clear writing?", "No. The checker cannot judge accuracy, organization or whether the reader knows the subject."],
+  ],
+  related: ["word-counter", "word-frequency-counter", "text-to-speech", "lorem-ipsum", "whitespace-cleaner", "case-converter", "find-and-replace"],
+} satisfies ToolGuide;
 
 export default function ReadabilityCheckerPage() {
   const [text, setText] = useState("");
@@ -79,18 +97,7 @@ export default function ReadabilityCheckerPage() {
     <ToolPageWrapper
       toolName="Readability Checker"
       description="Analyze your text with Flesch-Kincaid Reading Ease and Grade Level scores instantly in your browser."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste or type your article, essay, or copy into the text area.",
-        "View real-time Flesch-Kincaid Reading Ease (0–100) and US Grade Level scores.",
-        "Aim for 60–70 Reading Ease for broad web audiences.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter", slug: "word-counter", desc: "Count words, characters and reading time" },
-        { name: "Word Frequency Counter", slug: "word-frequency-counter", desc: "Analyze most used words and keywords" },
-        { name: "Whitespace Cleaner", slug: "whitespace-cleaner", desc: "Remove extra spaces and line breaks" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex items-center justify-between">

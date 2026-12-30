@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Mode = "focus" | "short" | "long";
@@ -33,6 +33,24 @@ function playChime() {
     // Ignore if AudioContext is blocked
   }
 }
+
+const guide = {
+  slug: "pomodoro-timer",
+  steps: [
+    "Select Focus (25 min), Short Break (5 min), or Long Break (15 min).",
+    "Click Start to begin the countdown. A gentle chime plays when the timer finishes.",
+    "Track completed focus sessions automatically during your work block.",
+  ],
+  benefit: "Separate a study session into focus and rest periods without setting a new alarm each time. The session count helps you track the blocks you finish.",
+  questions: [
+    ["How long is a focus block?", "The default focus period is 25 minutes."],
+    ["Which breaks can I choose?", "Short Break lasts five minutes and Long Break lasts fifteen."],
+    ["Can I pause the countdown?", "Use Pause and resume when you are ready."],
+    ["What signals the end?", "The timer plays a short chime if your device allows audio."],
+    ["Can I close the tab?", "Keep it open. A sleeping device or a suspended tab can delay the alert."],
+  ],
+  related: ["stopwatch", "timezone-converter", "date-calculator", "timestamp-converter", "cron-parser", "random-picker"],
+} satisfies ToolGuide;
 
 export default function PomodoroTimerPage() {
   const [mode, setMode] = useState<Mode>("focus");
@@ -78,18 +96,7 @@ export default function PomodoroTimerPage() {
     <ToolPageWrapper
       toolName="Pomodoro & Focus Timer"
       description="Stay focused with customizable 25-minute work intervals, short and long breaks, and a gentle Web Audio chime."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Select Focus (25 min), Short Break (5 min), or Long Break (15 min).",
-        "Click Start to begin the countdown. A gentle chime plays when the timer finishes.",
-        "Track completed focus sessions automatically during your work block.",
-      ]}
-      relatedTools={[
-        { name: "Stopwatch", slug: "stopwatch", desc: "High-precision stopwatch with lap recording" },
-        { name: "Timezone Converter", slug: "timezone-converter", desc: "Compare times across global timezones" },
-        { name: "Date Calculator", slug: "date-calculator", desc: "Calculate days between dates and exact age" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col items-center gap-6 py-4">
         {/* Mode Selector */}

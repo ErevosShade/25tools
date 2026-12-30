@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const ALGORITHMS = ["SHA-1", "SHA-256", "SHA-384", "SHA-512"] as const;
@@ -45,6 +45,24 @@ const EMPTY_HASHES: Record<Algorithm, string> = {
   "SHA-512": "",
 };
 
+const guide = {
+  slug: "hash-generator",
+  steps: [
+    "Enter or paste any text into the input box.",
+    "Hashes for SHA-1, SHA-256, SHA-384, and SHA-512 are computed locally in real time.",
+    "Toggle uppercase or lowercase hex output and click Copy on any digest.",
+  ],
+  benefit: "Compare several digest formats for the same sample text without running a separate command for each one.",
+  questions: [
+    ["Which outputs appear?", "The tool shows SHA-1, SHA-256, SHA-384 and SHA-512 hexadecimal digests."],
+    ["Does uppercase change the value?", "It changes only the letter case of the hexadecimal representation."],
+    ["Why is my result different from another tool?", "Compare the input bytes, including trailing newlines, spaces and text encoding."],
+    ["Can I select a file here?", "This panel accepts text. Pasting a filename only hashes the name."],
+    ["Why is there a result for an empty box?", "An empty input is a defined sequence of zero bytes and has its own digest."],
+  ],
+  related: ["hmac-generator", "crc32-checksum", "aes-encryptor", "token-generator", "base64-encoder", "jwt-reader"],
+} satisfies ToolGuide;
+
 export default function HashGeneratorPage() {
   const [input, setInput] = useState("");
   const [uppercase, setUppercase] = useState(false);
@@ -76,18 +94,7 @@ export default function HashGeneratorPage() {
     <ToolPageWrapper
       toolName="Hash Generator"
       description="Generate SHA-1, SHA-256, SHA-384, and SHA-512 cryptographic hashes in your browser using the Web Crypto API."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Enter or paste any text into the input box.",
-        "Hashes for SHA-1, SHA-256, SHA-384, and SHA-512 are computed locally in real time.",
-        "Toggle uppercase or lowercase hex output and click Copy on any digest.",
-      ]}
-      relatedTools={[
-        { name: "HMAC Generator", slug: "hmac-generator", desc: "Generate keyed-hash message authentication codes" },
-        { name: "AES-GCM Encryptor", slug: "aes-encryptor", desc: "Encrypt and decrypt text with AES-256-GCM" },
-        { name: "Password Generator", slug: "password-generator", desc: "Generate strong random passwords" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check } from "lucide-react";
 
 const EXAMPLES = [
@@ -84,6 +84,24 @@ function evalNumeric(expr: string, x: number): number | null {
   }
 }
 
+const guide = {
+  slug: "derivative-calculator",
+  steps: [
+    "Choose an example or enter a function of x, such as 3x^2 + 2x.",
+    "Read the derivative and check the rule shown for each term.",
+    "Enter a value of x to check the slope at a point, then copy the formula if needed.",
+  ],
+  benefit: "Check a derivative term by term and compare the symbolic result with the slope at a chosen point. The examples show the notation this calculator understands.",
+  questions: [
+    ["Which variable should I use?", "Write the function in terms of x."],
+    ["How do I enter a power?", "Use a caret. For example, x^3 represents x cubed."],
+    ["What is the derivative of x squared?", "The derivative is 2x, which gives a slope of 6 at x equal to 3."],
+    ["Why is a constant missing from the answer?", "A constant has a derivative of zero."],
+    ["Will it handle any expression?", "It covers a limited set of terms. Start from an example before trying a more complex function."],
+  ],
+  related: ["integral-calculator", "percentage-calculator", "number-base-converter", "unit-converter", "aspect-ratio-calculator", "roman-numeral-converter"],
+} satisfies ToolGuide;
+
 export default function DerivativeCalculatorPage() {
   const [expr, setExpr] = useState("3x^4 - 5x^2 + 7x - 2");
   const [xVal, setXVal] = useState("2");
@@ -120,8 +138,7 @@ export default function DerivativeCalculatorPage() {
     <ToolPageWrapper
       toolName="Derivative Calculator"
       description="Compute symbolic derivatives and evaluate slopes at any x — 100% client-side"
-      category="Date, Time & Math"
-      isFree
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-2">

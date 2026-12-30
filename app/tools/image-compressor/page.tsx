@@ -3,7 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import imageCompression from "browser-image-compression";
 import { useHomeFile } from "@/components/tools/useHomeFile";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────
@@ -93,6 +93,24 @@ function SizeBar({ original, compressed }: { original: number; compressed: numbe
 }
 
 // ─── Page ─────────────────────────────────────────────────────
+const guide = {
+  slug: "image-compressor",
+  steps: [
+    "Drop up to 20 JPG, PNG or WebP files into the panel. Each must be 50 MB or less.",
+    "Adjust the quality slider, then start compression. Lower values aim for smaller files.",
+    "Compare the sizes and download the images individually or as a batch.",
+  ],
+  benefit: "Shrink a batch of photos with one setting and compare the byte counts before saving. The originals remain available if you want to try a gentler setting.",
+  questions: [
+    ["Which images can I add?", "Choose JPG, PNG or WebP images, up to 50 MB each."],
+    ["How many files fit in one batch?", "Add up to 20 images with a combined size of up to 500 MB."],
+    ["What does the quality slider do?", "Lower settings aim for smaller files. Inspect fine details before using the compressed copy."],
+    ["Can I save just one result?", "Use the individual download control or download all results together."],
+    ["Why is the saving small?", "An already optimized image may have little left to compress. Try reducing its pixel dimensions with Image Resizer."],
+  ],
+  related: ["image-resizer", "image-cropper", "image-converter", "image-filters", "aspect-ratio-resizer", "aspect-ratio-calculator", "svg-to-png"],
+} satisfies ToolGuide;
+
 export default function ImageCompressorPage() {
   const [images,     setImages]     = useState<ImageItem[]>([]);
   const [quality,    setQuality]    = useState(80);
@@ -229,18 +247,7 @@ export default function ImageCompressorPage() {
     <ToolPageWrapper
       toolName="Image Compressor"
       description="Compress JPG, PNG and WebP images in your browser. Your files stay on this device."
-      category="Image"
-      isFree={true}
-      howItWorks={[
-        "Upload one or more JPG, PNG, or WebP images using the upload zone.",
-        "Adjust the quality slider — lower means smaller files, higher means better quality.",
-        "Click Compress and download your images individually or all at once.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger",   slug: "pdf-merger",   desc: "Merge multiple PDFs into one file"        },
-        { name: "QR Generator", slug: "qr-generator", desc: "Generate QR codes for any URL or text"   },
-        { name: "Color Picker", slug: "color-picker",  desc: "Pick colors and convert between formats" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

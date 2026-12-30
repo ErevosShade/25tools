@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type Category = "length" | "weight" | "temperature" | "area" | "volume" | "data";
@@ -101,6 +101,24 @@ function convertValue(val: number, fromId: string, toId: string, category: Categ
   return baseVal / (toUnit.factor ?? 1);
 }
 
+const guide = {
+  slug: "unit-converter",
+  steps: [
+    "Select a measurement category (Length, Weight, Temperature, Area, Volume, or Data).",
+    "Enter the value and choose your source and target units.",
+    "View the converted result instantly.",
+  ],
+  benefit: "Compare measurements without looking up a separate factor for every pair. Temperature conversions also account for the different zero points of each scale.",
+  questions: [
+    ["Which categories are included?", "Choose length, weight, temperature, area, volume or data storage."],
+    ["Can I convert meters to square meters?", "Length and area need different information. Supply both dimensions to calculate area first."],
+    ["What temperature makes a useful check?", "Zero degrees Celsius corresponds to 32 degrees Fahrenheit."],
+    ["Why are some results rounded?", "A converted value can have more decimal places than the display shows."],
+    ["Where can I compare binary and decimal storage units?", "Open Data Size Converter for both sets of units side by side."],
+  ],
+  related: ["speed-converter", "data-size-converter", "percentage-calculator", "aspect-ratio-calculator", "number-base-converter", "bmi-calculator"],
+} satisfies ToolGuide;
+
 export default function UnitConverterPage() {
   const [category, setCategory] = useState<Category>("length");
   const [fromUnit, setFromUnit] = useState("km");
@@ -135,18 +153,7 @@ export default function UnitConverterPage() {
     <ToolPageWrapper
       toolName="Unit Converter"
       description="Convert between Length, Weight, Temperature, Area, Volume, and Data Storage units accurately."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Select a measurement category (Length, Weight, Temperature, Area, Volume, or Data).",
-        "Enter the value and choose your source and target units.",
-        "View the converted result instantly.",
-      ]}
-      relatedTools={[
-        { name: "Number Base", slug: "number-base-converter", desc: "Convert Binary, Octal, Decimal & Hex" },
-        { name: "Roman Numerals", slug: "roman-numeral-converter", desc: "Convert integers to Roman numerals" },
-        { name: "Morse Code", slug: "morse-code-translator", desc: "Translate text to Morse code" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap gap-2">

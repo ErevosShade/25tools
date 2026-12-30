@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Dices } from "lucide-react";
 
 const DICE_TYPES = [4, 6, 8, 10, 12, 20];
+
+const guide = {
+  slug: "dice-roller",
+  steps: [
+    "Choose a die type from D4 through D20.",
+    "Select how many dice to use for your activity, then press Roll.",
+    "Read the individual values and their sum after the animation finishes.",
+  ],
+  benefit: "Use virtual dice for a board game or a classroom activity. The individual values and sum are displayed together, so you can check the addition.",
+  questions: [
+    ["What does D6 mean?", "It is a six-sided die with faces numbered 1 through 6."],
+    ["Which shapes are available?", "The choices are D4, D6, D8, D10, D12 and D20."],
+    ["Can I roll several dice together?", "Choose the count after selecting the number of sides."],
+    ["What does 2D6 mean?", "It represents two six-sided dice rolled together."],
+    ["Where is the total?", "After the animation finishes, read the combined value alongside the individual results."],
+  ],
+  related: ["random-picker", "coin-flip", "list-randomizer", "random-number-generator", "sort-lines", "remove-duplicate-lines"],
+} satisfies ToolGuide;
 
 export default function DiceRollerPage() {
   const [sides, setSides] = useState(6);
@@ -47,18 +65,7 @@ export default function DiceRollerPage() {
     <ToolPageWrapper
       toolName="Dice Roller"
       description="Roll virtual D4, D6, D8, D10, D12, and D20 dice online with a 2-second roll animation."
-      category="Math & Numbers"
-      isFree={true}
-      howItWorks={[
-        "Choose your die type (D4 to D20) and number of dice.",
-        "Click Roll Dice for a 2-second animated roll.",
-        "View individual dice values and the combined total.",
-      ]}
-      relatedTools={[
-        { name: "Random Number Generator", slug: "random-number-generator", desc: "Pick a random number in a range" },
-        { name: "Coin Flip", slug: "coin-flip", desc: "Flip a virtual 3D coin" },
-        { name: "List Randomizer", slug: "list-randomizer", desc: "Pick a winner or shuffle a list" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4">

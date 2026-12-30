@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type OutputFormat = "raw" | "datauri" | "css" | "html";
@@ -27,6 +27,24 @@ const FORMAT_OPTIONS: { id: OutputFormat; label: string }[] = [
   { id: "css",     label: "CSS background-image" },
   { id: "html",    label: "HTML <img> tag"       },
 ];
+
+const guide = {
+  slug: "image-to-base64",
+  steps: [
+    "Choose a JPG, PNG, WebP, GIF or SVG image.",
+    "Choose your output format — raw Base64, data URI, CSS or HTML.",
+    "Copy the result to your clipboard with one click.",
+  ],
+  benefit: "Build a self-contained snippet for a small icon. Choose a data URI or a ready-to-paste CSS or HTML version without assembling the prefix yourself.",
+  questions: [
+    ["Which files can I encode?", "The picker accepts JPG, PNG, WebP, GIF and SVG images."],
+    ["When should I choose raw Base64?", "Use it when the receiving field already knows the image type and only expects the encoded bytes."],
+    ["What is a data URI?", "It includes the media type and encoding before the image data so it can be used as a source."],
+    ["Can I use the result in a stylesheet?", "Choose CSS output and copy the generated value into your style rule."],
+    ["Will this reduce my file size?", "Base64 generally adds about a third to the byte count. It works best for small assets."],
+  ],
+  related: ["svg-to-png", "svg-optimizer", "favicon-generator", "image-converter", "image-resizer", "image-compressor", "base64-encoder"],
+} satisfies ToolGuide;
 
 export default function ImageToBase64Page() {
   const [file,      setFile]      = useState<File | null>(null);
@@ -73,18 +91,7 @@ export default function ImageToBase64Page() {
     <ToolPageWrapper
       toolName="Image to Base64"
       description="Convert any image to a Base64 string, data URI, CSS background, or HTML img tag. Runs entirely in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Upload a JPG, PNG, WebP, GIF or SVG image.",
-        "Choose your output format — raw Base64, data URI, CSS or HTML.",
-        "Copy the result to your clipboard with one click.",
-      ]}
-      relatedTools={[
-        { name: "Base64 Encoder",  slug: "base64-encoder",  desc: "Encode and decode Base64 strings"      },
-        { name: "Image Compressor",slug: "image-compressor",desc: "Compress JPG, PNG and WebP files"       },
-        { name: "Color Picker",    slug: "color-picker",    desc: "Pick colors and convert between formats" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

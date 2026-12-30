@@ -6,7 +6,7 @@ const devTools = TOOLS.filter((t) => t.category === "Developer");
 
 export const metadata: Metadata = {
   title:       "Free Online Developer Tools",
-  description: `${devTools.length} free online developer tools: JSON formatter, JWT decoder, UUID generator, regex tester, chmod calculator, Base64 encoder & more. Runs in your browser.`,
+    description: `Explore ${devTools.length} free developer tools for formatting JSON, generating UUIDs, testing regular expressions, calculating permissions and more.`,
   keywords:    ["free online developer tools","developer tools online free","web developer tools online","coding tools online free","GriffinKit developer tools"],
   alternates:  { canonical: `${BASE_URL}/tools/developer` },
   openGraph: {
@@ -22,7 +22,7 @@ export default function DeveloperToolsPage() {
   return (
     <CategoryPageShell
       heading="Free Online Developer Tools — GriffinKit"
-      intro={`GriffinKit gives developers instant access to ${devTools.length} free online tools — no sign-up, no install, no limits. From JSON formatting and JWT decoding to UUID generation and regex testing, every tool runs directly in your browser so your data never leaves your device.`}
+      intro={`Choose from ${devTools.length} free tools to format JSON, test regular expressions, compare text or build URLs. Most tools run locally. The URL shortener saves destinations on a server so other people can open your links.`}
       tools={devTools}
       breadcrumbLabel="Developer Tools"
       breadcrumbSlug="developer"

@@ -10,7 +10,7 @@ import {
   verticalListSortingStrategy, arrayMove,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface ImageItem { id: string; file: File; previewUrl: string; }
@@ -53,6 +53,24 @@ function SortableRow({ item, onRemove }: { item: ImageItem; onRemove: (id: strin
     </li>
   );
 }
+
+const guide = {
+  slug: "images-to-pdf",
+  steps: [
+    "Choose one or more JPG, PNG or WebP images and drag them into page order.",
+    "Set the paper size, orientation and margin. Each image fills one page.",
+    "Select Create PDF, then download the file and check how the images fit.",
+  ],
+  benefit: "Make a single document from a set of photos by arranging the images before export. Page orientation and margins give the whole set a consistent layout.",
+  questions: [
+    ["Which image formats can I combine?", "JPG, PNG and WebP files can go into the same document."],
+    ["How many images go on each page?", "Each image gets a separate PDF page."],
+    ["Can I change the order?", "Drag the images into reading order before creating the PDF."],
+    ["How do I get more room for a wide photo?", "Choose landscape orientation and reduce the margin if needed."],
+    ["Will the text in a photo become searchable?", "The pages contain images. Recognizing printed text requires a separate OCR step."],
+  ],
+  related: ["image-compressor", "image-resizer", "image-cropper", "pdf-merger", "pdf-compressor", "pdf-watermark", "pdf-page-numbers", "pdf-to-images"],
+} satisfies ToolGuide;
 
 export default function ImagesToPdfPage() {
   const [images,      setImages]      = useState<ImageItem[]>([]);
@@ -136,18 +154,7 @@ export default function ImagesToPdfPage() {
     <ToolPageWrapper
       toolName="Images to PDF"
       description="Convert multiple images into a single PDF. Drag to reorder, choose page size and margins, then download instantly."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload one or more JPG, PNG or WebP images.",
-        "Drag to reorder them — each image becomes one page.",
-        "Choose page size and margins, then click Create PDF.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger",      slug: "pdf-merger",      desc: "Merge multiple PDFs into one file"         },
-        { name: "Page Trim",       slug: "page-trim",       desc: "Remove specific pages from a PDF visually" },
-        { name: "Image Compressor",slug: "image-compressor",desc: "Compress JPG, PNG and WebP files"          },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

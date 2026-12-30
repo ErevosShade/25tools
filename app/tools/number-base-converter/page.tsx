@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type BaseKey = "bin" | "oct" | "dec" | "hex";
@@ -12,6 +12,24 @@ const BASES: { key: BaseKey; label: string; radix: number; prefix: string; patte
   { key: "oct", label: "Octal (Base 8)", radix: 8, prefix: "0o", pattern: /^-?[0-7]+$/, placeholder: "377" },
   { key: "hex", label: "Hexadecimal (Base 16)", radix: 16, prefix: "0x", pattern: /^-?[0-9a-fA-F]+$/, placeholder: "FF" },
 ];
+
+const guide = {
+  slug: "number-base-converter",
+  steps: [
+    "Type a number into any of the four base fields (Decimal, Binary, Octal, or Hex).",
+    "All other bases update live as you type.",
+    "Click Copy next to any field to copy the converted value.",
+  ],
+  benefit: "See four representations of one integer at once. This is useful for checking homework or matching a decimal value to a hexadecimal display.",
+  questions: [
+    ["Which fields can I edit?", "Enter a number in binary, octal, decimal or hexadecimal."],
+    ["Can I type a 0x prefix?", "Enter only the digits in the hexadecimal field, such as FF."],
+    ["What should decimal 255 produce?", "Binary 11111111, octal 377 and hexadecimal FF."],
+    ["Why does the binary field reject 2?", "Base two uses only the digits 0 and 1."],
+    ["Can I convert fractions?", "These fields accept integers. Decimal points are outside the supported input."],
+  ],
+  related: ["unit-converter", "roman-numeral-converter", "data-size-converter", "speed-converter", "percentage-calculator", "text-to-binary"],
+} satisfies ToolGuide;
 
 export default function NumberBaseConverterPage() {
   const [values, setValues] = useState<Record<BaseKey, string>>({
@@ -67,18 +85,7 @@ export default function NumberBaseConverterPage() {
     <ToolPageWrapper
       toolName="Number Base Converter"
       description="Convert numbers instantaneously between Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16)."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Type a number into any of the four base fields (Decimal, Binary, Octal, or Hex).",
-        "All other bases update live as you type.",
-        "Click Copy next to any field to copy the converted value.",
-      ]}
-      relatedTools={[
-        { name: "Roman Numerals", slug: "roman-numeral-converter", desc: "Convert integers to Roman numerals" },
-        { name: "Unit Converter", slug: "unit-converter", desc: "Convert length, weight, temp & data" },
-        { name: "Morse Code", slug: "morse-code-translator", desc: "Translate text to Morse code" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

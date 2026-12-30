@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { Copy, Check, RefreshCw } from "lucide-react";
 
 type HarmonyType =
@@ -70,6 +70,24 @@ function isLightColor(hex: string): boolean {
   const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   return luminance > 0.6;
 }
+
+const guide = {
+  slug: "color-palette-generator",
+  steps: [
+    "Enter your base HEX color or choose a starting swatch.",
+    "Select a harmony and compare the five resulting colors.",
+    "Copy a single color or select Copy CSS to get the full set of variables.",
+  ],
+  benefit: "Build a five-color starting palette from one brand color and copy the whole set as CSS variables. Change harmony to compare different directions.",
+  questions: [
+    ["How do I start from an existing color?", "Enter its HEX value in the base color field."],
+    ["What is an analogous palette?", "It uses nearby hues on the color wheel."],
+    ["Can I copy a single swatch?", "Use that color’s copy control to take its HEX value."],
+    ["How do I use the entire palette in CSS?", "Select Copy CSS and paste the custom properties into your stylesheet."],
+    ["Are all five colors suitable for text?", "Check the exact foreground and background pair in Contrast Checker first."],
+  ],
+  related: ["color-picker", "contrast-checker", "hex-to-rgb", "gradient-generator", "box-shadow-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
 
 export default function ColorPaletteGeneratorPage() {
   const [baseHex, setBaseHex] = useState("#3B82F6");
@@ -159,10 +177,9 @@ export default function ColorPaletteGeneratorPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="Color Palette & Harmony Generator"
       description="Generate harmonious 5-color palettes using color theory rules and export CSS variables."
-      category="Image"
+      guide={guide}
     >
       <div className="space-y-6">
         {/* Controls */}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function flattenObject(obj: Record<string, unknown>, prefix = ""): Record<string, unknown> {
@@ -61,6 +61,24 @@ const SAMPLE_JSON = `[
   { "id": 2, "name": "Bob", "role": "Designer", "meta": { "city": "SF" } }
 ]`;
 
+const guide = {
+  slug: "json-to-csv",
+  steps: [
+    "Paste your JSON array or object into the input box.",
+    "Choose your preferred delimiter (comma, semicolon, or tab) and whether to flatten nested objects.",
+    "Copy the generated CSV or download it directly as a .csv file.",
+  ],
+  benefit: "Turn a sample API response into a spreadsheet without deciding every column in advance. The converter collects keys across records and can flatten nested objects.",
+  questions: [
+    ["Does the input have to be an array?", "A single object works too. An array of similar objects usually makes the clearest table."],
+    ["What happens to nested fields?", "With flattening enabled, a nested city can become a column named address.city."],
+    ["How are arrays inside a row handled?", "Flattening keeps the array together as JSON text in one cell."],
+    ["Where do missing values go?", "A missing or null value becomes an empty field."],
+    ["Can I use a semicolon?", "Yes. You can also choose a comma or a tab to suit your spreadsheet settings."],
+  ],
+  related: ["csv-to-json", "json-yaml-converter", "xml-formatter", "markdown-table-generator", "json-formatter", "sql-to-json", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function JsonToCsvPage() {
   const [input, setInput] = useState("");
   const [delimiter, setDelimiter] = useState(",");
@@ -91,22 +109,11 @@ export default function JsonToCsvPage() {
     <ToolPageWrapper
       toolName="JSON to CSV Converter"
       description="Convert JSON arrays or objects into clean, RFC-4180 compliant CSV files instantly in your browser."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Paste your JSON array or object into the input box.",
-        "Choose your preferred delimiter (comma, semicolon, or tab) and whether to flatten nested objects.",
-        "Copy the generated CSV or download it directly as a .csv file.",
-      ]}
-      relatedTools={[
-        { name: "CSV to JSON", slug: "csv-to-json", desc: "Convert CSV data back into JSON" },
-        { name: "JSON ↔ YAML", slug: "json-yaml-converter", desc: "Convert between JSON and YAML" },
-        { name: "XML Formatter", slug: "xml-formatter", desc: "Format XML and convert to JSON" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-[13px] font-[500] text-[#0A0A0A]">Delimiter:</span>
             {[
               { label: "Comma (,)", value: "," },
@@ -129,7 +136,7 @@ export default function JsonToCsvPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-[13px] text-[#0A0A0A] cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -175,7 +182,7 @@ export default function JsonToCsvPage() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-[13px] font-[500] text-[#0A0A0A]">CSV Output</label>
               <div className="flex gap-2">
                 <button

@@ -20,7 +20,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useHomeFile } from "@/components/tools/useHomeFile";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────
@@ -131,6 +131,24 @@ function SortableFileRow({
 }
 
 // ─── Page ─────────────────────────────────────────────────────
+const guide = {
+  slug: "pdf-merger",
+  steps: [
+    "Drop two or more PDFs into the panel or click to choose them from your device.",
+    "Drag the rows into reading order. Each file contributes all its pages in sequence.",
+    "Select Merge PDFs, check the page count and choose Download merged.pdf.",
+  ],
+  benefit: "Combine a cover sheet, a report and its appendices without sending any of them to a conversion server. Reorder whole documents before saving one PDF.",
+  questions: [
+    ["Can I change the order after adding files?", "Drag each row into position. The first document in the list comes first in the result."],
+    ["How do I merge only selected pages?", "Extract the pages with PDF Splitter first, then add those smaller PDFs to the merger."],
+    ["Can I include a photo?", "Turn the images into a PDF with Images to PDF, then add that file to the list."],
+    ["What if I added the wrong document?", "Remove its row before merging. Clear all lets you start the list again."],
+    ["Where is my finished PDF?", "Choose Download merged.pdf after processing. Check the page count and first page in the saved file."],
+  ],
+  related: ["pdf-splitter", "page-trim", "pdf-rotator", "pdf-compressor", "pdf-page-numbers", "pdf-watermark", "pdf-page-counter", "images-to-pdf"],
+} satisfies ToolGuide;
+
 export default function PdfMergerPage() {
   const [files,      setFiles]      = useState<PdfFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
@@ -234,19 +252,8 @@ export default function PdfMergerPage() {
   return (
     <ToolPageWrapper
       toolName="PDF Merger"
-      description="Merge multiple PDF files into one document entirely in your browser. No upload limits — your files never leave your device."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload two or more PDF files using the upload zone.",
-        "Drag the rows to reorder pages as needed.",
-        "Click Merge PDFs — the download starts automatically in your browser.",
-      ]}
-      relatedTools={[
-        { name: "Image Compressor", slug: "image-compressor", desc: "Compress JPG, PNG and WebP files"        },
-        { name: "QR Generator",     slug: "qr-generator",     desc: "Generate QR codes for any URL or text"  },
-        { name: "Word Counter",     slug: "word-counter",     desc: "Count words, characters and reading time"},
-      ]}
+      description="Combine two or more PDFs in the order you choose. Your files stay on this device."
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

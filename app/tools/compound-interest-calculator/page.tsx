@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 type CompoundFrequency = "monthly" | "quarterly" | "semiannually" | "annually" | "daily";
 
@@ -27,6 +27,24 @@ function formatCurrency(val: number) {
     maximumFractionDigits: 2,
   }).format(val);
 }
+
+const guide = {
+  slug: "compound-interest-calculator",
+  steps: [
+    "Enter your initial principal, monthly contribution, expected annual return, and time horizon.",
+    "Choose how often interest compounds (daily, monthly, quarterly, semi-annually, or annually).",
+    "Review your projected final balance, total contributions, interest earned, and year-by-year growth.",
+  ],
+  benefit: "Compare a starting balance with the amount added over time. Separate totals help you see how much of the example comes from contributions and how much from modeled growth.",
+  questions: [
+    ["What is the initial principal?", "It is the amount in the example before regular contributions begin."],
+    ["Can I model a single deposit?", "Set monthly contributions to zero."],
+    ["What does compounding frequency control?", "It sets how often the model adds calculated interest to the balance."],
+    ["Can I compare individual years?", "Review the year-by-year breakdown after entering the time horizon."],
+    ["Is the projected balance guaranteed?", "No. The calculation assumes the rate and contribution pattern you entered throughout the example."],
+  ],
+  related: ["percentage-calculator", "discount-calculator", "loan-emi-calculator", "date-calculator", "unit-converter", "data-size-converter"],
+} satisfies ToolGuide;
 
 export default function CompoundInterestCalculatorPage() {
   const [principal, setPrincipal] = useState("10000");
@@ -94,18 +112,7 @@ export default function CompoundInterestCalculatorPage() {
     <ToolPageWrapper
       toolName="Compound Interest & Investment Calculator"
       description="Project your investment growth over time with regular monthly contributions and flexible compounding frequencies."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Enter your initial principal, monthly contribution, expected annual return, and time horizon.",
-        "Choose how often interest compounds (daily, monthly, quarterly, semi-annually, or annually).",
-        "Review your projected final balance, total contributions, interest earned, and year-by-year growth.",
-      ]}
-      relatedTools={[
-        { name: "Loan & Mortgage EMI Calculator", slug: "loan-emi-calculator", desc: "Calculate monthly loan EMI and amortization" },
-        { name: "Discount Calculator", slug: "discount-calculator", desc: "Calculate sale prices and savings" },
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

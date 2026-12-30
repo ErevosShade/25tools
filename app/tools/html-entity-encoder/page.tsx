@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 
 const NAMED_ENCODE: Record<string, string> = {
   "&": "&amp;",
@@ -57,6 +57,24 @@ function decodeEntities(text: string): string {
     .replace(/&([a-zA-Z]+);/g, (full, name) => NAMED_DECODE[name] ?? full);
 }
 
+const guide = {
+  slug: "html-entity-encoder",
+  steps: [
+    "Paste plain text or HTML-encoded text into the input area.",
+    "Click Encode to convert special characters to HTML entities, or Decode to reverse them.",
+    "Copy the result with one click.",
+  ],
+  benefit: "Prepare code samples for a webpage without replacing each angle bracket by hand. Decode a sample to check what the reader will see.",
+  questions: [
+    ["How do I display an HTML tag as text?", "Encode the tag so its angle brackets become entities."],
+    ["Why does an ampersand turn into &amp;?", "The ampersand starts an entity. Encoding it preserves a literal ampersand."],
+    ["Can I decode numeric entities?", "Decimal and hexadecimal character references are supported."],
+    ["What does the non-ASCII option do?", "It can turn characters outside the basic ASCII range into numeric references."],
+    ["Why do I see &amp;lt;?", "An existing entity was encoded again. Start from the plain text or decode one layer."],
+  ],
+  related: ["html-formatter", "markdown-to-html", "url-encoder", "json-escape-unescape", "text-diff", "base64-encoder"],
+} satisfies ToolGuide;
+
 export default function HtmlEntityEncoderPage() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -101,18 +119,7 @@ export default function HtmlEntityEncoderPage() {
     <ToolPageWrapper
       toolName="HTML Entity Encoder / Decoder"
       description="Encode special characters into HTML entities or decode HTML entities back to plain text safely in your browser."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste plain text or HTML-encoded text into the input area.",
-        "Click Encode to convert special characters to HTML entities, or Decode to reverse them.",
-        "Copy the result with one click.",
-      ]}
-      relatedTools={[
-        { name: "HTML Formatter", slug: "html-formatter", desc: "Format and minify HTML markup" },
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URLs safely" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">

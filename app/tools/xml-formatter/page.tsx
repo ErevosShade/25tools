@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function formatXml(xml: string, indentSize = 2): string {
@@ -62,6 +62,24 @@ function xmlNodeToJson(node: Element): unknown {
 
 const SAMPLE_XML = `<catalog><book id="bk101"><author>Gambardella, Matthew</author><title>XML Developer's Guide</title><price>44.95</price></book></catalog>`;
 
+const guide = {
+  slug: "xml-formatter",
+  steps: [
+    "Paste your raw or minified XML into the input box.",
+    "Choose Format, Minify, or Convert to JSON.",
+    "Copy the validated result with one click.",
+  ],
+  benefit: "Inspect a compact XML document and try a JSON representation without switching editors. The formatter helps reveal nesting before you decide what to extract.",
+  questions: [
+    ["Why does parsing fail?", "Check for mismatched tags, multiple root elements or an unescaped ampersand."],
+    ["Can I reduce whitespace?", "Choose Minify and check any elements where whitespace is meaningful."],
+    ["Can I get JSON instead?", "Select Convert to JSON and review the resulting keys."],
+    ["Does validation check a schema?", "It checks whether the markup parses. It does not verify your application’s schema."],
+    ["Can I recreate the identical XML from the JSON?", "Keep the original. XML attributes, mixed content and ordering can be represented differently in JSON."],
+  ],
+  related: ["json-to-csv", "csv-to-json", "json-yaml-converter", "markdown-table-generator", "json-formatter", "sql-to-json", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function XmlFormatterPage() {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"format" | "minify" | "to-json">("format");
@@ -101,18 +119,7 @@ export default function XmlFormatterPage() {
     <ToolPageWrapper
       toolName="XML Formatter & JSON Converter"
       description="Pretty-print, minify, validate, and convert XML documents into JSON in your browser."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Paste your raw or minified XML into the input box.",
-        "Choose Format, Minify, or Convert to JSON.",
-        "Copy the validated result with one click.",
-      ]}
-      relatedTools={[
-        { name: "JSON ↔ YAML", slug: "json-yaml-converter", desc: "Convert between JSON and YAML" },
-        { name: "JSON to CSV", slug: "json-to-csv", desc: "Convert JSON arrays to CSV" },
-        { name: "CSV to JSON", slug: "csv-to-json", desc: "Convert CSV data into JSON" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

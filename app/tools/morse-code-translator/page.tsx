@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 const MORSE_MAP: Record<string, string> = {
@@ -49,6 +49,24 @@ function morseToText(morse: string): string {
     )
     .join(" ");
 }
+
+const guide = {
+  slug: "morse-code-translator",
+  steps: [
+    "Choose Text → Morse or Morse → Text.",
+    "Type or paste your message in the input box.",
+    "Click Play Audio to hear the Morse code beeps, or Copy to copy the result.",
+  ],
+  benefit: "See a message as dots and dashes, then listen to the timing. Switching direction lets you check a transcription against the original.",
+  questions: [
+    ["How do I separate letters?", "Put a space between each group of dots and dashes."],
+    ["How do I separate words?", "Use a slash between words."],
+    ["What does SOS look like?", "Enter SOS to see ... --- ... with a space between letters."],
+    ["Does capitalization matter?", "Letters share the same Morse pattern in either case."],
+    ["Why is playback silent?", "Start playback with the audio button and check the device volume and browser sound settings."],
+  ],
+  related: ["base64-encoder", "text-to-binary", "html-entity-encoder", "url-encoder", "rot13-caesar-cipher", "number-base-converter", "image-to-base64"],
+} satisfies ToolGuide;
 
 export default function MorseCodeTranslatorPage() {
   const [mode, setMode] = useState<"text-to-morse" | "morse-to-text">("text-to-morse");
@@ -123,18 +141,7 @@ export default function MorseCodeTranslatorPage() {
     <ToolPageWrapper
       toolName="Morse Code Translator"
       description="Translate text to Morse code and back, with live Web Audio API beep playback."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Choose Text → Morse or Morse → Text.",
-        "Type or paste your message in the input box.",
-        "Click Play Audio to hear the Morse code beeps, or Copy to copy the result.",
-      ]}
-      relatedTools={[
-        { name: "Number Base", slug: "number-base-converter", desc: "Convert Binary, Octal, Decimal & Hex" },
-        { name: "Roman Numerals", slug: "roman-numeral-converter", desc: "Convert integers to Roman numerals" },
-        { name: "Unit Converter", slug: "unit-converter", desc: "Convert length, weight, temp & data" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">

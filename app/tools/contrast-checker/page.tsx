@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function luminance(hex: string): number {
@@ -20,6 +20,24 @@ function contrastRatio(fg: string, bg: string): number {
   const darker = Math.min(l1, l2);
   return (lighter + 0.05) / (darker + 0.05);
 }
+
+const guide = {
+  slug: "contrast-checker",
+  steps: [
+    "Pick or enter a foreground (text) color and a background color.",
+    "View the live contrast ratio and preview sample text.",
+    "Verify pass/fail status for WCAG AA and AAA normal and large text.",
+  ],
+  benefit: "Check the exact text and background colors before shipping a design. The preview and separate size thresholds explain why a heading can pass while body copy fails.",
+  questions: [
+    ["Which color goes first?", "Use the text color for foreground and the surface behind it for background."],
+    ["What does a ratio of 1 to 1 mean?", "The pair has no luminance contrast."],
+    ["What are the AA thresholds?", "The displayed thresholds are 4.5 to 1 for regular text and 3 to 1 for large text."],
+    ["Can I test a gradient?", "Check the actual background colors under the text, especially the least contrasting point."],
+    ["Does a passing result cover the whole page?", "It applies to the tested pair. Check links, hover states and other surfaces separately."],
+  ],
+  related: ["color-picker", "color-palette-generator", "hex-to-rgb", "gradient-generator", "box-shadow-generator", "px-to-rem-converter", "css-minifier"],
+} satisfies ToolGuide;
 
 export default function ContrastCheckerPage() {
   const [fg, setFg] = useState("#0A0A0A");
@@ -42,18 +60,7 @@ export default function ContrastCheckerPage() {
     <ToolPageWrapper
       toolName="WCAG Contrast Checker"
       description="Check foreground and background color contrast against WCAG 2.1 AA and AAA accessibility standards."
-      category="Image & Design"
-      isFree={true}
-      howItWorks={[
-        "Pick or enter a foreground (text) color and a background color.",
-        "View the live contrast ratio and preview sample text.",
-        "Verify pass/fail status for WCAG AA and AAA normal and large text.",
-      ]}
-      relatedTools={[
-        { name: "Color Picker", slug: "color-picker", desc: "Pick HEX, RGB, and HSL colors" },
-        { name: "Gradient Generator", slug: "gradient-generator", desc: "Create linear, radial, and conic gradients" },
-        { name: "Box Shadow Generator", slug: "box-shadow-generator", desc: "Generate CSS box-shadow rules" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div

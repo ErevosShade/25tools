@@ -44,18 +44,38 @@ function WorkspaceNavigation() {
         <Info size={17} aria-hidden="true" /> About
       </Link>
       <p className="nav-label">Categories</p>
-      {TOOL_CATEGORIES.map((item) => (
-        <a
-          key={item}
-          href={`/tools#${CATEGORY_IDS[item]}`}
-          aria-current={inLibrary && item === category ? "page" : tool?.category === item ? "location" : undefined}
-        >
-          <CategoryIcon category={item} />
-          <span>{item}</span>
-          <span className="nav-count">{CATEGORY_COUNTS[item]}</span>
-          <ChevronRight size={13} aria-hidden="true" />
-        </a>
-      ))}
+      {TOOL_CATEGORIES.map((item) => {
+        const href = `/tools#${CATEGORY_IDS[item]}`;
+        const label = (
+          <>
+            <CategoryIcon category={item} />
+            <span>{item}</span>
+            <span className="nav-count">{CATEGORY_COUNTS[item]}</span>
+            <ChevronRight size={13} aria-hidden="true" />
+          </>
+        );
+        if (!tool) return (
+          <a key={item} href={href} aria-current={inLibrary && item === category ? "page" : undefined}>
+            {label}
+          </a>
+        );
+
+        const current = tool.category === item;
+        const others = TOOLS.filter(entry => entry.category === item && entry !== tool);
+        const entries = current ? [tool, ...others.slice(0, 3)] : others.slice(0, 4);
+        return (
+          <details key={`${item}-${tool.slug}`} className="nav-group" data-category={CATEGORY_IDS[item]} open={current}>
+            <summary>{label}</summary>
+            <div>
+              {entries.map(entry => (
+                <Link key={entry.slug} href={`/tools/${entry.slug}`} prefetch={false}
+                  aria-current={entry === tool ? "page" : undefined}>{entry.name}</Link>
+              ))}
+              <a href={href}>All {CATEGORY_COUNTS[item]} <ChevronRight size={13} aria-hidden="true" /></a>
+            </div>
+          </details>
+        );
+      })}
     </nav>
   );
 }

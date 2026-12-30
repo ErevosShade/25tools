@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useHomeFile } from "@/components/tools/useHomeFile";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function parseCsvRows(text: string, delimiter: string): string[][] {
@@ -94,6 +94,24 @@ const SAMPLE_CSV = `id,name,role,active
 1,Alice,Engineer,true
 2,Bob,Designer,false`;
 
+const guide = {
+  slug: "csv-to-json",
+  steps: [
+    "Paste your CSV data into the input area.",
+    "Configure delimiter, header row, and type inference options.",
+    "Copy the formatted JSON output or download it as a .json file.",
+  ],
+  benefit: "Inspect a few spreadsheet rows as JSON before importing them into an application. Turning type inference off helps preserve codes with leading zeros.",
+  questions: [
+    ["Why is my whole row in one field?", "Choose the delimiter that the file uses, such as a tab or semicolon."],
+    ["Can a field contain commas?", "Yes. Enclose that field in double quotes."],
+    ["What if the first row is data?", "Disable the header option to include that row in the output."],
+    ["How do I keep 0012 as a string?", "Turn off type inference before exporting."],
+    ["Can I save the result?", "Copy the JSON or download the generated .json file."],
+  ],
+  related: ["json-to-csv", "json-yaml-converter", "xml-formatter", "markdown-table-generator", "json-formatter", "sql-to-json", "json-to-typescript"],
+} satisfies ToolGuide;
+
 export default function CsvToJsonPage() {
   const [input, setInput] = useState("");
   useHomeFile((_, text) => setInput(text));
@@ -130,22 +148,11 @@ export default function CsvToJsonPage() {
     <ToolPageWrapper
       toolName="CSV to JSON Converter"
       description="Parse CSV text into structured JSON arrays or objects with automatic type inference."
-      category="Converter"
-      isFree={true}
-      howItWorks={[
-        "Paste your CSV data into the input area.",
-        "Configure delimiter, header row, and type inference options.",
-        "Copy the formatted JSON output or download it as a .json file.",
-      ]}
-      relatedTools={[
-        { name: "JSON to CSV", slug: "json-to-csv", desc: "Convert JSON arrays to CSV" },
-        { name: "JSON ↔ YAML", slug: "json-yaml-converter", desc: "Convert between JSON and YAML" },
-        { name: "XML Formatter", slug: "xml-formatter", desc: "Format XML and convert to JSON" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-[13px] font-[500] text-[#0A0A0A]">Delimiter:</span>
             {[
               { label: "Comma (,)", value: "," },
@@ -223,7 +230,7 @@ export default function CsvToJsonPage() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <label className="text-[13px] font-[500] text-[#0A0A0A]">JSON Output</label>
               <div className="flex gap-2">
                 <button

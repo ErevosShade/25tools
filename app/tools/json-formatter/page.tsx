@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { useHomeFile } from "@/components/tools/useHomeFile";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────
@@ -44,6 +44,24 @@ function ValidationBadge({ state, error }: { state: ValidationState; error: stri
 }
 
 // ─── Main page ────────────────────────────────────────────────
+const guide = {
+  slug: "json-formatter",
+  steps: [
+    "Paste JSON into Input or select Load Sample to try an example.",
+    "Check the validation message. Fix any syntax errors, then choose Format for indentation or Minify for compact text.",
+    "Review Output and select Copy to take the result back to your editor.",
+  ],
+  benefit: "Check a response body before opening an editor. Formatting reveals nesting, while minifying gives you a compact copy for a request.",
+  questions: [
+    ["Why does my object fail validation?", "Check for trailing commas, single quotes and unquoted keys. Standard JSON requires double quotes around keys."],
+    ["Can I paste an array?", "Yes. Arrays and single JSON values work as well as objects."],
+    ["What does Minify remove?", "It removes formatting whitespace outside strings. Spaces inside a string remain part of its value."],
+    ["Will formatting fix invalid input?", "Correct the syntax in Input first. The formatter needs a value it can parse."],
+    ["Can I rely on an exact round trip?", "Keep the original if it contains duplicate keys or very large integers. Parsing can change them."],
+  ],
+  related: ["text-diff", "json-to-typescript", "json-escape-unescape", "json-to-csv", "csv-to-json", "json-yaml-converter", "xml-formatter"],
+} satisfies ToolGuide;
+
 export default function JsonFormatterPage() {
   const [input,      setInput]      = useState("");
   const [output,     setOutput]     = useState("");
@@ -157,18 +175,7 @@ export default function JsonFormatterPage() {
     <ToolPageWrapper
       toolName="JSON Formatter"
       description="Format, validate and minify JSON instantly in your browser. No data leaves your device."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste your raw JSON into the input area.",
-        "Click Format to pretty-print or Minify to compress.",
-        "Copy the result or clear and start again.",
-      ]}
-      relatedTools={[
-        { name: "Regex Tester",   slug: "regex-tester",   desc: "Test regex patterns with live highlighting" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "URL Encoder",    slug: "url-encoder",    desc: "Encode and decode URLs safely" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

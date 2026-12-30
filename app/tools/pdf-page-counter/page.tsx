@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 import { FileText, Upload, X, Copy, Check, Loader2 } from "lucide-react";
 
@@ -36,6 +36,24 @@ function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+const guide = {
+  slug: "pdf-page-counter",
+  steps: [
+    "Choose the PDF you want to inspect.",
+    "Read the page total and compare the dimensions listed for each page.",
+    "Review the document metadata and select Copy Summary if you need a record.",
+  ],
+  benefit: "Check page count, dimensions and document properties together before printing or combining files. You can spot a different paper size without opening each page separately.",
+  questions: [
+    ["Do cover sheets count?", "Every page in the PDF counts, even if it has no printed page number."],
+    ["Which units are shown?", "Dimensions are available in points, inches and millimeters."],
+    ["Can I find mixed paper sizes?", "Compare the widths and heights in Page Dimensions across the document."],
+    ["Why are some metadata fields blank?", "A PDF may have been saved without a title, author or other optional properties."],
+    ["Can I share the count without sharing the PDF?", "Copy Summary produces text. Review it for document details before sending."],
+  ],
+  related: ["pdf-compressor", "pdf-text-extractor", "pdf-to-images", "pdf-splitter", "pdf-merger", "page-trim", "pdf-metadata-editor"],
+} satisfies ToolGuide;
 
 export default function PdfPageCounterPage() {
   const [info, setInfo] = useState<PdfInfo | null>(null);
@@ -135,10 +153,9 @@ export default function PdfPageCounterPage() {
 
   return (
     <ToolPageWrapper
-      isFree
       toolName="PDF Page & Info Inspector"
       description="Count PDF pages, inspect page dimensions, and view document metadata instantly in your browser."
-      category="PDF"
+      guide={guide}
     >
       <div className="space-y-6">
         <div

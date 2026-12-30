@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type CaseType = "upper" | "lower" | "title" | "sentence" | "camel" | "snake";
@@ -34,6 +34,24 @@ function convert(text: string, type: CaseType): string {
   }
 }
 
+const guide = {
+  slug: "case-converter",
+  steps: [
+    "Paste or type your text into the input area.",
+    "Click any case format button to convert the text instantly.",
+    "Copy the result and use it wherever you need.",
+  ],
+  benefit: "Reuse one phrase as a heading, a label or a code identifier. Compare the styles without retyping the words.",
+  questions: [
+    ["Which styles are available?", "Uppercase, lowercase, title case, sentence case, camelCase and snake_case."],
+    ["How do I turn a label into a variable name?", "Try camelCase with a phrase such as order total."],
+    ["How do I separate words with underscores?", "Select snake_case."],
+    ["Will acronyms keep their capitalization?", "Review names and abbreviations after conversion. Automatic casing can change them."],
+    ["Can I use the result as a web address?", "Use Slug Generator when you also need to remove punctuation and choose URL separators."],
+  ],
+  related: ["remove-duplicate-lines", "sort-lines", "whitespace-cleaner", "find-and-replace", "text-reverser", "slug-generator", "word-counter"],
+} satisfies ToolGuide;
+
 export default function CaseConverterPage() {
   const [text,        setText]        = useState("");
   const [activeCase,  setActiveCase]  = useState<CaseType | null>(null);
@@ -57,18 +75,7 @@ export default function CaseConverterPage() {
     <ToolPageWrapper
       toolName="Case Converter"
       description="Convert text between uppercase, lowercase, title case, camelCase, snake_case and more instantly."
-      category="Text"
-      isFree={true}
-      howItWorks={[
-        "Paste or type your text into the input area.",
-        "Click any case format button to convert the text instantly.",
-        "Copy the result and use it wherever you need.",
-      ]}
-      relatedTools={[
-        { name: "Word Counter",  slug: "word-counter",  desc: "Count words, characters and reading time" },
-        { name: "URL Encoder",   slug: "url-encoder",   desc: "Encode and decode URLs safely"            },
-        { name: "Base64 Encoder",slug: "base64-encoder",desc: "Encode and decode Base64 strings"        },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 function calculateDateDiff(startStr: string, endStr: string) {
@@ -48,6 +48,24 @@ function calculateDateDiff(startStr: string, endStr: string) {
   };
 }
 
+const guide = {
+  slug: "date-calculator",
+  steps: [
+    "Switch between 'Date Difference' and 'Age Calculator' modes.",
+    "Pick your start and end dates (or your date of birth).",
+    "View the exact breakdown in years, months, days, total weeks, and total hours.",
+  ],
+  benefit: "Compare a calendar interval with its total days or weeks. Age mode also shows how long remains until the next birthday.",
+  questions: [
+    ["Which mode compares two dates?", "Choose Date Difference and set the start and end dates."],
+    ["Can I use a birth date?", "Switch to Age Calculator to compare a birth date with today."],
+    ["Why do months have different day totals?", "Calendar months range from 28 to 31 days."],
+    ["Does the result exclude weekends?", "It counts calendar time. Weekends and holidays are included."],
+    ["How can I check the counting convention?", "Try two consecutive dates. The elapsed interval between them is one day."],
+  ],
+  related: ["timestamp-converter", "timezone-converter", "cron-parser", "pomodoro-timer", "stopwatch", "compound-interest-calculator"],
+} satisfies ToolGuide;
+
 export default function DateCalculatorPage() {
   const today = new Date().toISOString().slice(0, 10);
   const [mode, setMode] = useState<"diff" | "age">("diff");
@@ -75,18 +93,7 @@ export default function DateCalculatorPage() {
     <ToolPageWrapper
       toolName="Date Difference & Age Calculator"
       description="Calculate the exact duration between two dates in years, months, weeks, and days, or find your exact age and next birthday countdown."
-      category="Date & Time"
-      isFree={true}
-      howItWorks={[
-        "Switch between 'Date Difference' and 'Age Calculator' modes.",
-        "Pick your start and end dates (or your date of birth).",
-        "View the exact breakdown in years, months, days, total weeks, and total hours.",
-      ]}
-      relatedTools={[
-        { name: "Timezone Converter", slug: "timezone-converter", desc: "Compare times across global timezones" },
-        { name: "Timestamp Converter", slug: "timestamp-converter", desc: "Convert Unix timestamps to dates and back" },
-        { name: "Percentage Calculator", slug: "percentage-calculator", desc: "Calculate percentages and percent change" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
         {/* Mode Tabs & Actions */}

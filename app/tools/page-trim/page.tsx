@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useRef } from "react";
 import { PDFDocument } from "pdf-lib";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 interface PageThumb {
@@ -15,6 +15,24 @@ function formatBytes(b: number) {
   if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
   return `${(b / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+const guide = {
+  slug: "page-trim",
+  steps: [
+    "Open your PDF and wait for the page thumbnails to appear.",
+    "Choose whether to keep or delete the selected pages, then click the thumbnails and check the remaining count.",
+    "Select Download PDF to build the file, then use Download edited PDF to save it.",
+  ],
+  benefit: "Thumbnail selection is particularly useful when a scan has blank backs or a duplicate page. You can recognize the unwanted pages without writing down their numbers.",
+  questions: [
+    ["Should I use Keep or Delete?", "Use Keep if you need only a few pages. Delete is easier when most pages should remain."],
+    ["How do I undo a selection?", "Click the selected thumbnail again before creating the PDF."],
+    ["Can I remove every page?", "Leave at least one page for the output document."],
+    ["Why are previews taking time?", "Each thumbnail needs to be rendered. Long scans can require considerable browser memory."],
+    ["Does this crop white margins?", "It selects whole pages. The dimensions of the retained pages stay the same."],
+  ],
+  related: ["pdf-merger", "pdf-splitter", "pdf-rotator", "pdf-compressor", "pdf-page-numbers", "pdf-watermark", "pdf-page-counter", "images-to-pdf"],
+} satisfies ToolGuide;
 
 export default function PdfCutterPage() {
   const [file,          setFile]          = useState<File | null>(null);
@@ -126,18 +144,7 @@ export default function PdfCutterPage() {
     <ToolPageWrapper
       toolName="PageTrim - PDF Cutter Tool"
       description="Upload a PDF, visually select pages to remove or keep, and download the result. Runs entirely in your browser."
-      category="PDF"
-      isFree={true}
-      howItWorks={[
-        "Upload a PDF — all pages render as visual thumbnails.",
-        "Select the pages you want to remove (or keep) by clicking them.",
-        "Click Download PDF to get your edited file instantly.",
-      ]}
-      relatedTools={[
-        { name: "PDF Merger",    slug: "pdf-merger",    desc: "Merge multiple PDFs into one file"            },
-        { name: "Images to PDF", slug: "images-to-pdf", desc: "Convert multiple images into a single PDF"    },
-        { name: "Word to PDF",   slug: "word-to-pdf",   desc: "Convert DOCX Word documents to PDF in browser"},
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-5">
 

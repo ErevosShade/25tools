@@ -1,10 +1,28 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { ToolPageWrapper } from "@/components/tools/ToolPageWrapper";
+import { ToolPageWrapper, type ToolGuide } from "@/components/tools/ToolPageWrapper";
 import { cn } from "@/lib/utils";
 
 type QueryParam = { id: string; key: string; value: string };
+
+const guide = {
+  slug: "url-parser",
+  steps: [
+    "Paste any full URL (including https://) into the URL input.",
+    "Inspect the parsed protocol, hostname, port, pathname, and hash.",
+    "Add, edit, or remove query parameters to rebuild the URL in real time.",
+  ],
+  benefit: "Inspect one part of a long link at a time. Editing parameters in separate fields helps prevent a missing separator when rebuilding the URL.",
+  questions: [
+    ["Why is my link rejected?", "Start with a complete address including its scheme, such as https://example.com."],
+    ["Where does the query begin?", "The question mark separates the path from the query parameters."],
+    ["What is the hash field?", "It holds the fragment beginning with #, often used to jump to a section."],
+    ["Can I remove a tracking parameter?", "Remove its row, then copy the rebuilt address and check the remaining parameters."],
+    ["Does parsing visit the destination?", "Parsing reads the address as text. It cannot tell you whether that page is available."],
+  ],
+  related: ["utm-builder", "url-encoder", "url-shortener", "qr-generator", "meta-tag-generator", "slug-generator", "http-status-codes"],
+} satisfies ToolGuide;
 
 export default function UrlParserPage() {
   const [urlInput, setUrlInput] = useState("https://example.com:8080/api/v1/users?page=2&sort=desc#results");
@@ -89,18 +107,7 @@ export default function UrlParserPage() {
     <ToolPageWrapper
       toolName="URL Parser & Query Builder"
       description="Parse URLs into protocol, host, path, hash, and query parameters. Edit or add query parameters and rebuild the URL live."
-      category="Developer"
-      isFree={true}
-      howItWorks={[
-        "Paste any full URL (including https://) into the URL input.",
-        "Inspect the parsed protocol, hostname, port, pathname, and hash.",
-        "Add, edit, or remove query parameters to rebuild the URL in real time.",
-      ]}
-      relatedTools={[
-        { name: "URL Encoder", slug: "url-encoder", desc: "Encode and decode URLs safely" },
-        { name: "Base64 Encoder", slug: "base64-encoder", desc: "Encode and decode Base64 strings" },
-        { name: "JSON Formatter", slug: "json-formatter", desc: "Format, validate and minify JSON" },
-      ]}
+      guide={guide}
     >
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
@@ -186,7 +193,7 @@ export default function UrlParserPage() {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[13px] font-[500] text-[#0A0A0A]">
                   Query Parameters ({queryParams.length})
                 </span>
@@ -213,7 +220,7 @@ export default function UrlParserPage() {
                         onChange={(e) => handleParamChange(idx, "key", e.target.value)}
                         placeholder="Key"
                         aria-label="Query parameter key"
-                        className="flex-1 px-3 py-2 rounded-[8px] border border-[#E5E5E5] bg-white font-mono text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
+                        className="min-w-0 flex-1 px-3 py-2 rounded-[8px] border border-[#E5E5E5] bg-white font-mono text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
                       />
                       <span className="text-[#737373] font-mono">=</span>
                       <input
@@ -222,7 +229,7 @@ export default function UrlParserPage() {
                         onChange={(e) => handleParamChange(idx, "value", e.target.value)}
                         placeholder="Value"
                         aria-label="Query parameter value"
-                        className="flex-1 px-3 py-2 rounded-[8px] border border-[#E5E5E5] bg-white font-mono text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
+                        className="min-w-0 flex-1 px-3 py-2 rounded-[8px] border border-[#E5E5E5] bg-white font-mono text-[13px] text-[#0A0A0A] outline-none focus:border-[#0A0A0A]"
                       />
                       <button
                         type="button"
