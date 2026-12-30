@@ -335,4 +335,143 @@ describe("Cloudflare Worker URL Shortener & Edge Cache", () => {
     expect(originFetch).toHaveBeenCalledTimes(1);
     expect(mockDb.stats.selectShortUrlCount).toBe(1);
   });
+
+  it("coalesces concurrent cache-miss redirects via singleflight while counting every click", async () => {
+    mockDb.shortUrls.set("viral", {
+      code: "viral",
+      original_url: "https://example.com/viral",
+      expires_at: null,
+      clicks: 0,
+    });
+
+    let releaseSelect!: () => void;
+    const selectGate = new Promise<void>((resolve) => {
+      releaseSelect = resolve;
+    });
+
+    const basePrepare = mockDb.db.prepare.bind(mockDb.db);
+    const gatedDb = {
+      prepare(query: string) {
+        const stmt = basePrepare(query);
+        if (query.includes("FROM short_urls")) {
+          const origFirst = stmt.first.bind(stmt);
+          stmt.first = async <T = unknown>() => {
+            await selectGate;
+            return origFirst<T>();
+          };
+        }
+        return stmt;
+      },
+    };
+    const gatedEnv: Env = { ...env, DB: gatedDb };
+    const { ctx, flush } = createCtx();
+
+    const p1 = worker.fetch(new Request("https://griffinkit.tech/s/viral"), gatedEnv, ctx);
+    const p2 = worker.fetch(new Request("https://griffinkit.tech/s/viral"), gatedEnv, ctx);
+    const p3 = worker.fetch(new Request("https://griffinkit.tech/s/viral"), gatedEnv, ctx);
+
+    await new Promise((r) => setTimeout(r, 10));
+    releaseSelect();
+
+    const responses = await Promise.all([p1, p2, p3]);
+    for (const res of responses) {
+      expect(res.status).toBe(307);
+      expect(res.headers.get("Location")).toBe("https://example.com/viral");
+    }
+
+    await flush();
+    expect(mockDb.stats.selectShortUrlCount).toBe(1);
+    expect(mockCache.cache.put).toHaveBeenCalledTimes(1);
+    expect(mockDb.shortUrls.get("viral")?.clicks).toBe(3);
+  });
+
+  it("coalesces concurrent cache-miss bot OG fetches via singleflight", async () => {
+    mockDb.shortUrls.set("ogviral", {
+      code: "ogviral",
+      original_url: "https://example.com/og-target",
+      expires_at: null,
+      clicks: 0,
+    });
+
+    let releaseOrigin!: () => void;
+    const originGate = new Promise<void>((resolve) => {
+      releaseOrigin = resolve;
+    });
+    const originFetch = vi.fn(async () => {
+      await originGate;
+      return new Response(
+        `<html><head><meta property="og:title" content="Viral Post" /></head></html>`,
+        { status: 200, headers: { "Content-Type": "text/html" } }
+      );
+    });
+    vi.stubGlobal("fetch", originFetch);
+
+    const { ctx, flush } = createCtx();
+    const makeBotReq = () =>
+      new Request("https://griffinkit.tech/s/ogviral", {
+        headers: { "User-Agent": "Discordbot/2.0" },
+      });
+
+    const p1 = worker.fetch(makeBotReq(), env, ctx);
+    const p2 = worker.fetch(makeBotReq(), env, ctx);
+    const p3 = worker.fetch(makeBotReq(), env, ctx);
+
+    await new Promise((r) => setTimeout(r, 10));
+    releaseOrigin();
+
+    const responses = await Promise.all([p1, p2, p3]);
+    for (const res of responses) {
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain("Viral Post");
+    }
+
+    await flush();
+    expect(mockDb.stats.selectShortUrlCount).toBe(1);
+    expect(originFetch).toHaveBeenCalledTimes(1);
+    expect(mockCache.cache.put).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["redirect", "bot preview"] as const)("shares the %s while its cache write is pending", async (route) => {
+    mockDb.shortUrls.set("slow-fill", {
+      code: "slow-fill",
+      original_url: "https://example.com/target",
+      expires_at: null,
+      clicks: 0,
+    });
+
+    const originFetch = vi.fn(async () => new Response('<meta property="og:title" content="Slow fill">'));
+    vi.stubGlobal("fetch", originFetch);
+
+    const originalPut = mockCache.cache.put.getMockImplementation()!;
+    let releaseWrite!: () => void;
+    const writeGate = new Promise<void>((resolve) => {
+      releaseWrite = resolve;
+    });
+    mockCache.cache.put.mockImplementation(async (request, response) => {
+      await writeGate;
+      await originalPut(request, response);
+    });
+
+    const isBot = route === "bot preview";
+    const makeRequest = () => new Request("https://griffinkit.tech/s/slow-fill", {
+      headers: { "User-Agent": isBot ? "Discordbot/2.0" : "Mozilla/5.0" },
+    });
+    const first = createCtx();
+    const second = createCtx();
+
+    try {
+      expect((await worker.fetch(makeRequest(), env, first.ctx)).status).toBe(isBot ? 200 : 307);
+      expect(mockCache.store.size).toBe(0);
+      expect((await worker.fetch(makeRequest(), env, second.ctx)).status).toBe(isBot ? 200 : 307);
+    } finally {
+      releaseWrite();
+      await Promise.all([first.flush(), second.flush()]);
+    }
+
+    expect(mockDb.stats.selectShortUrlCount).toBe(1);
+    expect(mockCache.cache.put).toHaveBeenCalledTimes(1);
+    expect(mockCache.store.size).toBe(1);
+    expect(originFetch).toHaveBeenCalledTimes(isBot ? 1 : 0);
+    expect(mockDb.stats.updateClickCount).toBe(isBot ? 0 : 2);
+  });
 });
