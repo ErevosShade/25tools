@@ -436,8 +436,15 @@ export const TOOLS: Tool[] = [
     keywords: ["text to speech","tts online","read text aloud"],
   },
 
-  // ── Converter & Data (9) ──────────────────────────────────
+  // ── Converter & Data (10) ──────────────────────────────────
 
+  {
+    name: "Graph & Chart Generator", slug: "graph-generator", category: "Converter & Data",
+    desc: "Plot X and Y values, customize charts and export images", free: true,
+    metaTitle: "Free Graph Maker Online – Create Bar, Line & Pie Charts",
+    metaDescription: "Enter X and Y values or import CSV and JSON. Customize bar spacing, margins, axes and colors, then download a PNG, SVG, JPG or PDF.",
+    keywords: ["graph generator", "bar graph maker", "plot x and y", "line graph", "pie chart", "CSV chart"],
+  },
   {
     name: "JSON to CSV Converter", slug: "json-to-csv", category: "Converter & Data",
     desc: "Convert JSON arrays into downloadable CSVs", free: true,

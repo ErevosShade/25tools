@@ -1,5 +1,13 @@
 # Architectural & SEO Decisions
 
+## 2026-12-31 — Graph & Chart Generator
+
+Draft restoration finishes before autosave starts so a delayed first paint cannot replace an existing project with the sample. Table cells preserve spaces during edits and trim them for plotting. Trimming on every keystroke prevented typing multiword labels. Imported projects restrict fonts, markers, canvas dimensions, precision and bin counts to supported values because passing arbitrary settings to the renderer can break previews and downloads.
+
+The static graph page loads modular ECharts on demand in the browser. It renders one fixed-size SVG for preview and vector download. Canvas handles scaled PNG and JPEG output, and the existing jsPDF dependency loads only for PDF. A canvas-only renderer would need separate vector support. A server renderer would require uploading users' data and running extra infrastructure.
+
+Direct input and the table share a single project with raw strings so incomplete edits survive validation. Papa Parse handles quoting in spreadsheet and CSV data where splitting on commas would corrupt labels. JSON preserves styling for later editing. One local draft and a bounded undo history avoid accounts and remote storage. The editor limits charts to 500 points per series, 12 series and 32 million raster pixels to bound browser memory. Automatic bar widths use a percentage gap. A fixed width derives the remaining gap from the plot size to prevent contradictory settings.
+
 ## 2026-12-30 — Client-Side PSD to JPG/PNG Converter with Layer Preview & Export (`ag-psd` + Web Worker)
 
 ### 1. What Decision Was Taken
