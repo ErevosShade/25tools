@@ -1,0 +1,196 @@
+.tool-workspace:has(.graph) {
+  max-width: 1320px;
+}
+.graph {
+  font-size: 13px;
+  container-type: inline-size;
+}
+.graph :is(input, textarea, select, button) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  accent-color: var(--accent);
+}
+.graph :is(input:not([type="checkbox"], [type="range"]), textarea, select, button) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.graph :is(input:not([type="checkbox"]), textarea) {
+  width: 100%;
+}
+.graph textarea {
+  display: block;
+  resize: vertical;
+}
+.graph button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 550;
+}
+.graph button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.graph button:enabled:hover {
+  background: var(--hover);
+}
+.graph button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.graph button.g-download,
+.graph button.g-download:enabled:hover {
+  background: var(--brand-gradient);
+  color: white;
+  border-color: transparent;
+}
+.graph svg {
+  width: 16px;
+  height: 16px;
+}
+.graph small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.g-toolbar,
+.g-row,
+.g-slider,
+.graph .g-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.g-toolbar {
+  justify-content: space-between;
+  gap: 12px;
+}
+.g-row select {
+  width: auto;
+}
+.g-layout {
+  display: grid;
+  grid-template-columns: minmax(265px, 29%) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.g-controls,
+.g-preview,
+.graph section,
+.graph label,
+.g-set {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+.graph label,
+.g-set {
+  gap: 6px;
+  font-weight: 500;
+}
+.graph label input,
+.graph label textarea {
+  font-weight: 400;
+}
+.graph .g-set .g-row,
+.g-slider {
+  flex-wrap: nowrap;
+}
+.graph .g-set input[type="color"] {
+  flex: 0 0 34px;
+}
+.graph input[type="color"] {
+  height: 34px;
+  padding: 2px !important;
+  cursor: pointer;
+}
+.g-slider input[type="number"] {
+  flex: 0 0 75px;
+}
+.g-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.graph details {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.graph summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 0 4px;
+}
+.graph details section {
+  padding: 10px 0;
+}
+.g-table {
+  overflow: auto;
+  max-height: 310px;
+}
+.graph .g-table input {
+  min-width: 76px;
+}
+.g-preview {
+  position: sticky;
+  top: 65px;
+  align-self: start;
+  background: var(--panel);
+}
+.g-preview:fullscreen {
+  padding: 24px;
+  overflow: auto;
+}
+.g-stage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: radial-gradient(var(--line) 1px, transparent 1px) 0 0/12px 12px var(--paper);
+  padding: 14px;
+  min-height: 200px;
+  max-height: 60vh;
+  overflow: auto;
+}
+.g-stage img {
+  margin: auto;
+  max-width: none;
+  box-shadow: 0 3px 10px #0001;
+}
+.g-stage p {
+  margin: 36px auto;
+  padding: 14px;
+  background: var(--panel);
+}
+.graph [role="alert"] {
+  color: var(--accent);
+}
+@container (max-width:720px) {
+  .g-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .g-preview {
+    position: static;
+    order: -1;
+    width: 100%;
+  }
+  .g-stage {
+    padding: 6px;
+    min-height: 100px;
+    max-height: 45vh;
+  }
+  .graph button {
+    padding: 7px;
+  }
+}
